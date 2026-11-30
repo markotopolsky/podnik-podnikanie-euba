@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Podnik a podnikanie – príprava na písomku</title>
+<title>Podnik a podnikanie: príprava na písomku</title>
 <style>
   :root {
     --bg: #f6f7f9; --panel: #ffffff; --text: #1d2329; --muted: #5d6873; --line: #d9dee3;
@@ -235,7 +235,6 @@
           </select>
         </label>
       </div>
-      <p class="hint">Klávesy: <kbd>1</kbd>/<kbd>2</kbd>/<kbd>3</kbd> = odpoveď, <kbd>Enter</kbd> = ďalej.</p>
     </div>
   </section>
 
@@ -325,7 +324,7 @@
     </div>
   </section>
 
-  <!-- BLESKOVKA – VÝBER -->
+  <!-- BLESKOVKA: VÝBER -->
   <section id="bleskmenu" class="hidden">
     <div class="row">
       <h2 style="margin:0">Bleskovka</h2>
@@ -439,7 +438,7 @@
 <script>
 "use strict";
 // =====================================================================
-// NASTAVENIE SPOLOČNEJ DATABÁZY (Supabase) – vyplň 2 riadky nižšie
+// NASTAVENIE SPOLOČNEJ DATABÁZY (Supabase) - vyplň 2 riadky nižšie
 // DB_URL = Project URL (napr. "https://abcdefgh.supabase.co")
 // DB_KEY = publishable / anon key (verejný kľúč, smie byť v HTML).
 // Secret / service_role kľúč sem NIKDY nedávaj.
@@ -448,20 +447,20 @@ const DB_URL = "https://hkrrwovfjvrydnoyumcl.supabase.co";
 const DB_KEY = "sb_publishable_cb5TZQwtyRdkIwsHV-v1xg_cESu_TWA";
 // =====================================================================
 // DÁTA: teória (ABC), vzorce (ABC), slovné otázky
-// Formát ABC: [téma, ★ (1 = opakovalo sa na písomkách), úroveň 1–3, otázka, [možnosti], index správnej, vysvetlenie, zdroj]
+// Formát ABC: [téma, ★ (1 = opakovalo sa na písomkách), úroveň 1-3, otázka, [možnosti], index správnej, vysvetlenie, zdroj]
 // =====================================================================
 const TEORIA = [
 // ---------- Základné pojmy ----------
 ["Základné pojmy",0,1,"Podnik je súhrn:",["hmotných, nehmotných a osobných zložiek podnikania","iba hmotného majetku podnikateľa","peňažných a nepeňažných vkladov spoločníkov"],0,"Hmotné zložky (budovy, stroje), nehmotné (softvér, licencie, goodwill, ochranná známka) a osobné (zamestnanci, manažment).","s. 9"],
-["Základné pojmy",0,1,"Podnik jednotlivca je podnik:",["fyzickej osoby – podnikateľa (živnostník, SHR, slobodné povolanie)","právnickej osoby s jedným spoločníkom","štátu alebo obce"],0,"Patria sem podniky živnostníkov, samostatne hospodáriacich roľníkov a slobodné povolania.","s. 9"],
+["Základné pojmy",0,1,"Podnik jednotlivca je podnik:",["fyzickej osoby: podnikateľa (živnostník, SHR, slobodné povolanie)","právnickej osoby s jedným spoločníkom","štátu alebo obce"],0,"Patria sem podniky živnostníkov, samostatne hospodáriacich roľníkov a slobodné povolania.","s. 9"],
 ["Základné pojmy",0,1,"Ktorý znak NEPATRÍ do definície podnikania podľa Obchodného zákonníka?",["sústavná činnosť","činnosť v mene zamestnávateľa","činnosť na vlastnú zodpovednosť"],1,"Podnikanie = sústavná činnosť, samostatne, vo vlastnom mene, na vlastnú zodpovednosť, za účelom zisku (alebo merateľného pozitívneho sociálneho vplyvu pri registrovanom sociálnom podniku).","s. 9; OZ § 2"],
 ["Základné pojmy",0,1,"Podnikanie je činnosť vykonávaná:",["samostatne, vo vlastnom mene a na vlastnú zodpovednosť","jednorazovo a na cudzí účet","vždy len so zápisom do obchodného registra"],0,"Znaky: sústavnosť, samostatnosť, vlastné meno, vlastná zodpovednosť, účel dosiahnutia zisku.","s. 9"],
 ["Základné pojmy",0,1,"Podnikateľom NIE JE:",["osoba zapísaná v obchodnom registri","osoba podnikajúca na základe živnostenského oprávnenia","zamestnanec s pracovnou zmluvou"],2,"Podnikateľ: zapísaný v OR, so živnostenským oprávnením, s iným než živnostenským oprávnením (advokát, audítor), FO s poľnohospodárskou výrobou v evidencii.","s. 9; OZ § 2 ods. 2"],
 ["Základné pojmy",0,2,"Advokát alebo audítor podniká na základe:",["živnostenského oprávnenia","iného než živnostenského oprávnenia (osobitné predpisy)","zápisu do registra družstiev"],1,"Slobodné povolania sa riadia osobitnými predpismi.","s. 9"],
-["Základné pojmy",0,1,"Právnická osoba – podnikateľ vzniká dňom:",["podpisu spoločenskej zmluvy","zápisu do obchodného registra","splatenia základného imania"],1,"Vzniká zápisom do OR (alebo iného zákonom určeného registra), zaniká dňom výmazu.","s. 9"],
-["Základné pojmy",0,1,"Podnikateľ – fyzická osoba ručí za záväzky z podnikania:",["do výšky vkladu","celým svojím majetkom","vôbec neručí"],1,"FO podnikateľ ručí celým svojím majetkom.","s. 9"],
+["Základné pojmy",0,1,"Právnická osoba: podnikateľ vzniká dňom:",["podpisu spoločenskej zmluvy","zápisu do obchodného registra","splatenia základného imania"],1,"Vzniká zápisom do OR (alebo iného zákonom určeného registra), zaniká dňom výmazu.","s. 9"],
+["Základné pojmy",0,1,"Podnikateľ: fyzická osoba ručí za záväzky z podnikania:",["do výšky vkladu","celým svojím majetkom","vôbec neručí"],1,"FO podnikateľ ručí celým svojím majetkom.","s. 9"],
 ["Základné pojmy",0,2,"Odštepný závod je príklad:",["organizačnej zložky podniku","obchodnej spoločnosti","dcérskej spoločnosti s vlastnou právnou subjektivitou"],0,"Organizačná zložka je miestne a organizačne odlúčená od ústredia; jej vedúci je zapísaný v OR.","s. 9"],
-["Základné pojmy",0,2,"Obchodným menom fyzickej osoby je:",["ľubovoľný zvolený názov","jej meno a priezvisko","číslo živnostenského listu"],1,"PO: názov zapísaný v OR + dodatok právnej formy (s. r. o., a. s., v. o. s.).","s. 10–11"],
+["Základné pojmy",0,2,"Obchodným menom fyzickej osoby je:",["ľubovoľný zvolený názov","jej meno a priezvisko","číslo živnostenského listu"],1,"PO: názov zapísaný v OR + dodatok právnej formy (s. r. o., a. s., v. o. s.).","s. 10-11"],
 ["Základné pojmy",0,2,"Prokurista môže vykonávať všetky právne úkony pri prevádzke podniku s výnimkou:",["uzatvárania obchodných zmlúv","nakladania s nehnuteľnosťami a ustanovovania prokuristov","podpisovania faktúr"],1,"Prokúra = široké splnomocnenie, ale nie na nehnuteľnosti a ustanovovanie/odvolávanie prokuristov.","s. 11"],
 ["Základné pojmy",0,2,"Ktorá podmienka NEPLATÍ pre obchodné tajomstvo?",["má byť podľa vôle podnikateľa utajené","je bežne dostupné v obchodných kruhoch","má skutočnú alebo potenciálnu hodnotu"],1,"Obchodné tajomstvo NIE JE v príslušných obchodných kruhoch bežne dostupné a podnikateľ zabezpečuje jeho utajenie.","s. 11"],
 ["Základné pojmy",0,1,"Do obchodného registra sa povinne zapisujú:",["právnické osoby podnikajúce na Slovensku","všetci živnostníci","iba akciové spoločnosti"],0,"FO sa zapisujú len na vlastnú žiadosť alebo ak to vyžaduje zákon; inak sú v živnostenskom registri.","s. 11"],
@@ -476,14 +475,14 @@ const TEORIA = [
 
 // ---------- Živnosti ----------
 ["Živnosti",1,1,"Živnosť je sústavná činnosť prevádzkovaná:",["FO alebo PO samostatne, vo vlastnom mene, na vlastnú zodpovednosť, za účelom zisku za podmienok živnostenského zákona","len FO na základe pracovnej zmluvy","len PO zapísanou v obchodnom registri"],0,"Definícia živnosti podľa živnostenského zákona.","s. 129"],
-["Živnosti",1,1,"Podľa požiadaviek na odbornú spôsobilosť delíme živnosti na:",["remeselné, viazané a voľné","obchodné, výrobné a poskytujúce služby","malé, stredné a veľké"],0,"Všetky tri sú ohlasovacie živnosti. Remeselné – príloha č. 1, viazané – príloha č. 2.","s. 130; prednáška 5"],
+["Živnosti",1,1,"Podľa požiadaviek na odbornú spôsobilosť delíme živnosti na:",["remeselné, viazané a voľné","obchodné, výrobné a poskytujúce služby","malé, stredné a veľké"],0,"Všetky tri sú ohlasovacie živnosti. Remeselné: príloha č. 1, viazané: príloha č. 2.","s. 130; prednáška 5"],
 ["Živnosti",1,1,"Podľa predmetu (charakteru) činnosti delíme živnosti na:",["obchodné, výrobné a poskytujúce služby","remeselné, viazané a voľné","koncesované a ohlasovacie"],0,"Obchod (maloobchod, veľkoobchod, pohostinstvo), výroba, služby.","s. 130"],
 ["Živnosti",0,1,"Remeselná živnosť vyžaduje odbornú spôsobilosť preukázanú:",["výučným listom (vyučením v odbore)","len čestným vyhlásením","maturitou z ľubovoľného odboru"],0,"Alebo iným dokladom o ukončení príslušného učebného/študijného odboru.","prednáška 5"],
 ["Živnosti",0,1,"Pri voľnej živnosti:",["sa nevyžaduje odborná spôsobilosť","treba výučný list","treba licenciu NBS"],0,"Napr. maloobchod, veľkoobchod, sprostredkovanie, administratívne služby, reklama.","prednáška 5"],
-["Živnosti",0,1,"Tesárstvo alebo kaderníctvo je živnosť:",["remeselná","viazaná","voľná"],0,"Remeselné živnosti vyžadujú vyučenie v odbore.","s. 129–130"],
+["Živnosti",0,1,"Tesárstvo alebo kaderníctvo je živnosť:",["remeselná","viazaná","voľná"],0,"Remeselné živnosti vyžadujú vyučenie v odbore.","s. 129-130"],
 ["Živnosti",0,2,"Vedenie účtovníctva je živnosť:",["viazaná","remeselná","voľná"],0,"Viazané živnosti vyžadujú inú odbornú spôsobilosť (príloha č. 2 živnostenského zákona).","s. 129"],
 ["Živnosti",0,1,"Maloobchod (kúpa tovaru a jeho predaj konečnému spotrebiteľovi) je živnosť:",["voľná","remeselná","viazaná"],0,"Najčastejšia voľná živnosť.","prednáška 5"],
-["Živnosti",0,1,"Všeobecné podmienky prevádzkovania živnosti fyzickou osobou sú:",["18 rokov, spôsobilosť na právne úkony, bezúhonnosť","vysokoškolské vzdelanie a prax","ZI 5 000 € a zápis do OR"],0,"Pri remeselných a viazaných pribúda osobitná podmienka – odborná spôsobilosť.","prednáška 5"],
+["Živnosti",0,1,"Všeobecné podmienky prevádzkovania živnosti fyzickou osobou sú:",["18 rokov, spôsobilosť na právne úkony, bezúhonnosť","vysokoškolské vzdelanie a prax","ZI 5 000 € a zápis do OR"],0,"Pri remeselných a viazaných pribúda osobitná podmienka: odborná spôsobilosť.","prednáška 5"],
 ["Živnosti",0,2,"Pri viazanej živnosti sa vyžaduje:",["iná ako remeselná odborná spôsobilosť (podľa prílohy č. 2)","žiadna spôsobilosť","len zápis do obchodného registra"],0,"Napr. vedenie účtovníctva, horská sprievodcovská činnosť.","prednáška 5"],
 ["Živnosti",0,2,"Živnostník je podnik:",["fyzickej osoby (podnik jednotlivca)","kapitálová spoločnosť","osobitný podnik"],0,"Podnik jednotlivca: živnosť, slobodné povolania, SHR.","s. 9, 123"],
 
@@ -495,39 +494,39 @@ const TEORIA = [
 ["Obchodné spoločnosti",0,1,"Hodnota nepeňažného vkladu do základného imania sa určuje:",["znaleckým posudkom","dohodou s bankou","podľa pôvodnej kúpnej ceny"],0,"Nepeňažný vklad = peniazmi oceniteľné hodnoty (nehnuteľnosť, auto, pohľadávka).","s. 10"],
 ["Obchodné spoločnosti",0,2,"Obchodná spoločnosť zaniká dňom:",["výmazu z obchodného registra","rozhodnutia o zrušení","predaja majetku"],0,"Zrušenie s likvidáciou alebo bez likvidácie, zánik výmazom z OR.","prednáška 5"],
 ["Obchodné spoločnosti",0,2,"Kritériom výberu právnej formy NIE JE:",["spôsob a rozsah ručenia","možnosti získania úveru","počet zákazníkov v regióne"],2,"Kritériá: ručenie, flexibilita org. štruktúry, účasť na riadení, kapitálová náročnosť, úver, delenie zisku, dane a odvody.","s. 186"],
-["Obchodné spoločnosti",0,2,"Vyrovnací (vyrovnávací) podiel vzniká:",["pri zániku účasti spoločníka – spoločnosť pokračuje","pri zrušení spoločnosti s likvidáciou","pri každoročnom delení zisku"],0,"Pri zrušení s likvidáciou je to podiel na likvidačnom zostatku.","prednáška 5"],
+["Obchodné spoločnosti",0,2,"Vyrovnací (vyrovnávací) podiel vzniká:",["pri zániku účasti spoločníka: spoločnosť pokračuje","pri zrušení spoločnosti s likvidáciou","pri každoročnom delení zisku"],0,"Pri zrušení s likvidáciou je to podiel na likvidačnom zostatku.","prednáška 5"],
 ["Obchodné spoločnosti",0,2,"Podiel na likvidačnom zostatku vzniká:",["pri zrušení spoločnosti s likvidáciou","pri vystúpení jedného spoločníka","pri zvýšení ZI"],0,"LZ = majetok po uspokojení všetkých veriteľov.","s. 147"],
 ["Obchodné spoločnosti",0,3,"Európska spoločnosť (SE) je nadnárodná obdoba:",["akciovej spoločnosti (ZI min. 120 000 €)","s. r. o.","družstva"],0,"Vždy musí byť prítomný cudzí (medzinárodný) prvok.","prednáška 5"],
-["Obchodné spoločnosti",0,3,"Minimálne základné imanie jednoduchej spoločnosti na akcie (j. s. a.) je:",["1 €","5 000 €","25 000 €"],0,"j. s. a. – startupy; akcie len zaknihované na meno; nemôže byť verejná.","prednáška 5"],
+["Obchodné spoločnosti",0,3,"Minimálne základné imanie jednoduchej spoločnosti na akcie (j. s. a.) je:",["1 €","5 000 €","25 000 €"],0,"j. s. a.: startupy; akcie len zaknihované na meno; nemôže byť verejná.","prednáška 5"],
 
 // ---------- Súvaha a imanie ----------
 ["Súvaha a imanie",1,1,"Súhrn majetkových hodnôt (vecí, pohľadávok a iných majetkových a nemajetkových práv a peniazmi oceniteľných hodnôt), ktoré patria podnikateľovi a slúžia na podnikanie, nazývame:",["základné imanie podniku","majetok podniku (obchodný majetok)","kapitál podniku"],1,"Obchodný majetok = právny pojem. V účtovníctve mu zodpovedajú aktíva.","s. 10"],
 ["Súvaha a imanie",1,1,"Medzi záväzky (cudzie zdroje) podniku patria napr.:",["vlastný a cudzí kapitál","záväzky voči dodávateľom, zamestnancom, iným inštitúciám a bankové úvery","bankové úvery a finančné účty"],1,"Finančné účty sú aktívum, vlastný kapitál nie je záväzok.","s. 10, 12"],
 ["Súvaha a imanie",1,1,"Medzi vlastné imanie podniku patrí:",["základné imanie a majetok","základné imanie, rezervný fond, VH minulých rokov a VH bežného obdobia","vlastný a cudzí kapitál"],1,"VI = ZI + kapitálové fondy + fondy zo zisku (napr. zákonný RF) + VH minulých rokov + VH bežného obdobia po zdanení.","s. 10, 12"],
 ["Súvaha a imanie",1,1,"Súvaha je výkaz o stave majetku a zdrojov jeho krytia:",["k určitému dňu","za celé účtovné obdobie","za posledných 5 rokov"],0,"Súvaha = stavová veličina k dátumu (napr. k 31. 12.).","s. 11"],
-["Súvaha a imanie",1,1,"Aktíva súvahy predstavujú:",["majetok – čo podnik má (neobežný + obežný)","zdroje krytia – z čoho to má","len peniaze na účtoch"],0,"Ľavá strana = majetková štruktúra.","s. 11"],
-["Súvaha a imanie",1,1,"Pasíva súvahy predstavujú:",["zdroje krytia majetku – vlastné imanie a záväzky","neobežný a obežný majetok","iba bankové úvery"],0,"Pravá strana = kapitálová štruktúra (vlastné a cudzie zdroje).","s. 11"],
+["Súvaha a imanie",1,1,"Aktíva súvahy predstavujú:",["majetok: čo podnik má (neobežný + obežný)","zdroje krytia: z čoho to má","len peniaze na účtoch"],0,"Ľavá strana = majetková štruktúra.","s. 11"],
+["Súvaha a imanie",1,1,"Pasíva súvahy predstavujú:",["zdroje krytia majetku: vlastné imanie a záväzky","neobežný a obežný majetok","iba bankové úvery"],0,"Pravá strana = kapitálová štruktúra (vlastné a cudzie zdroje).","s. 11"],
 ["Súvaha a imanie",1,1,"Bilančná rovnosť v súvahe znamená:",["aktíva = pasíva","aktíva = záväzky","vlastné imanie = základné imanie"],0,"Vďaka nej sa dá chýbajúca položka dopočítať.","s. 12"],
-["Súvaha a imanie",1,1,"Obchodný majetok je ___ pojem, aktíva sú ___ pojem.",["právny; účtovný","účtovný; právny","daňový; štatistický"],0,"Obchodný majetok – Obchodný zákonník; aktíva – účtovníctvo.","s. 10"],
-["Súvaha a imanie",1,1,"Čisté obchodné imanie je:",["obchodný majetok po odpočítaní záväzkov","obchodný majetok plus záväzky","základné imanie plus rezervný fond"],0,"ČOI = OM − Z; hodnotovo sa rovná vlastnému imaniu.","s. 10, 17"],
+["Súvaha a imanie",1,1,"Obchodný majetok je ___ pojem, aktíva sú ___ pojem.",["právny; účtovný","účtovný; právny","daňový; štatistický"],0,"Obchodný majetok: Obchodný zákonník; aktíva: účtovníctvo.","s. 10"],
+["Súvaha a imanie",1,1,"Čisté obchodné imanie je:",["obchodný majetok po odpočítaní záväzkov","obchodný majetok plus záväzky","základné imanie plus rezervný fond"],0,"ČOI = OM - Z; hodnotovo sa rovná vlastnému imaniu.","s. 10, 17"],
 ["Súvaha a imanie",1,2,"Obchodné imanie (podľa praktika) tvorí:",["obchodný majetok a záväzky (OI = OM + Z)","len vlastné imanie","obchodný majetok mínus záväzky"],0,"Je to širší pojem ako obchodný majetok. Príklad GREGOR: OI = 390 600 + 245 500 = 636 100 €.","s. 10, 17"],
 ["Súvaha a imanie",1,1,"Hodnotovo sa čisté obchodné imanie rovná:",["vlastnému imaniu","základnému imaniu","obchodnému majetku"],0,"Rozdiel je len v terminológii: ČOI = právny pojem, VI = účtovný pojem.","s. 17"],
-["Súvaha a imanie",0,2,"Ktorý pojem je najširší?",["obchodné imanie","obchodný majetok","čisté obchodné imanie"],0,"OI (majetok + záväzky) > obchodný majetok > ČOI (majetok − záväzky).","s. 10"],
+["Súvaha a imanie",0,2,"Ktorý pojem je najširší?",["obchodné imanie","obchodný majetok","čisté obchodné imanie"],0,"OI (majetok + záväzky) > obchodný majetok > ČOI (majetok - záväzky).","s. 10"],
 ["Súvaha a imanie",0,1,"Softvér a oceniteľné práva (patenty, ochranné známky) patria do:",["dlhodobého nehmotného majetku","dlhodobého hmotného majetku","zásob"],0,"Neobežný majetok → DNM.","s. 13"],
 ["Súvaha a imanie",0,1,"Pozemky, stavby a stroje patria do:",["dlhodobého hmotného majetku","dlhodobého finančného majetku","obežného majetku"],0,"Neobežný majetok → DHM.","s. 13"],
 ["Súvaha a imanie",0,2,"Podielové cenné papiere a podiely v ovládanej osobe patria do:",["dlhodobého finančného majetku","finančných účtov","kapitálových fondov"],0,"Neobežný majetok → DFM.","s. 13"],
-["Súvaha a imanie",0,1,"Materiál a výrobky na sklade patria do:",["zásob (obežný majetok)","neobežného majetku","vlastného imania"],0,"Obežný majetok: zásoby, pohľadávky, finančné účty.","s. 13–14"],
+["Súvaha a imanie",0,1,"Materiál a výrobky na sklade patria do:",["zásob (obežný majetok)","neobežného majetku","vlastného imania"],0,"Obežný majetok: zásoby, pohľadávky, finančné účty.","s. 13-14"],
 ["Súvaha a imanie",0,1,"Peniaze v pokladni a na bankovom účte sú v súvahe ako:",["finančné účty (obežný majetok)","záväzky","dlhodobý finančný majetok"],0,"Finančné účty = peniaze + účty v bankách.","s. 14"],
 ["Súvaha a imanie",0,2,"Rezervy sa v súvahe vykazujú:",["v pasívach medzi záväzkami (cudzími zdrojmi)","v aktívach","vo vlastnom imaní"],0,"V príkladoch AMELIA a GREGOR sú rezervy súčasťou záväzkov.","s. 14, 16"],
 ["Súvaha a imanie",0,3,"Emisné ážio sa v súvahe vykazuje:",["vo vlastnom imaní (kapitálové fondy)","medzi záväzkami","vo finančnom majetku"],0,"Štruktúra súvahy: A.I ZI, A.II emisné ážio, A.III ostatné kapitálové fondy…","s. 12"],
 ["Súvaha a imanie",0,1,"Zákonný rezervný fond patrí v súvahe do:",["vlastného imania (fondy zo zisku)","záväzkov","obežného majetku"],0,"Fondy tvorené zo zisku sú zložkou VI.","s. 12"],
-["Súvaha a imanie",1,1,"Dlhodobú pôžičku od inej firmy dlžník eviduje ako ___, veriteľ ako ___.",["záväzok; pohľadávku","pohľadávku; záväzok","vlastné imanie; aktívum"],0,"Pozor na zadania typu KATA / BANELA – pôžička je u dlžníka v záväzkoch.","s. 14; písomka ZS2025 G"],
-["Súvaha a imanie",0,1,"Pohľadávka je:",["právo veriteľa požadovať od dlžníka plnenie","povinnosť dlžníka zaplatiť","vklad spoločníka do ZI"],0,"Záväzok je opačný stav – povinnosť dlžníka uhradiť dlh.","s. 10"],
+["Súvaha a imanie",1,1,"Dlhodobú pôžičku od inej firmy dlžník eviduje ako ___, veriteľ ako ___.",["záväzok; pohľadávku","pohľadávku; záväzok","vlastné imanie; aktívum"],0,"Pozor na zadania typu KATA / BANELA: pôžička je u dlžníka v záväzkoch.","s. 14; písomka ZS2025 G"],
+["Súvaha a imanie",0,1,"Pohľadávka je:",["právo veriteľa požadovať od dlžníka plnenie","povinnosť dlžníka zaplatiť","vklad spoločníka do ZI"],0,"Záväzok je opačný stav: povinnosť dlžníka uhradiť dlh.","s. 10"],
 ["Súvaha a imanie",0,3,"Majetok (aktíva) je v súvahe členený prioritne podľa:",["funkcie v transformačnom procese (neobežný, obežný) a časového hľadiska","vlastníctva (vlastný a cudzí)","abecedy"],0,"Pasíva sa členia prioritne podľa vlastníctva (vlastné, cudzie) a potom podľa času.","s. 11"],
-["Súvaha a imanie",0,3,"Kapitál (pasíva) je v súvahe členený prioritne podľa:",["vlastníctva – vlastný a cudzí kapitál, potom podľa času","funkcie v transformačnom procese","likvidity"],0,"Pri zohľadnení času: krátkodobé a dlhodobé záväzky.","s. 11"],
-["Súvaha a imanie",0,2,"Vlastné imanie je hlavným ukazovateľom:",["finančnej nezávislosti (vlastné zdroje financovania majetku)","zadlženosti","obratu zásob"],0,"VI = ekonomický – účtovný pojem.","s. 10"],
-["Súvaha a imanie",1,1,"Ak firma ukončila rok so stratou, VH bežného obdobia v pasívach je:",["záporný – znižuje vlastné imanie","kladný","vykázaný medzi záväzkami"],0,"Typ písomky FELIX/OMA a GREGOR: VH bežného obdobia dopočítaš ako zápornú hodnotu.","s. 16; písomka ZS2025 F"],
-["Súvaha a imanie",1,2,"Kapitalizácia pohľadávky veriteľa (vklad pohľadávky do ZI dlžníka) spôsobí u dlžníka:",["zvýšenie ZI aj VI a zníženie záväzkov","zníženie ZI","zvýšenie záväzkov"],0,"Príklad KALIA: ZI 50 000 → 116 000, VI 65 000 → 131 000, záväzky 115 000 → 49 000.","s. 131–132; písomka ZS2025 G"],
+["Súvaha a imanie",0,3,"Kapitál (pasíva) je v súvahe členený prioritne podľa:",["vlastníctva: vlastný a cudzí kapitál, potom podľa času","funkcie v transformačnom procese","likvidity"],0,"Pri zohľadnení času: krátkodobé a dlhodobé záväzky.","s. 11"],
+["Súvaha a imanie",0,2,"Vlastné imanie je hlavným ukazovateľom:",["finančnej nezávislosti (vlastné zdroje financovania majetku)","zadlženosti","obratu zásob"],0,"VI = ekonomický - účtovný pojem.","s. 10"],
+["Súvaha a imanie",1,1,"Ak firma ukončila rok so stratou, VH bežného obdobia v pasívach je:",["záporný: znižuje vlastné imanie","kladný","vykázaný medzi záväzkami"],0,"Typ písomky FELIX/OMA a GREGOR: VH bežného obdobia dopočítaš ako zápornú hodnotu.","s. 16; písomka ZS2025 F"],
+["Súvaha a imanie",1,2,"Kapitalizácia pohľadávky veriteľa (vklad pohľadávky do ZI dlžníka) spôsobí u dlžníka:",["zvýšenie ZI aj VI a zníženie záväzkov","zníženie ZI","zvýšenie záväzkov"],0,"Príklad KALIA: ZI 50 000 → 116 000, VI 65 000 → 131 000, záväzky 115 000 → 49 000.","s. 131-132; písomka ZS2025 G"],
 ["Súvaha a imanie",1,2,"Výška obchodného podielu spoločníka v s. r. o. sa určí ako:",["podiel jeho vkladu na základnom imaní (v %)","podiel na aktívach","podiel na tržbách"],0,"Výška podielu = vklad / ZI × 100 %. Hodnota podielu = výška × VI.","s. 132"],
 ["Súvaha a imanie",0,1,"Majetok môže podnikateľ nadobudnúť z:",["vlastných alebo cudzích zdrojov","len z vlastných zdrojov","len z bankových úverov"],0,"Preto platí majetok = vlastné imanie + záväzky.","s. 12"],
 ["Súvaha a imanie",0,2,"Bilančný princíp hovorí, že na majetok sa pozeráme z hľadiska:",["formy, v akej sa nachádza, a zdrojov, z ktorých je financovaný","ceny a množstva","času a miesta"],0,"Dve strany súvahy = dva pohľady na ten istý majetok.","s. 12"],
@@ -535,12 +534,12 @@ const TEORIA = [
 // ---------- Predpoklady podnikania ----------
 ["Predpoklady podnikania",1,1,"Medzi subjektívne predpoklady podnikania patria:",["odborné znalosti, skúsenosti a vlastnosti (iniciatívnosť, tvorivosť, sebamotivácia)","trhová ekonomika a príležitosti na trhu","funkcie štátu"],0,"Subjektívne = charakter podnikateľa.","s. 29"],
 ["Predpoklady podnikania",1,1,"Objektívne predpoklady podnikania vytvára:",["trhová ekonomika (príležitosti, zdroje, prostredie)","osobnosť podnikateľa","vzdelanie podnikateľa"],0,"Trhová ekonomika vytvára podmienky na vznik, nachádzanie a využívanie príležitostí.","s. 44"],
-["Predpoklady podnikania",1,1,"Vzdelanie a znalosti podnikateľa sú predpoklad:",["subjektívny","objektívny","prírodný"],0,"Pozor – vzdelanie a osobnosť NIE SÚ objektívne predpoklady.","s. 29"],
+["Predpoklady podnikania",1,1,"Vzdelanie a znalosti podnikateľa sú predpoklad:",["subjektívny","objektívny","prírodný"],0,"Pozor, vzdelanie a osobnosť NIE SÚ objektívne predpoklady.","s. 29"],
 ["Predpoklady podnikania",1,1,"Podnikateľské prostredie (trh, príležitosti) je predpoklad:",["objektívny","subjektívny","osobnostný"],0,"Objektívne predpoklady = trhová ekonomika a prostredie.","s. 44"],
 ["Predpoklady podnikania",0,1,"Typickou motiváciou zamestnanca (nie podnikateľa) je:",["stabilný príjem a sociálna bezpečnosť","nezávislosť a riadenie vlastnej práce","dosiahnutie zisku"],0,"Zamestnanec: stabilný príjem, sociálna bezpečnosť, využitie kvalifikácie, pokojná práca.","s. 29"],
 ["Predpoklady podnikania",0,1,"Medzi motívy podnikateľa NEPATRÍ:",["dosiahnutie nezávislosti","možnosť riadiť vlastnú prácu","pokojná práca so stabilným príjmom"],2,"Podnikateľ: nezávislosť, riadenie vlastnej práce, lepšie postavenie, zisk, frustrácia vo veľkých podnikoch, sebarealizácia.","s. 29"],
 ["Predpoklady podnikania",1,1,"Medzi funkcie štátu podľa praktika patria:",["regulačná a stabilizačná, redistribučná, alokačná","plánovacia, kontrolná, trestná","marketingová, výrobná, finančná"],0,"Štát podporuje pôsobenie trhu a stabilizuje podnikateľské prostredie.","s. 45"],
-["Predpoklady podnikania",0,1,"Regulačná a stabilizačná funkcia štátu znamená:",["vytvárať stabilné podmienky – právny štát, vymáhateľnosť práva, stabilita meny","prerozdeľovať príjmy sociálne slabším","poskytovať verejné statky"],0,"Aj tlmenie nepriaznivých vplyvov vonkajšieho prostredia.","s. 45"],
+["Predpoklady podnikania",0,1,"Regulačná a stabilizačná funkcia štátu znamená:",["vytvárať stabilné podmienky: právny štát, vymáhateľnosť práva, stabilita meny","prerozdeľovať príjmy sociálne slabším","poskytovať verejné statky"],0,"Aj tlmenie nepriaznivých vplyvov vonkajšieho prostredia.","s. 45"],
 ["Predpoklady podnikania",0,1,"Redistribučná funkcia štátu:",["zmierňuje sociálne neúnosné dôsledky rozdeľovania podmieneného trhom","zabezpečuje stabilitu meny","určuje ceny tovarov"],0,"Prerozdeľovanie.","s. 45"],
 ["Predpoklady podnikania",0,1,"Alokačná funkcia štátu:",["napráva zlyhania trhu v ponuke a distribúcii verejných statkov","zvyšuje dane podnikateľom","priamo riadi podniky"],0,"Účelné hospodárenie s prostriedkami daňových poplatníkov.","s. 45"],
 ["Predpoklady podnikania",0,2,"Inštitúciou na podporu podnikania v SR je napr.:",["Slovak Business Agency (SBA) a regionálne poradenské centrá (RPIC)","Národná diaľničná spoločnosť","Sociálna poisťovňa"],0,"Aj podnikateľské inovačné centrá, centrá prvého kontaktu, inkubátory.","s. 45"],
@@ -550,18 +549,18 @@ const TEORIA = [
 ["Predpoklady podnikania",0,2,"Vnútorná podnikavosť znamená:",["odhaľovať a využívať možnosti vo vlastnom podniku (obstaranie, výroba, odbyt, manažment)","exportovať na nové trhy","zakladať dcérske spoločnosti"],0,"Dôraz na racionalitu, hospodárnosť, súťaživosť medzi pracovníkmi.","s. 49"],
 ["Predpoklady podnikania",0,2,"Pri posudzovaní podnikateľského nápadu (tab. 2.4) sa NEHODNOTÍ:",["úžitok pre zákazníka a trhový potenciál","potreba zdrojov a ekonomická efektívnosť","výška dôchodku podnikateľa"],2,"Okruhy: úžitok pre zákazníka, trhový potenciál, potreba zdrojov, ekonomická efektívnosť, konkurencieschopnosť.","s. 49"],
 ["Predpoklady podnikania",0,2,"Podľa prednášky sú predpoklady podnikania:",["objektívne, subjektívne a právne","len finančné","technické a výrobné"],0,"Právne = legislatíva, najmä Obchodný zákonník.","prednáška 1"],
-["Predpoklady podnikania",0,3,"Test orientácie v kariére (C. B. Derr) v praktiku hodnotí:",["intenzitu preferencií v kariére (písmená V, W, X, Y, Z)","inteligenčný kvocient","finančnú situáciu"],0,"30 dvojíc výpovedí; od 2 slabá, od 6 stredná, od 10 silná intenzita.","s. 29–33"],
-["Predpoklady podnikania",0,2,"Každá dobrá podnikateľská príležitosť je podľa praktika:",["osobná – čo je príležitosť pre jedného, nemusí byť pre druhého","univerzálna pre všetkých","daná štátom"],0,"Autori nápadov sú vnímaví na podnety z okolia.","s. 46"],
+["Predpoklady podnikania",0,3,"Test orientácie v kariére (C. B. Derr) v praktiku hodnotí:",["intenzitu preferencií v kariére (písmená V, W, X, Y, Z)","inteligenčný kvocient","finančnú situáciu"],0,"30 dvojíc výpovedí; od 2 slabá, od 6 stredná, od 10 silná intenzita.","s. 29-33"],
+["Predpoklady podnikania",0,2,"Každá dobrá podnikateľská príležitosť je podľa praktika:",["osobná: čo je príležitosť pre jedného, nemusí byť pre druhého","univerzálna pre všetkých","daná štátom"],0,"Autori nápadov sú vnímaví na podnety z okolia.","s. 46"],
 
 // ---------- Podnikateľ, manažér, líder ----------
-["Podnikateľ, manažér, líder",1,1,"Zodpovední za riadenie, výsledky hospodárenia a reprezentáciu podniku voči tretím osobám sú:",["majitelia podniku","marketingoví zamestnanci","manažéri"],2,"Tab. 2.3: manažéri preberajú zodpovednosť za riadenie podniku a jeho výsledky a reprezentujú podnik voči tretím osobám.","s. 40–41; písomka (ALICA)"],
+["Podnikateľ, manažér, líder",1,1,"Zodpovední za riadenie, výsledky hospodárenia a reprezentáciu podniku voči tretím osobám sú:",["majitelia podniku","marketingoví zamestnanci","manažéri"],2,"Tab. 2.3: manažéri preberajú zodpovednosť za riadenie podniku a jeho výsledky a reprezentujú podnik voči tretím osobám.","s. 40-41; písomka (ALICA)"],
 ["Podnikateľ, manažér, líder",1,1,"Podnikateľ podľa praktika predstavuje:",["prienik manažéra a lídra","protiklad manažéra","zamestnanca bez vlastníctva"],0,"V podnikateľovi je kúsok manažéra aj lídra.","s. 40"],
-["Podnikateľ, manažér, líder",1,1,"Ktorý z nasledujúcich NIE JE rozdiel medzi podnikateľom a manažérom podľa praktika?",["čas a vlastníctvo","prístup k chybám a postoj k riziku","počet jazykov, ktoré ovláda"],2,"8 rozdielov: čas, vlastníctvo, cieľ, získavanie skúseností, prístup k chybám, životné priority, finančná motivácia, postoj k riziku.","s. 37–38"],
+["Podnikateľ, manažér, líder",1,1,"Ktorý z nasledujúcich NIE JE rozdiel medzi podnikateľom a manažérom podľa praktika?",["čas a vlastníctvo","prístup k chybám a postoj k riziku","počet jazykov, ktoré ovláda"],2,"8 rozdielov: čas, vlastníctvo, cieľ, získavanie skúseností, prístup k chybám, životné priority, finančná motivácia, postoj k riziku.","s. 37-38"],
 ["Podnikateľ, manažér, líder",1,1,"Zodpovednosť podnikateľa vyplýva najmä z:",["vlastníctva podniku","pracovnej zmluvy","rozhodnutia dozornej rady"],0,"Manažér je zamestnanec, podnikateľ je vlastník.","s. 40"],
 ["Podnikateľ, manažér, líder",0,1,"Manažéri sa sústreďujú skôr na:",["krátkodobé a materiálne výsledky, stabilitu a kontrolu","víziu a nemateriálne výsledky","vlastníctvo podniku"],0,"Manažéri milujú stabilitu, veľmi neriskujú, kontrolujú výkonnosť.","s. 41"],
 ["Podnikateľ, manažér, líder",0,1,"Lídri sa najlepšie uplatňujú:",["v krízach","pri rutinnej administratíve","pri vedení účtovníctva"],0,"Tab. 2.3.","s. 41"],
 ["Podnikateľ, manažér, líder",0,1,"Kto „zodpovednosť prenecháva iným“, definuje víziu do budúcna a hľadá spojencov?",["líder","manažér","komanditista"],0,"Manažér naopak preberá zodpovednosť za riadenie a hľadá spôsoby, ako poraziť konkurenciu.","s. 40"],
-["Podnikateľ, manažér, líder",0,2,"Kto „hľadá spôsoby, ako poraziť konkurenciu“ a „zlepšuje súčasný systém“?",["manažér","líder","akcionár"],0,"Tab. 2.3 – stĺpec manažéri.","s. 40–41"],
+["Podnikateľ, manažér, líder",0,2,"Kto „hľadá spôsoby, ako poraziť konkurenciu“ a „zlepšuje súčasný systém“?",["manažér","líder","akcionár"],0,"Tab. 2.3: stĺpec manažéri.","s. 40-41"],
 ["Podnikateľ, manažér, líder",0,2,"Podnikateľ získava zhodnotený kapitál vo forme:",["podielov na zisku (dividend)","mzdy podľa pracovnej zmluvy","tantiém ako zamestnanec"],0,"Je zainteresovaný na zhodnocovaní vlastného kapitálu vloženého do podniku.","s. 41"],
 ["Podnikateľ, manažér, líder",0,2,"Podľa Coveyho: „Manažéri ___. Lídri ___.“",["rozkazujú; komunikujú","komunikujú; rozkazujú","kontrolujú; účtujú"],0,"Riadiť = aby ľudia robili, čo treba; viesť = aby to robiť chceli.","s. 37"],
 ["Podnikateľ, manažér, líder",0,3,"Čo sa môže manažér naučiť od podnikateľa?",["priamočiarosť („ťah na bránu“) a využitie každej príležitosti","systematickú prácu a sebadisciplínu","vedenie účtovníctva"],0,"Podnikateľ sa naopak učí od manažéra systematickosť a sebadisciplínu.","s. 37"],
@@ -575,21 +574,21 @@ const TEORIA = [
 // ---------- Riziko ----------
 ["Riziko",1,1,"Riziko podnikania predstavuje podľa praktika:",["vplyv neistoty na ciele","istotu straty","len poistnú udalosť"],0,"Neistota = vývoj prostredia nie jednoznačným alebo plánovaným smerom.","s. 55"],
 ["Riziko",1,1,"Riziká, ktoré môžu vzniknúť z nestability finančných podnikových ukazovateľov, patria (z ponúknutých možností) medzi:",["ekonomické","politické","technické"],0,"Otázka z písomky (ALICA). Ekonomické riziká súvisia s nákladmi a hospodárením; v knihe sú ešte samostatne finančné riziká (úverové, likvidity).","s. 55; písomka"],
-["Riziko",1,1,"Riziká, ktoré môžu vzniknúť na základe poruchovosti strojov a technologických zariadení, nazývame:",["ekonomické","výrobné","technické"],2,"V praktiku (tab. 3.1, s. 58) je „zvýšenie poruchovosti technologického zariadenia“ uvedené pri technických rizikách. Výrobné riziká s nimi úzko súvisia (straty vo výrobnom procese) – ak cvičiaci učil inak, riaď sa ním.","s. 55, 58; písomka"],
+["Riziko",1,1,"Riziká, ktoré môžu vzniknúť na základe poruchovosti strojov a technologických zariadení, nazývame:",["ekonomické","výrobné","technické"],2,"V praktiku (tab. 3.1, s. 58) je „zvýšenie poruchovosti technologického zariadenia“ uvedené pri technických rizikách. Výrobné riziká s nimi úzko súvisia (straty vo výrobnom procese): ak cvičiaci učil inak, riaď sa ním.","s. 55, 58; písomka"],
 ["Riziko",1,1,"Riziká podľa vecnej náplne sú:",["technické, výrobné, ekonomické, trhové, finančné, politické","systematické a nesystematické","ovplyvniteľné a neovplyvniteľné"],0,"Šesť skupín podľa oblastí podnikových činností.","s. 55"],
 ["Riziko",1,1,"Podľa väzby na podnikateľské subjekty delíme riziká na:",["systematické (trhové) a nesystematické (špecifické)","technické a výrobné","čisté a poistné"],0,"Delenie podľa vplyvu ekonomického vývoja a väzby na subjekty.","s. 55"],
 ["Riziko",1,1,"Systematické riziká:",["vyplývajú zo zmien ekonomiky, ovplyvňujú všetky subjekty a dajú sa ovplyvniť len obmedzene","sú špecifické pre jeden podnik","vznikajú len pri poruchách strojov"],0,"Napr. hospodársky cyklus, inflácia, zmena daňových sadzieb.","s. 55"],
-["Riziko",1,1,"Nesystematické riziká:",["sú špecifické pre jednotlivé subjekty – podnik ich vie predvídať a ovplyvniť","ovplyvňujú celú ekonomiku","sú vždy politické"],0,"Ich zvládanie priamo ovplyvňuje konkurencieschopnosť podniku.","s. 55"],
+["Riziko",1,1,"Nesystematické riziká:",["sú špecifické pre jednotlivé subjekty: podnik ich vie predvídať a ovplyvniť","ovplyvňujú celú ekonomiku","sú vždy politické"],0,"Ich zvládanie priamo ovplyvňuje konkurencieschopnosť podniku.","s. 55"],
 ["Riziko",0,2,"Zvýšenie sadzby dane z príjmov je riziko:",["systematické","nesystematické","technické"],0,"Pôsobí na všetky podniky.","s. 56"],
 ["Riziko",0,2,"Závislosť firmy od niekoľkých kľúčových zamestnancov je riziko:",["nesystematické","systematické","politické"],0,"Je špecifické pre daný podnik.","s. 56"],
 ["Riziko",1,1,"Technické riziká sú spojené najmä s:",["uplatňovaním výsledkov vedecko-technického rozvoja (výskum, inovácie, vývoj nových výrobkov a technológií)","rastom cien energie","zmenou vlády"],0,"Napr. zaostávanie v inováciách, nevhodne zvolené technické vybavenie.","s. 55"],
-["Riziko",1,1,"Výrobné riziká:",["úzko súvisia s technickým rizikom a vyznačujú sa možnosťou strát vo výrobnom procese","vznikajú zmenou politickej situácie","súvisia so splácaním úverov"],0,"Prednáška: výrobné faktory – nedostatok surovín, nekvalifikovaní zamestnanci, kvalita produkcie.","s. 55; prednáška 2"],
-["Riziko",1,1,"Ekonomické riziká zahŕňajú najmä:",["nákladové riziká – rast nákupných cien surovín a energie","úverové riziko a riziko likvidity","zmeny politickej situácie"],0,"Prednáška: náklady, inflácia, pohľadávky.","s. 55"],
+["Riziko",1,1,"Výrobné riziká:",["úzko súvisia s technickým rizikom a vyznačujú sa možnosťou strát vo výrobnom procese","vznikajú zmenou politickej situácie","súvisia so splácaním úverov"],0,"Prednáška: výrobné faktory: nedostatok surovín, nekvalifikovaní zamestnanci, kvalita produkcie.","s. 55; prednáška 2"],
+["Riziko",1,1,"Ekonomické riziká zahŕňajú najmä:",["nákladové riziká: rast nákupných cien surovín a energie","úverové riziko a riziko likvidity","zmeny politickej situácie"],0,"Prednáška: náklady, inflácia, pohľadávky.","s. 55"],
 ["Riziko",1,1,"Trhové riziká súvisia s:",["úspešnosťou výrobkov a služieb na domácich a zahraničných trhoch (odbyt)","poruchami strojov","výskumom"],0,"Napr. pokles trhového podielu, zmena spotrebiteľských preferencií, vstup konkurenta.","s. 55"],
 ["Riziko",1,1,"Finančné riziká súvisia s:",["dostatkom a alokáciou vlastných a cudzích zdrojov (úverové riziko, riziko likvidity)","výskumom a vývojom","zmenou módy"],0,"Napr. nedostatočný cash flow, vysoký podiel cudzieho kapitálu.","s. 55"],
 ["Riziko",1,1,"Politické riziká:",["vyplývajú zo zmien v politike (makroekonomická a sociálna politika); nedajú sa ignorovať, len vyhodnotiť a riadiť","sú vždy poistiteľné","vznikajú pri nekvalitnom materiáli"],0,"Napr. zmena daňových zákonov, Zákonníka práce, odvodov.","s. 55"],
 ["Riziko",0,1,"Vstup nového konkurenta na trh je riziko (podľa vecnej náplne):",["trhové","technické","finančné"],0,"Súvisí s úspešnosťou na trhu.","s. 57"],
-["Riziko",0,2,"Kolísanie dodávok materiálu na výrobu je riziko:",["výrobné","politické","trhové"],0,"Ohrozuje výrobný proces.","s. 57–58; prednáška 2"],
+["Riziko",0,2,"Kolísanie dodávok materiálu na výrobu je riziko:",["výrobné","politické","trhové"],0,"Ohrozuje výrobný proces.","s. 57-58; prednáška 2"],
 ["Riziko",0,1,"Zmeny odvodových povinností a pracovnoprávnej legislatívy sú riziká:",["politické","technické","výrobné"],0,"Vyvolané zmenami v politickej oblasti.","s. 57"],
 ["Riziko",0,2,"Predlžovanie doby splatnosti pohľadávok a nedostatočný cash flow sú riziká:",["finančné","technické","politické"],0,"Týkajú sa zdrojov a likvidity.","s. 57"],
 ["Riziko",0,1,"Rast cien pohonných hmôt a energie je riziko:",["ekonomické","trhové","technické"],0,"Nákladové riziko.","s. 55, 57"],
@@ -602,14 +601,14 @@ const TEORIA = [
 ["Riziko",0,3,"Leasing namiesto kúpy strojov a znižovanie podielu fixných nákladov sú príklady:",["flexibility","poistenia","delenia rizika"],0,"Flexibilita = pružnosť (univerzálne zariadenia, prenájom, nižšie FN).","prednáška 2"],
 ["Riziko",0,3,"Spoločné podniky a nenávratné dotácie sú príklady:",["delenia rizika","transferu rizika","diverzifikácie"],0,"Riziko sa rozloží medzi viac subjektov.","prednáška 2"],
 ["Riziko",1,1,"Expertné hodnotenie posudzuje významnosť rizikového faktora podľa:",["pravdepodobnosti výskytu a intenzity negatívneho vplyvu","ceny a množstva","počtu zamestnancov"],0,"Čím pravdepodobnejší a silnejší dopad, tým významnejší faktor.","s. 59"],
-["Riziko",0,1,"Grafický nástroj expertného hodnotenia rizík je:",["mapa (matica) rizík","rozhodovací strom","súvaha"],0,"Osi: pravdepodobnosť (sotva nastane … takmer isto nastane) × dopad (nevýznamný … vysoký).","s. 59–60"],
+["Riziko",0,1,"Grafický nástroj expertného hodnotenia rizík je:",["mapa (matica) rizík","rozhodovací strom","súvaha"],0,"Osi: pravdepodobnosť (sotva nastane … takmer isto nastane) × dopad (nevýznamný … vysoký).","s. 59-60"],
 ["Riziko",0,2,"Medzi interné príčiny rizika patrí:",["precenenie schopností podnikateľa a chyby v strategickom manažmente","zmena hospodárskej politiky","zmeny medzinárodného prostredia"],0,"Interné: nedocenenie konkurencie, prekapitalizovanie/podkapitalizovanie, neochota k inováciám, byrokracia.","prednáška 2"],
 ["Riziko",0,3,"Riziko ovplyvniteľné je napr. ___, neovplyvniteľné napr. ___.",["kvalita; clo","clo; kvalita","inflácia; kvalita"],0,"Delenie podľa ovplyvniteľnosti (prednáška).","prednáška 2"],
-["Riziko",0,3,"Riziká v tmavosivých poliach matice rizík sú:",["neprijateľné – treba znížiť pravdepodobnosť alebo dopad","zanedbateľné","vždy poistené"],0,"Svetlosivé = nad hranicou prijateľnosti, opatrenia podľa efektívnosti.","s. 60"],
+["Riziko",0,3,"Riziká v tmavosivých poliach matice rizík sú:",["neprijateľné: treba znížiť pravdepodobnosť alebo dopad","zanedbateľné","vždy poistené"],0,"Svetlosivé = nad hranicou prijateľnosti, opatrenia podľa efektívnosti.","s. 60"],
 
 // ---------- Citlivosť a stromy ----------
 ["Citlivosť a stromy",1,1,"Pri analýze citlivosti sa naraz mení:",["vždy len jedna vstupná veličina, ostatné zostávajú nezmenené","všetky veličiny naraz","len fixné náklady"],0,"Preto metóda nezachytí vzájomné pôsobenie zmien.","s. 63"],
-["Citlivosť a stromy",1,1,"Zmena vstupnej veličiny pri analýze citlivosti sa robí v smere, ktorý:",["znižuje zisk – cena a množstvo klesajú, náklady rastú","zvyšuje zisk","nemení zisk"],0,"Všetky zmeny majú zisk znížiť, aby sa dali porovnať.","s. 64"],
+["Citlivosť a stromy",1,1,"Zmena vstupnej veličiny pri analýze citlivosti sa robí v smere, ktorý:",["znižuje zisk: cena a množstvo klesajú, náklady rastú","zvyšuje zisk","nemení zisk"],0,"Všetky zmeny majú zisk znížiť, aby sa dali porovnať.","s. 64"],
 ["Citlivosť a stromy",0,2,"Nevýhodou analýzy citlivosti je, že:",["neberie do úvahy vzájomné pôsobenie zmien viacerých veličín","sa nedá použiť v tabuľkovom programe","vyžaduje pravdepodobnosti"],0,"Mení sa vždy len jedna veličina.","s. 63"],
 ["Citlivosť a stromy",0,1,"Hodnotiacim kritériom pri analýze citlivosti môže byť napr.:",["zisk, čistá súčasná hodnota, celkové náklady, tržby","počet zamestnancov","farba výrobku"],0,"Najčastejšie zisk.","s. 63"],
 ["Citlivosť a stromy",1,1,"Najvýznamnejší rizikový faktor v analýze citlivosti je ten, ktorého zmena spôsobí:",["najväčší pokles zisku (v %)","najmenší pokles zisku","rast tržieb"],0,"Faktory sa zoradia podľa relatívneho poklesu zisku.","s. 64"],
@@ -617,15 +616,15 @@ const TEORIA = [
 ["Citlivosť a stromy",0,1,"Rozhodovací strom sa konštruuje:",["zľava doprava","sprava doľava","zhora nadol podľa abecedy"],0,"Opisuje rozhodnutia a náhodné udalosti chronologicky.","s. 68"],
 ["Citlivosť a stromy",1,1,"Kritériom rozhodovania v príklade TAMI je:",["očakávané tržby (vážený priemer) mínus náklady","len tržby pri vysokom dopyte","len náklady"],0,"Vyberie sa variant s najvyšším očakávaným efektom.","s. 69"],
 ["Citlivosť a stromy",0,2,"Rozhodovacie stromy sú vhodné najmä pri:",["viacetapovom rozhodovacom procese s jedným kritériom","jednorazovom výpočte dane","zostavovaní súvahy"],0,"Patria medzi najvýznamnejšie nástroje rozhodovacej analýzy.","s. 67"],
-["Citlivosť a stromy",0,1,"Váhami pri výpočte očakávanej hodnoty v rozhodovacom strome sú:",["pravdepodobnosti budúcich situácií","ceny výrobkov","počty zamestnancov"],0,"Vážený priemer: Σ(x·v)/Σv.","s. 69"],
+["Citlivosť a stromy",0,1,"Váhami pri výpočte očakávanej hodnoty v rozhodovacom strome sú:",["pravdepodobnosti budúcich situácií","ceny výrobkov","počty zamestnancov"],0,"Vážený priemer: Σ(x × v)/Σv.","s. 69"],
 
 // ---------- Okolie podniku ----------
-["Okolie podniku",1,1,"Podľa podoby väzby rozlišujeme vzťahy podniku s okolím:",["hmotné, finančné a informačné","horizontálne a vertikálne","mocenské, partnerské a konkurenčné"],0,"Obr. 4.1: postavenie (horizontálne, vertikálne), charakter (mocenské, konkurenčné, partnerské), podoba (hmotné, finančné, informačné). Na písomke bola možnosť „hmotné, nehmotné a finančné“ – vyber tú, ktorá obsahuje hmotné a finančné.","s. 79; písomka"],
+["Okolie podniku",1,1,"Podľa podoby väzby rozlišujeme vzťahy podniku s okolím:",["hmotné, finančné a informačné","horizontálne a vertikálne","mocenské, partnerské a konkurenčné"],0,"Obr. 4.1: postavenie (horizontálne, vertikálne), charakter (mocenské, konkurenčné, partnerské), podoba (hmotné, finančné, informačné). Na písomke bola možnosť „hmotné, nehmotné a finančné“: vyber tú, ktorá obsahuje hmotné a finančné.","s. 79; písomka"],
 ["Okolie podniku",1,1,"Podľa postavenia rozlišujeme väzby podniku s okolím:",["horizontálne a vertikálne","hmotné a finančné","mocenské a konkurenčné"],0,"Obr. 4.1.","s. 79"],
-["Okolie podniku",1,1,"Podľa charakteru väzieb rozlišujeme väzby:",["mocenské, konkurenčné a partnerské","hmotné, finančné a informačné","lokálne a globálne"],0,"Obr. 4.1, s. 80 (príklad TELPRO).","s. 79–80"],
-["Okolie podniku",1,1,"Vzťah podniku so štátom alebo obcou (dane, nariadenia, politiky) je väzba:",["vertikálna – mocenská","horizontálna – partnerská","horizontálna – konkurenčná"],0,"Prednáška: vertikálne = mocenské (štát, obec cez politiky smerom k podniku).","prednáška 3"],
-["Okolie podniku",1,1,"Vzťah podniku s dodávateľom, odberateľom alebo bankou je väzba:",["horizontálna – partnerská","vertikálna – mocenská","vertikálna – konkurenčná"],0,"Horizontálne väzby sú partnerské alebo konkurenčné.","prednáška 3"],
-["Okolie podniku",1,1,"Okolie podniku je:",["všetko za hranicami podniku – súhrn prvkov, s ktorými je v interakcii, a procesov, ktoré naň pôsobia","len konkurencia","vnútorné prostredie podniku"],0,"Ovplyvňuje správanie, stratégiu aj ciele podniku.","s. 77"],
+["Okolie podniku",1,1,"Podľa charakteru väzieb rozlišujeme väzby:",["mocenské, konkurenčné a partnerské","hmotné, finančné a informačné","lokálne a globálne"],0,"Obr. 4.1, s. 80 (príklad TELPRO).","s. 79-80"],
+["Okolie podniku",1,1,"Vzťah podniku so štátom alebo obcou (dane, nariadenia, politiky) je väzba:",["vertikálna: mocenská","horizontálna: partnerská","horizontálna: konkurenčná"],0,"Prednáška: vertikálne = mocenské (štát, obec cez politiky smerom k podniku).","prednáška 3"],
+["Okolie podniku",1,1,"Vzťah podniku s dodávateľom, odberateľom alebo bankou je väzba:",["horizontálna: partnerská","vertikálna: mocenská","vertikálna: konkurenčná"],0,"Horizontálne väzby sú partnerské alebo konkurenčné.","prednáška 3"],
+["Okolie podniku",1,1,"Okolie podniku je:",["všetko za hranicami podniku: súhrn prvkov, s ktorými je v interakcii, a procesov, ktoré naň pôsobia","len konkurencia","vnútorné prostredie podniku"],0,"Ovplyvňuje správanie, stratégiu aj ciele podniku.","s. 77"],
 ["Okolie podniku",0,2,"Prostredie podniku zahŕňa:",["vonkajšie (externé) aj vnútorné (interné) prostredie","len okolie","len zamestnancov"],0,"Okolie = vonkajšia časť prostredia.","s. 77"],
 ["Okolie podniku",1,1,"Typy okolia podniku sú:",["svetové, všeobecné (národné) a špecifické","horizontálne a vertikálne","technické a ekonomické"],0,"Svetové = medzinárodná úroveň; všeobecné = v rámci štátu; špecifické = konkrétny podnik.","s. 77"],
 ["Okolie podniku",1,1,"Špecifické okolie podniku je:",["pôsobenie prvkov všeobecného okolia na konkrétny podnik na konkrétnom mieste a v konkrétnom čase","okolie celej EÚ","len medzinárodné faktory"],0,"Prednáška: „ako všeobecné, ale bezprostredné“.","s. 77; prednáška 3"],
@@ -643,38 +642,38 @@ const TEORIA = [
 ["Okolie podniku",0,3,"Humanizácia (svetové okolie) súvisí s:",["uľahčovaním ľudskej práce a rozvojom osobnosti","zrýchľovaním procesov","ochranou prírody"],0,"Väčší podiel tvorivej práce.","prednáška 3"],
 ["Okolie podniku",0,3,"Starnutie obyvateľstva je podľa tab. 4.3 faktor:",["sociálno-kultúrny na národnej úrovni","ekonomický na lokálnej úrovni","prírodný na globálnej úrovni"],0,"Celosvetová migrácia = sociálno-kultúrny globálny.","s. 79"],
 ["Okolie podniku",0,2,"Klimatické zmeny sú podľa tab. 4.3 faktor:",["prírodný na globálnej úrovni","politicko-právny na lokálnej úrovni","technologický na národnej úrovni"],0,"Lokálne problémy s odpadmi = prírodný lokálny.","s. 79"],
-["Okolie podniku",0,3,"Úrokové miery v krajine sú podľa tab. 4.3 faktor:",["ekonomický – národný","ekonomický – lokálny","sociálno-kultúrny – globálny"],0,"Lokálne mzdové ohodnotenie = ekonomický lokálny; celosvetová konjunktúra/recesia = ekonomický globálny.","s. 78"],
-["Okolie podniku",0,1,"Z geografického hľadiska rozlišujeme faktory prostredia:",["lokálne, národné, globálne","horizontálne a vertikálne","hmotné a finančné"],0,"Tab. 4.3.","s. 78–79"],
+["Okolie podniku",0,3,"Úrokové miery v krajine sú podľa tab. 4.3 faktor:",["ekonomický: národný","ekonomický: lokálny","sociálno-kultúrny: globálny"],0,"Lokálne mzdové ohodnotenie = ekonomický lokálny; celosvetová konjunktúra/recesia = ekonomický globálny.","s. 78"],
+["Okolie podniku",0,1,"Z geografického hľadiska rozlišujeme faktory prostredia:",["lokálne, národné, globálne","horizontálne a vertikálne","hmotné a finančné"],0,"Tab. 4.3.","s. 78-79"],
 ["Okolie podniku",0,2,"PEST(LE) analýza sa používa na analýzu:",["všeobecného okolia (politické, ekonomické, sociálne, technologické, legislatívne, environmentálne faktory)","súvahy","rozhodovacích stromov"],0,"Prednáška 3.","prednáška 3"],
-["Okolie podniku",0,2,"Úhrada faktúry dodávateľovi prevodom z účtu je väzba podľa podoby:",["finančná","hmotná","informačná"],0,"Peňažný tok.","s. 79–80"],
-["Okolie podniku",0,2,"Dodanie múky od dodávateľa do pekárne je väzba podľa podoby:",["hmotná","finančná","informačná"],0,"Tok materiálu.","s. 79–80"],
-["Okolie podniku",0,3,"Správa o inšpekcii Štátnej veterinárnej a potravinovej správy je väzba podľa podoby:",["informačná","hmotná","finančná"],0,"Tok informácií (podľa charakteru zároveň mocenská).","s. 79–80"],
+["Okolie podniku",0,2,"Úhrada faktúry dodávateľovi prevodom z účtu je väzba podľa podoby:",["finančná","hmotná","informačná"],0,"Peňažný tok.","s. 79-80"],
+["Okolie podniku",0,2,"Dodanie múky od dodávateľa do pekárne je väzba podľa podoby:",["hmotná","finančná","informačná"],0,"Tok materiálu.","s. 79-80"],
+["Okolie podniku",0,3,"Správa o inšpekcii Štátnej veterinárnej a potravinovej správy je väzba podľa podoby:",["informačná","hmotná","finančná"],0,"Tok informácií (podľa charakteru zároveň mocenská).","s. 79-80"],
 ["Okolie podniku",0,2,"Ktorá politika štátu ovplyvňuje množstvo peňazí v obehu a úrokovú mieru?",["monetárna","fiškálna","štruktúrna"],0,"Fiškálna = verejné financie a prerozdeľovanie HDP.","prednáška 3"],
 ["Okolie podniku",0,2,"Štruktúrna politika štátu:",["brzdí alebo podporuje rozvoj vybraných odvetví a odborov","ovplyvňuje množstvo peňazí v obehu","riadi dôchodky"],0,"Prednáška 3.","prednáška 3"],
 
 // ---------- Ciele podniku ----------
-["Ciele podniku",1,1,"Ciele z hľadiska hierarchie (rozsahu pôsobnosti) sa delia na:",["vrcholový, strategické a základné","vrcholový, základné a pomocné","ekonomické, technické a politické"],1,"Vrcholový (primárny) → základné (podporné k vrcholovému) → pomocné (operatívne, funkčné oblasti).","s. 100–103; prednáška 4; písomka"],
+["Ciele podniku",1,1,"Ciele z hľadiska hierarchie (rozsahu pôsobnosti) sa delia na:",["vrcholový, strategické a základné","vrcholový, základné a pomocné","ekonomické, technické a politické"],1,"Vrcholový (primárny) → základné (podporné k vrcholovému) → pomocné (operatívne, funkčné oblasti).","s. 100-103; prednáška 4; písomka"],
 ["Ciele podniku",1,1,"Ciele podľa obsahu (vecnej náplne) sa delia na:",["ekonomické, technické a sociálne","vrcholový, základné a pomocné","dlhodobé, strednodobé a krátkodobé"],0,"Ekonomické ďalej na výkonové, finančné, výsledkové.","s. 105; prednáška 4; písomka"],
 ["Ciele podniku",1,1,"Ekonomické ciele sa ďalej členia na:",["výkonové, finančné a výsledkové","interné a externé","minimalistické a maximalistické"],0,"Tab. 5.5.","s. 105; prednáška 4"],
-["Ciele podniku",1,1,"Výkonové ciele sa vyjadrujú najmä:",["v naturálnych jednotkách (objem výroby, obrat v kusoch)","v peňažných jednotkách – zisk, náklady","vo vzťahoch medzi zamestnancami"],0,"Napr. „zvýšiť výrobu produktu A o 5 000 ks“.","s. 105; prednáška 4"],
+["Ciele podniku",1,1,"Výkonové ciele sa vyjadrujú najmä:",["v naturálnych jednotkách (objem výroby, obrat v kusoch)","v peňažných jednotkách: zisk, náklady","vo vzťahoch medzi zamestnancami"],0,"Napr. „zvýšiť výrobu produktu A o 5 000 ks“.","s. 105; prednáška 4"],
 ["Ciele podniku",1,1,"Výsledkové ciele sa týkajú:",["výnosov, nákladov, zisku, rentability a cash flow (v peňažných jednotkách)","kvality výstupu","pracovných podmienok"],0,"Napr. „dosiahnuť čistý zisk aspoň 50 000 €“, „rentabilita tržieb 5 %“.","s. 106; prednáška 4"],
 ["Ciele podniku",1,1,"Finančné ciele sa týkajú:",["štruktúry aktív a zdrojov, likvidity a finančných zdrojov","výskumu a vývoja","sponzorstva"],0,"Napr. „pomer vlastných a cudzích zdrojov 40 : 60“, „celková likvidita 2“.","s. 106; prednáška 4"],
-["Ciele podniku",1,1,"Technické ciele sa týkajú:",["výroby – kvalita výstupu, výskum a vývoj, využitie kapacity, nepodarkovosť","výšky dividend","miezd zamestnancov"],0,"Napr. „využitie kapacity aspoň 80 %“, „nepodarkovosť max. 0,1 %“.","s. 105–106; prednáška 4"],
+["Ciele podniku",1,1,"Technické ciele sa týkajú:",["výroby: kvalita výstupu, výskum a vývoj, využitie kapacity, nepodarkovosť","výšky dividend","miezd zamestnancov"],0,"Napr. „využitie kapacity aspoň 80 %“, „nepodarkovosť max. 0,1 %“.","s. 105-106; prednáška 4"],
 ["Ciele podniku",1,1,"Sociálne ciele orientované na spoločnosť (externé) sú napr.:",["tvorba pracovných miest, sponzorstvo","zvýšenie zisku o 10 %","zníženie nepodarkovosti"],0,"Interné sociálne ciele = zamestnanci (mzda, vzdelávanie, vzťahy, stabilita).","prednáška 4"],
-["Ciele podniku",1,1,"Cieľ „Zabezpečiť stravovanie zamestnancov v podnikovej jedálni“ je cieľ:",["sociálny (interný – orientovaný na zamestnancov)","technický","výsledkový"],0,"Tab. 5.6 – MARION.","s. 106"],
-["Ciele podniku",1,1,"Cieľ „Dosiahnuť čistý zisk minimálne 50 000 €“ je cieľ:",["ekonomický – výsledkový","technický","sociálny"],0,"Peňažne vyjadrený výsledok.","s. 106"],
+["Ciele podniku",1,1,"Cieľ „Zabezpečiť stravovanie zamestnancov v podnikovej jedálni“ je cieľ:",["sociálny (interný: orientovaný na zamestnancov)","technický","výsledkový"],0,"Tab. 5.6: MARION.","s. 106"],
+["Ciele podniku",1,1,"Cieľ „Dosiahnuť čistý zisk minimálne 50 000 €“ je cieľ:",["ekonomický: výsledkový","technický","sociálny"],0,"Peňažne vyjadrený výsledok.","s. 106"],
 ["Ciele podniku",0,2,"Cieľ „Zabezpečiť priemerné ročné využitie kapacity aspoň na 80 %“ je cieľ:",["technický","sociálny","finančný"],0,"Týka sa výroby.","s. 105"],
-["Ciele podniku",0,2,"Cieľ „Zabezpečiť celkovú likviditu podniku na úrovni 2“ je cieľ:",["ekonomický – finančný","technický","sociálny"],0,"Likvidita = finančný cieľ.","s. 106"],
+["Ciele podniku",0,2,"Cieľ „Zabezpečiť celkovú likviditu podniku na úrovni 2“ je cieľ:",["ekonomický: finančný","technický","sociálny"],0,"Likvidita = finančný cieľ.","s. 106"],
 ["Ciele podniku",1,1,"Podľa časového hľadiska delíme ciele na:",["dlhodobé (strategické), strednodobé (taktické), krátkodobé (operatívne)","vrcholové a pomocné","identické a konkurenčné"],0,"Príklad ZDRAVO (tab. 5.2).","s. 102, 108"],
 ["Ciele podniku",0,1,"Vrcholový (primárny) cieľ podniku je typicky:",["dlhodobá maximalizácia zisku alebo trhovej hodnoty podniku","zníženie odpadu pri strihaní materiálu","výmena dodávateľa"],0,"Prednáška 4: maximalizácia zisku / súčasnej hodnoty podniku.","prednáška 4"],
-["Ciele podniku",0,2,"Pomocné ciele sa týkajú najmä:",["funkčných oblastí (zásobovanie, výroba, predaj, financie) – sú operatívne","celého podniku","vízie"],0,"Príklad EMKA (tab. 5.3).","s. 103"],
-["Ciele podniku",1,1,"Podľa vzájomného vzťahu rozlišujeme ciele:",["identické, komplementárne, konkurenčné, indiferentné","výkonové, finančné, výsledkové","vrcholové, základné, pomocné"],0,"s. 110–111.","s. 110"],
+["Ciele podniku",0,2,"Pomocné ciele sa týkajú najmä:",["funkčných oblastí (zásobovanie, výroba, predaj, financie): sú operatívne","celého podniku","vízie"],0,"Príklad EMKA (tab. 5.3).","s. 103"],
+["Ciele podniku",1,1,"Podľa vzájomného vzťahu rozlišujeme ciele:",["identické, komplementárne, konkurenčné, indiferentné","výkonové, finančné, výsledkové","vrcholové, základné, pomocné"],0,"s. 110-111.","s. 110"],
 ["Ciele podniku",0,1,"Zníženie nákladov a rast zisku sú ciele:",["komplementárne","konkurenčné","indiferentné"],0,"Splnenie jedného podporuje druhý.","s. 111; prednáška 4"],
 ["Ciele podniku",0,1,"Rast miezd a minimalizácia personálnych nákladov sú ciele:",["konkurenčné","komplementárne","identické"],0,"Pôsobia protichodne.","s. 111"],
 ["Ciele podniku",0,2,"Zavedenie benefitu pre zamestnancov a zvýšenie výrobnej kapacity stroja sú ciele:",["indiferentné","konkurenčné","identické"],0,"Navzájom sa neovplyvňujú.","s. 111"],
 ["Ciele podniku",0,3,"Zvýšenie objemu predaja a zvýšenie ceny sú vo vzťahu k cieľu „zvýšenie obratu“ ciele:",["identické","indiferentné","konkurenčné"],0,"Vedú k rovnakému výsledku.","s. 110"],
 ["Ciele podniku",0,1,"Pravidlo SMART znamená, že cieľ má byť:",["špecifický, merateľný, akceptovaný, reálny, sledovateľný (časovo ohraničený)","stručný, moderný, ambiciózny, rýchly, tajný","strategický, manažérsky, administratívny, rizikový, technický"],0,"Specific, Measurable, Agreed (Achievable), Realistic, Trackable (Time-limited).","s. 107"],
-["Ciele podniku",0,1,"Poslanie (misia) podniku vyjadruje:",["zmysel existencie – čo sa robí a pre koho","kam podnik smeruje v budúcnosti","čo je pre niekoho cenné"],0,"Vízia = kam sa smeruje; hodnoty = čo je cenné.","s. 95"],
+["Ciele podniku",0,1,"Poslanie (misia) podniku vyjadruje:",["zmysel existencie: čo sa robí a pre koho","kam podnik smeruje v budúcnosti","čo je pre niekoho cenné"],0,"Vízia = kam sa smeruje; hodnoty = čo je cenné.","s. 95"],
 ["Ciele podniku",0,1,"Vízia podniku vyjadruje:",["predstavu o budúcom smerovaní a postavení podniku","výšku zisku na budúci rok","zoznam zamestnancov"],0,"Má byť inšpirujúca, jasná a predstavovať výzvu.","s. 95"],
 ["Ciele podniku",0,2,"Poslanie sa sústreďuje viac na ___, vízia na ___.",["súčasnosť; budúcnosť","budúcnosť; súčasnosť","minulosť; súčasnosť"],0,"Poslanie bez vízie vedie do slepej uličky, vízia bez poslania je fantázia.","s. 95"],
 ["Ciele podniku",0,2,"Hodnoty podniku vypovedajú o:",["vzťahu podniku k zainteresovaným stranám (čo je cenné a dôležité)","výške základného imania","štruktúre súvahy"],0,"Napr. bezpečnosť, kvalita, ústretovosť k zákazníkovi.","s. 95"],
@@ -691,7 +690,7 @@ const TEORIA = [
 ["v.o.s. a k.s.",1,1,"Spoločníci v. o. s. ručia za záväzky spoločnosti:",["celým svojím (aj súkromným) majetkom","do výšky nesplateného vkladu","neručia"],0,"Preto nemôžu byť neobmedzene ručiacimi spoločníkmi inde ani vykonávať živnosť.","s. 132"],
 ["v.o.s. a k.s.",1,1,"Zisk v. o. s. sa podľa Obchodného zákonníka delí:",["rovným dielom","podľa splatených vkladov","podľa súkromného majetku"],0,"Ak spoločenská zmluva neurčí inak.","s. 134"],
 ["v.o.s. a k.s.",1,1,"Úroky zo splatených kapitálových vkladov majú spoločníci v. o. s. nárok dostať:",["aj vtedy, keď spoločnosť dosiahne stratu","len pri zisku","nikdy"],0,"Úroky sú príjem z kapitálového majetku a sú nákladom spoločnosti.","s. 132, 135"],
-["v.o.s. a k.s.",1,1,"Zisk v. o. s. sa zdaňuje:",["u jednotlivých spoločníkov – spoločnosť nie je daňovníkom dane z príjmov PO","sadzbou 21 % za spoločnosť","nezdaňuje sa vôbec"],0,"v. o. s. však podáva daňové priznanie na vyčíslenie základu dane.","s. 133–134"],
+["v.o.s. a k.s.",1,1,"Zisk v. o. s. sa zdaňuje:",["u jednotlivých spoločníkov: spoločnosť nie je daňovníkom dane z príjmov PO","sadzbou 21 % za spoločnosť","nezdaňuje sa vôbec"],0,"v. o. s. však podáva daňové priznanie na vyčíslenie základu dane.","s. 133-134"],
 ["v.o.s. a k.s.",0,2,"Úroky zo SKV sú pre spoločníka v. o. s.:",["príjem z kapitálového majetku","príjem zo závislej činnosti","podiel na likvidačnom zostatku"],0,"Podiel na zisku = príjem z podnikania.","s. 134"],
 ["v.o.s. a k.s.",1,1,"Likvidačný zostatok v. o. s. sa podľa OZ delí:",["najprv vrátenie splatených vkladov, zvyšok rovným dielom","celý rovným dielom","celý podľa súkromného majetku"],0,"Príklad MARINA.","s. 135"],
 ["v.o.s. a k.s.",1,2,"Ak likvidačný zostatok v. o. s. nestačí na vrátenie splatených vkladov, delí sa:",["v pomere splatených vkladov","rovným dielom","podľa veku spoločníkov"],0,"Príklad MARINA, LZ 28 600 €.","s. 136"],
@@ -702,10 +701,10 @@ const TEORIA = [
 ["v.o.s. a k.s.",0,1,"Komanditná spoločnosť musí mať minimálne:",["1 komplementára a 1 komanditistu","2 komplementárov","5 komanditistov"],0,"Dva typy spoločníkov.","s. 139"],
 ["v.o.s. a k.s.",0,2,"Minimálny vklad komanditistu je:",["250 €","750 €","5 000 €"],0,"Prednáška 5.","prednáška 5"],
 ["v.o.s. a k.s.",1,1,"Zisk k. s. sa podľa OZ delí medzi komplementárov a komanditistov v pomere:",["50 : 50","podľa vkladov","70 : 30"],0,"Ak spoločenská zmluva neurčí inak.","s. 140"],
-["v.o.s. a k.s.",1,1,"Komplementári si svoju časť zisku k. s. delia:",["rovným dielom, pred zdanením (zdaní ho každý sám)","podľa SKV po zdanení 21 %","podľa súkromného majetku"],0,"Príklad NALEX: 16 191 / 3 = 5 397 € každému.","s. 140–141"],
-["v.o.s. a k.s.",1,1,"Komanditisti dostávajú podiel na zisku k. s.:",["po zdanení daňou z príjmov PO (21 %), podľa splatených vkladov","pred zdanením, rovným dielom","len pri likvidácii"],0,"Príklad NALEX: 16 191 − 21 % = 12 790,89 € delených podľa SKV.","s. 140–141"],
+["v.o.s. a k.s.",1,1,"Komplementári si svoju časť zisku k. s. delia:",["rovným dielom, pred zdanením (zdaní ho každý sám)","podľa SKV po zdanení 21 %","podľa súkromného majetku"],0,"Príklad NALEX: 16 191 / 3 = 5 397 € každému.","s. 140-141"],
+["v.o.s. a k.s.",1,1,"Komanditisti dostávajú podiel na zisku k. s.:",["po zdanení daňou z príjmov PO (21 %), podľa splatených vkladov","pred zdanením, rovným dielom","len pri likvidácii"],0,"Príklad NALEX: 16 191 - 21 % = 12 790,89 € delených podľa SKV.","s. 140-141"],
 ["v.o.s. a k.s.",0,2,"Obchodné vedenie k. s. vykonávajú:",["komplementári","komanditisti","valné zhromaždenie"],0,"Prednáška 5.","prednáška 5"],
-["v.o.s. a k.s.",1,2,"Pri likvidácii k. s., ak LZ nestačí na vrátenie všetkých vkladov, prednostné právo na vrátenie vkladov majú:",["komanditisti","komplementári","všetci rovnako"],0,"Zvyšok sa použije na vklady komplementárov pomerne podľa SKV.","s. 147–148"],
+["v.o.s. a k.s.",1,2,"Pri likvidácii k. s., ak LZ nestačí na vrátenie všetkých vkladov, prednostné právo na vrátenie vkladov majú:",["komanditisti","komplementári","všetci rovnako"],0,"Zvyšok sa použije na vklady komplementárov pomerne podľa SKV.","s. 147-148"],
 ["v.o.s. a k.s.",0,3,"Nevýhodou k. s. je:",["zložité delenie zisku a vyššie daňové zaťaženie komanditistov","povinné ZI 25 000 €","zákaz komanditistov podieľať sa na zisku"],0,"Výhoda: spojenie prvkov kapitálovej a personálnej spoločnosti.","prednáška 5"],
 ["v.o.s. a k.s.",0,1,"Komanditná spoločnosť patrí medzi spoločnosti:",["personálne (osobné)","kapitálové","osobitné podniky"],0,"Aj keď komanditisti ručia obmedzene.","s. 139"],
 
@@ -719,7 +718,7 @@ const TEORIA = [
 ["s.r.o.",0,1,"Štatutárnym orgánom s. r. o. je:",["konateľ (konatelia)","predstavenstvo","členská schôdza"],0,"Najvyšší orgán = valné zhromaždenie; kontrolný = dozorná rada (ak sa zriaďuje).","prednáška 5"],
 ["s.r.o.",0,1,"Najvyšším orgánom s. r. o. je:",["valné zhromaždenie","dozorná rada","konateľ"],0,"Prednáška 5.","prednáška 5"],
 ["s.r.o.",1,1,"Sadzba dane z príjmov PO pri výnosoch nad 100 000 € je (praktikum):",["21 %","15 %","19 %"],0,"Pri výnosoch do 100 000 € 15 % (praktikum; od 2025 zákon 10 %).","s. 151"],
-["s.r.o.",0,2,"Sadzba dane z príjmov PO pri výnosoch do 100 000 € je podľa praktika:",["15 %","21 %","35 %"],0,"Od roku 2025 zákon zaviedol pre túto skupinu 10 % – riaď sa tým, čo hovorí cvičiaci (v nastaveniach si to vieš prepnúť).","s. 151"],
+["s.r.o.",0,2,"Sadzba dane z príjmov PO pri výnosoch do 100 000 € je podľa praktika:",["15 %","21 %","35 %"],0,"Od roku 2025 zákon zaviedol pre túto skupinu 10 %: riaď sa tým, čo hovorí cvičiaci (v nastaveniach si to vieš prepnúť).","s. 151"],
 ["s.r.o.",1,1,"Správne poradie pri delení zisku v s. r. o. je:",["daň → RF → odmeny, fondy, investície → zvyšok podľa SKV","RF → daň → podiely","podiely → daň → RF"],0,"Postup z praktika.","s. 152"],
 ["s.r.o.",0,2,"Obchodný podiel v s. r. o.:",["predstavuje práva a povinnosti spoločníka; jeden spoločník má len jeden obchodný podiel","môže ho mať spoločník viac v tej istej spoločnosti","nedá sa previesť"],0,"Prednáška 5 (§ 114 OZ).","prednáška 5"],
 ["s.r.o.",0,2,"Likvidačný zostatok s. r. o. sa delí:",["vrátenie SKV + zvyšok ako zisk (podľa SKV)","rovným dielom","podľa súkromného majetku"],0,"Prednáška 5.","prednáška 5"],
@@ -732,9 +731,9 @@ const TEORIA = [
 ["a.s.",1,1,"Dividenda je:",["podiel z čistého zisku vyplácaný akcionárom na 1 akciu (% z menovitej hodnoty)","odmena členom predstavenstva","cena akcie na burze"],0,"Výška dividendy = podiel pripadajúci na 1 akciu.","s. 159"],
 ["a.s.",1,1,"Tantiémy sú:",["podiel na zisku pre členov predstavenstva a dozornej rady","dividendy prioritných akcionárov","úroky z úveru"],0,"Schvaľuje ich valné zhromaždenie; pri strate sa nevyplácajú.","s. 159"],
 ["a.s.",1,1,"Kurzová hodnota akcie je:",["cena, za ktorú sa akcia predáva a kupuje na sekundárnom trhu (podľa ponuky a dopytu)","vždy rovná menovitej hodnote","podiel na ZI"],0,"Môže byť vyššia aj nižšia ako menovitá hodnota.","s. 159"],
-["a.s.",1,1,"Prioritné akcie majú:",["prednostné právo na výplatu dividendy","dvojnásobné hlasovacie právo","neobmedzené ručenie"],0,"Dividendy PA sa vyplatia pred dividendami kmeňových akcií.","s. 159–160"],
-["a.s.",1,1,"Kmeňové akcie sú akcie:",["bez osobitných práv – dividenda zo zvyšku zisku po prioritných akciách","s prednostným právom na dividendu","bez práva na zisk"],0,"s. 159.","s. 159"],
-["a.s.",1,1,"Rezervný fond akciovej spoločnosti sa tvorí:",["pri vzniku 10 % ZI, ročne 10 % ČZ až do 20 % ZI","5 % ČZ do 10 % ZI","10 % ČZ do 50 % ZI"],0,"Stanovy môžu určiť vyšší prídel (napr. 15 % ČZ).","s. 160–161"],
+["a.s.",1,1,"Prioritné akcie majú:",["prednostné právo na výplatu dividendy","dvojnásobné hlasovacie právo","neobmedzené ručenie"],0,"Dividendy PA sa vyplatia pred dividendami kmeňových akcií.","s. 159-160"],
+["a.s.",1,1,"Kmeňové akcie sú akcie:",["bez osobitných práv: dividenda zo zvyšku zisku po prioritných akciách","s prednostným právom na dividendu","bez práva na zisk"],0,"s. 159.","s. 159"],
+["a.s.",1,1,"Rezervný fond akciovej spoločnosti sa tvorí:",["pri vzniku 10 % ZI, ročne 10 % ČZ až do 20 % ZI","5 % ČZ do 10 % ZI","10 % ČZ do 50 % ZI"],0,"Stanovy môžu určiť vyšší prídel (napr. 15 % ČZ).","s. 160-161"],
 ["a.s.",1,1,"Najvyšší orgán a. s. je ___, štatutárny ___, kontrolný ___.",["valné zhromaždenie; predstavenstvo; dozorná rada","predstavenstvo; valné zhromaždenie; konateľ","dozorná rada; konatelia; členská schôdza"],0,"Prednáška 5.","prednáška 5"],
 ["a.s.",0,2,"Súhrn menovitých hodnôt prioritných akcií nesmie prekročiť:",["polovicu ZI","10 % ZI","celé ZI"],0,"Príklad INVEST.","s. 162"],
 ["a.s.",0,2,"Akcie podľa formy môžu byť:",["listinné alebo zaknihované","kmeňové alebo prioritné","na meno alebo na doručiteľa"],0,"Podľa znenia: na meno / na doručiteľa. Podľa druhu: kmeňové / prioritné.","prednáška 5"],
@@ -744,17 +743,17 @@ const TEORIA = [
 ["a.s.",0,2,"Likvidačný zostatok a. s. sa delí:",["v pomere menovitých hodnôt akcií","rovným dielom","podľa počtu členov dozornej rady"],0,"Prednáška 5.","prednáška 5"],
 ["a.s.",0,2,"Akciovú spoločnosť môže založiť:",["1 právnická osoba alebo 2 a viac fyzických osôb","len 5 fyzických osôb","len štát"],0,"Zakladateľská zmluva alebo listina; stanovy.","prednáška 5"],
 ["a.s.",1,1,"Správne poradie pri delení zisku v a. s. je:",["daň → RF → tantiémy, investície, fondy → dividendy PA → dividendy KA","dividendy → daň → RF","RF → dividendy → daň"],0,"Postup z praktika (TRADE).","s. 160"],
-["a.s.",0,3,"Ak stanovy určia prídel do RF 15 % ČZ, spoločnosť:",["postupuje podľa stanov – môže dávať viac ako zákonné minimum","musí dať len 10 %","nesmie tvoriť RF"],0,"Príklad INVEST (s. 162).","s. 162"],
+["a.s.",0,3,"Ak stanovy určia prídel do RF 15 % ČZ, spoločnosť:",["postupuje podľa stanov: môže dávať viac ako zákonné minimum","musí dať len 10 %","nesmie tvoriť RF"],0,"Príklad INVEST (s. 162).","s. 162"],
 
 // ---------- Družstvo ----------
 ["Družstvo",1,1,"Družstvo zakladá minimálne:",["5 fyzických osôb alebo 2 právnické osoby","2 fyzické osoby","1 právnická osoba"],0,"Prednáška 5, praktikum s. 167.","s. 167"],
 ["Družstvo",1,1,"Minimálne (zapisované) základné imanie družstva je:",["1 250 €","5 000 €","25 000 €"],0,"s. 167.","s. 167"],
 ["Družstvo",1,1,"Členovia družstva za záväzky družstva:",["neručia","ručia celým majetkom","ručia do výšky nesplateného vkladu"],0,"Družstvo ručí celým svojím majetkom.","prednáška 5"],
-["Družstvo",1,1,"Nedeliteľný fond družstva sa tvorí:",["pri vzniku 10 % ZI, ročne aspoň 10 % ČZ až do 50 % ZI","5 % ČZ do 10 % ZI","10 % ČZ do 20 % ZI"],0,"Príklad POPCORN: 1 750 + 5 759,10 = 7 509,10 < 8 750 (50 % ZI) → treba dopĺňať aj ďalší rok.","s. 167–169"],
+["Družstvo",1,1,"Nedeliteľný fond družstva sa tvorí:",["pri vzniku 10 % ZI, ročne aspoň 10 % ČZ až do 50 % ZI","5 % ČZ do 10 % ZI","10 % ČZ do 20 % ZI"],0,"Príklad POPCORN: 1 750 + 5 759,10 = 7 509,10 < 8 750 (50 % ZI) → treba dopĺňať aj ďalší rok.","s. 167-169"],
 ["Družstvo",1,1,"Nedeliteľný fond družstva:",["sa nesmie počas trvania družstva rozdeliť medzi členov","sa vypláca členom pri odchode","je súčasťou záväzkov"],0,"Použitie: hospodárske účely podľa stanov, prekonanie nepriaznivého hospodárenia, krytie strát.","s. 167"],
 ["Družstvo",1,1,"Zisk na rozdelenie medzi členov družstva sa (ak stanovy neurčia inak) delí:",["pomerom splatených členských vkladov","rovným dielom","podľa rokov členstva"],0,"U členov, ktorí boli členmi len časť roka, sa podiel pomerne kráti.","s. 167"],
 ["Družstvo",1,1,"Vyrovnací podiel vzniká:",["pri zániku členstva (odchode člena) za trvania družstva","pri každoročnom delení zisku","pri zániku družstva likvidáciou"],0,"Rozhodujúci je stav čistého obchodného imania.","s. 167"],
-["Družstvo",1,1,"Pri výpočte vyrovnacieho podielu sa NEPRIHLIADA na:",["nedeliteľný fond a vklady členov s členstvom kratším ako 1 rok","základné imanie","zisk bežného obdobia"],0,"Základ = ČOI − NF − vklady členov < 1 rok.","s. 167"],
+["Družstvo",1,1,"Pri výpočte vyrovnacieho podielu sa NEPRIHLIADA na:",["nedeliteľný fond a vklady členov s členstvom kratším ako 1 rok","základné imanie","zisk bežného obdobia"],0,"Základ = ČOI - NF - vklady členov < 1 rok.","s. 167"],
 ["Družstvo",1,1,"Vyrovnací podiel člena sa určí pomerom:",["(jeho splatený vklad × ukončené roky členstva) / Σ(vklad × roky) všetkých oprávnených členov","jeho vklad / ZI","1 / počet členov"],0,"Tento pomer (koeficient) sa vynásobí základom pre VP.","s. 167"],
 ["Družstvo",1,1,"Najvyšší orgán družstva je ___, štatutárny ___, kontrolný ___.",["členská schôdza; predstavenstvo; kontrolná komisia","valné zhromaždenie; konatelia; dozorná rada","predstavenstvo; členská schôdza; audítor"],0,"Prednáška 5.","prednáška 5"],
 ["Družstvo",1,1,"Družstvo je:",["spoločenstvo neuzavretého počtu osôb založené na podnikanie alebo zabezpečovanie potrieb svojich členov","kapitálová spoločnosť s akciami","podnik jednotlivca"],0,"Hospodárske, sociálne alebo iné potreby členov.","s. 167"],
@@ -764,58 +763,58 @@ const TEORIA = [
 ["Družstvo",0,3,"Likvidačný zostatok družstva sa delí:",["podľa rovnakých zásad ako zisk","rovným dielom","podľa rokov členstva"],0,"Prednáška 5.","prednáška 5"],
 
 // ---------- Typológia podnikov ----------
-["Typológia podnikov",0,1,"Mikropodnik má podľa klasifikácie EÚ:",["0 – 9 zamestnancov","10 – 49 zamestnancov","50 – 249 zamestnancov"],0,"Malý 10–49, stredný 50–249, veľký 250+.","prednáška 5"],
-["Typológia podnikov",0,1,"Stredný podnik má podľa klasifikácie EÚ:",["50 – 249 zamestnancov","10 – 49 zamestnancov","250 a viac"],0,"Prednáška 5.","prednáška 5"],
-["Typológia podnikov",0,1,"Primárny sektor zahŕňa:",["prvovýrobu – získavanie surovín z prírody","spracovanie a stavebníctvo","služby"],0,"Sekundárny = spracovanie a stavebníctvo; terciárny = materiálne služby.","prednáška 5"],
+["Typológia podnikov",0,1,"Mikropodnik má podľa klasifikácie EÚ:",["0 - 9 zamestnancov","10 - 49 zamestnancov","50 - 249 zamestnancov"],0,"Malý 10-49, stredný 50-249, veľký 250+.","prednáška 5"],
+["Typológia podnikov",0,1,"Stredný podnik má podľa klasifikácie EÚ:",["50 - 249 zamestnancov","10 - 49 zamestnancov","250 a viac"],0,"Prednáška 5.","prednáška 5"],
+["Typológia podnikov",0,1,"Primárny sektor zahŕňa:",["prvovýrobu: získavanie surovín z prírody","spracovanie a stavebníctvo","služby"],0,"Sekundárny = spracovanie a stavebníctvo; terciárny = materiálne služby.","prednáška 5"],
 ["Typológia podnikov",0,3,"Kvartérny sektor zahŕňa:",["služby verejného charakteru (verejná správa, armáda, súdnictvo)","rozvojové služby (školstvo, veda, zdravotníctvo)","prvovýrobu"],0,"Kvintérny = rozvojové služby.","prednáška 5"],
-["Typológia podnikov",0,3,"Partnerský podnik je ten, v ktorom iný podnik vlastní podiel:",["25 – 50 %","menej ako 25 %","viac ako 50 %"],0,"Samostatný < 25 %, prepojený > 50 %.","prednáška 5"],
+["Typológia podnikov",0,3,"Partnerský podnik je ten, v ktorom iný podnik vlastní podiel:",["25 - 50 %","menej ako 25 %","viac ako 50 %"],0,"Samostatný < 25 %, prepojený > 50 %.","prednáška 5"],
 ["Typológia podnikov",0,2,"Podľa typu výroby rozlišujeme výrobu:",["hromadnú, sériovú, kusovú","primárnu, sekundárnu","verejnú, súkromnú"],0,"Technicko-organizačná charakteristika.","prednáška 5"],
 ["Typológia podnikov",0,2,"Malé a stredné podniky (MSP) tvoria v SR podľa SBA približne:",["99,9 % podnikateľských subjektov","50 % subjektov","10 % subjektov"],0,"Zamestnávajú takmer 75 % aktívnej pracovnej sily.","prednáška 5"],
 ["Typológia podnikov",0,1,"Podľa vlastníctva rozlišujeme podniky:",["súkromné, verejné a kombinované","malé a veľké","výrobné a obchodné"],0,"Prednáška 5.","prednáška 5"],
 ];
 
 // ---------------------------------------------------------------------
-// VZORCE (statické ABC – idú aj do bleskovky)
+// VZORCE (statické ABC: idú aj do bleskovky)
 // ---------------------------------------------------------------------
 const VZORCE = [
-["Súvaha a imanie",1,1,"Vlastné imanie =",["aktíva − záväzky","aktíva + záväzky","základné imanie + záväzky"],0,"Bilančná rovnica: A = VI + Z.","s. 12"],
-["Súvaha a imanie",1,1,"Záväzky (cudzie zdroje) =",["pasíva − vlastné imanie","aktíva + vlastné imanie","ZI − VI"],0,"Pasíva = aktíva.","s. 12"],
-["Súvaha a imanie",1,1,"Obchodné imanie (praktikum) =",["obchodný majetok + záväzky","obchodný majetok − záväzky","aktíva − vlastné imanie"],0,"GREGOR: 390 600 + 245 500 = 636 100 €.","s. 17"],
-["Súvaha a imanie",1,1,"Čisté obchodné imanie =",["obchodný majetok − záväzky","obchodný majetok + záväzky","ZI + RF"],0,"= vlastné imanie.","s. 17"],
-["Súvaha a imanie",1,1,"Obchodný majetok (v číslach zo súvahy) =",["súčet všetkých aktív","súčet vlastného imania","aktíva − záväzky"],0,"Obchodný majetok = súčet všetkých zložiek majetku.","s. 17"],
-["Súvaha a imanie",1,1,"VH bežného obdobia (dopočet zo súvahy) =",["VI − ZI − kapitálové fondy − fondy zo zisku − VH minulých rokov","aktíva − pasíva","ZI − VI"],0,"Ak vyjde záporné číslo, firma skončila so stratou.","s. 17"],
+["Súvaha a imanie",1,1,"Vlastné imanie =",["aktíva - záväzky","aktíva + záväzky","základné imanie + záväzky"],0,"Bilančná rovnica: A = VI + Z.","s. 12"],
+["Súvaha a imanie",1,1,"Záväzky (cudzie zdroje) =",["pasíva - vlastné imanie","aktíva + vlastné imanie","ZI - VI"],0,"Pasíva = aktíva.","s. 12"],
+["Súvaha a imanie",1,1,"Obchodné imanie (praktikum) =",["obchodný majetok + záväzky","obchodný majetok - záväzky","aktíva - vlastné imanie"],0,"GREGOR: 390 600 + 245 500 = 636 100 €.","s. 17"],
+["Súvaha a imanie",1,1,"Čisté obchodné imanie =",["obchodný majetok - záväzky","obchodný majetok + záväzky","ZI + RF"],0,"= vlastné imanie.","s. 17"],
+["Súvaha a imanie",1,1,"Obchodný majetok (v číslach zo súvahy) =",["súčet všetkých aktív","súčet vlastného imania","aktíva - záväzky"],0,"Obchodný majetok = súčet všetkých zložiek majetku.","s. 17"],
+["Súvaha a imanie",1,1,"VH bežného obdobia (dopočet zo súvahy) =",["VI - ZI - kapitálové fondy - fondy zo zisku - VH minulých rokov","aktíva - pasíva","ZI - VI"],0,"Ak vyjde záporné číslo, firma skončila so stratou.","s. 17"],
 ["Súvaha a imanie",1,2,"Výška obchodného podielu po kapitalizácii pohľadávky =",["kapitalizovaná pohľadávka / nové ZI × 100 %","pohľadávka / aktíva × 100 %","pohľadávka / pôvodné ZI × 100 %"],0,"Nové ZI = pôvodné ZI + pohľadávka.","s. 132"],
 ["Súvaha a imanie",1,2,"Účtovná hodnota obchodného podielu =",["výška podielu (%) × vlastné imanie (ČOI)","výška podielu × ZI","vklad × 2"],0,"KALIA: 56,89 % × 131 000 = 74 525,90 €.","s. 132"],
-["Základné pojmy",1,1,"Hospodársky výsledok (zisk pred zdanením) =",["výnosy − náklady","príjmy + výdavky","tržby × cena"],0,"Kladný = zisk, záporný = strata.","s. 10"],
-["Základné pojmy",1,1,"Čistý zisk =",["zisk pred zdanením − daň z príjmov","výnosy − daň","zisk + daň"],0,"Daň 21 % pri výnosoch nad 100 000 €.","s. 151"],
-["Citlivosť a stromy",1,1,"Z = Cj × Q − (FN + VNj × Q) vyjadruje:",["zisk (analýza citlivosti)","celkové náklady","tržby"],0,"Detailne: Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia].","s. 63"],
-["Citlivosť a stromy",0,1,"Celkové náklady CN =",["FN + VNj × Q","Cj × Q","FN − VNj"],0,"Fixné + variabilné náklady.","s. 63"],
-["Citlivosť a stromy",1,1,"Relatívny pokles zisku v analýze citlivosti =",["(Z₀ − Z₁) / Z₀ × 100 %","Z₁ / Z₀","(Z₁ − Z₀) × 10"],0,"DAMELA: 70 000 / 149 000 = 46,98 %.","s. 64"],
-["Citlivosť a stromy",1,1,"Očakávaná hodnota variantu v rozhodovacom strome =",["Σ(pravdepodobnosť × tržby) − náklady variantu","max(tržby) − náklady","tržby / pravdepodobnosť"],0,"TAMI: 0,5 × 450 000 + 0,5 × 240 000 − 120 000 = 225 000 €.","s. 69"],
-["Citlivosť a stromy",0,2,"Vážený priemer X =",["Σ(xᵢ · vᵢ) / Σvᵢ","Σxᵢ / n","max(x)"],0,"Váhy = pravdepodobnosti.","s. 69"],
+["Základné pojmy",1,1,"Hospodársky výsledok (zisk pred zdanením) =",["výnosy - náklady","príjmy + výdavky","tržby × cena"],0,"Kladný = zisk, záporný = strata.","s. 10"],
+["Základné pojmy",1,1,"Čistý zisk =",["zisk pred zdanením - daň z príjmov","výnosy - daň","zisk + daň"],0,"Daň 21 % pri výnosoch nad 100 000 €.","s. 151"],
+["Citlivosť a stromy",1,1,"Z = Cj × Q - (FN + VNj × Q) vyjadruje:",["zisk (analýza citlivosti)","celkové náklady","tržby"],0,"Detailne: Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia].","s. 63"],
+["Citlivosť a stromy",0,1,"Celkové náklady CN =",["FN + VNj × Q","Cj × Q","FN - VNj"],0,"Fixné + variabilné náklady.","s. 63"],
+["Citlivosť a stromy",1,1,"Relatívny pokles zisku v analýze citlivosti =",["(Z₀ - Z₁) / Z₀ × 100 %","Z₁ / Z₀","(Z₁ - Z₀) × 10"],0,"DAMELA: 70 000 / 149 000 = 46,98 %.","s. 64"],
+["Citlivosť a stromy",1,1,"Očakávaná hodnota variantu v rozhodovacom strome =",["Σ(pravdepodobnosť × tržby) - náklady variantu","max(tržby) - náklady","tržby / pravdepodobnosť"],0,"TAMI: 0,5 × 450 000 + 0,5 × 240 000 - 120 000 = 225 000 €.","s. 69"],
+["Citlivosť a stromy",0,2,"Vážený priemer X =",["Σ(xᵢ × vᵢ) / Σvᵢ","Σxᵢ / n","max(x)"],0,"Váhy = pravdepodobnosti.","s. 69"],
 ["a.s.",1,1,"Menovitá hodnota akcie =",["ZI / počet akcií","ČZ / počet akcií","kurz / úroková miera"],0,"TRADE: 422 400 / 12 800 = 33 €.","s. 159"],
 ["a.s.",1,1,"Počet prioritných akcií =",["počet akcií spolu × % podiel PA","ZI / % PA","počet KA × 2"],0,"TRADE: 12 800 × 0,2 = 2 560 ks.","s. 160"],
 ["a.s.",1,1,"Dividenda na 1 prioritnú akciu =",["% dividendy PA × menovitá hodnota","ČZ / počet PA","MH / % dividendy"],0,"TRADE: 33 × 0,07 = 2,31 €.","s. 161"],
-["a.s.",1,1,"Dividenda na 1 kmeňovú akciu =",["(zisk na rozdelenie − dividendy PA spolu) / počet KA","ZI / počet KA","ČZ / počet všetkých akcií"],0,"TRADE: 101 836,40 / 10 240 = 9,94 €.","s. 161"],
+["a.s.",1,1,"Dividenda na 1 kmeňovú akciu =",["(zisk na rozdelenie - dividendy PA spolu) / počet KA","ZI / počet KA","ČZ / počet všetkých akcií"],0,"TRADE: 101 836,40 / 10 240 = 9,94 €.","s. 161"],
 ["a.s.",1,1,"Kurzová hodnota akcie =",["(% dividendy × menovitá hodnota) / úroková miera","menovitá hodnota × úroková miera","dividenda × počet akcií"],0,"= dividenda na 1 akciu / úroková miera. TRADE PA: 2,31 / 0,03 = 77 €.","s. 159, 161"],
 ["a.s.",1,1,"Prídel do RF v a. s. (podľa OZ) =",["10 % ČZ (až do 20 % ZI); pri vzniku 10 % ZI","5 % ČZ (do 10 % ZI)","10 % ZI každý rok"],0,"Stanovy môžu určiť viac.","s. 160"],
 ["s.r.o.",1,1,"Prídel do RF v s. r. o. =",["5 % ČZ (až do 10 % ZI)","10 % ČZ (do 20 % ZI)","21 % zo zisku"],0,"V prvom ziskovom roku najviac 10 % ZI.","s. 152"],
 ["s.r.o.",1,1,"Podiel spoločníka s. r. o. na zisku =",["zisk na rozdelenie × jeho SKV / Σ SKV","zisk / počet spoločníkov","ČZ × vklad"],0,"AXA: Jonáš 3 150 / 25 250 = 12,48 %.","s. 153"],
 ["Družstvo",1,1,"Prídel do nedeliteľného fondu družstva =",["aspoň 10 % ČZ (až do 50 % ZI); pri vzniku 10 % ZI","5 % ČZ","20 % ZI"],0,"POPCORN: 10 % z 57 591 = 5 759,10 €.","s. 169"],
 ["Družstvo",1,1,"Podiel člena družstva na zisku =",["zisk na rozdelenie × jeho SČV / Σ SČV","zisk / počet členov","ČZ × roky členstva"],0,"SČV = splatený členský vklad.","s. 167"],
-["Družstvo",1,1,"Základ pre vyrovnací podiel =",["ČOI − nedeliteľný fond − vklady členov s členstvom < 1 rok","ZI − NF","ČZ − NF"],0,"ČOI = VI = Σ vkladov + NF + nerozdelený zisk + VH bežného obdobia (+ fondy).","s. 169, 179"],
+["Družstvo",1,1,"Základ pre vyrovnací podiel =",["ČOI - nedeliteľný fond - vklady členov s členstvom < 1 rok","ZI - NF","ČZ - NF"],0,"ČOI = VI = Σ vkladov + NF + nerozdelený zisk + VH bežného obdobia (+ fondy).","s. 169, 179"],
 ["Družstvo",1,1,"Vyrovnací podiel člena =",["základ × (SČV × roky) / Σ(SČV × roky)","základ / počet členov","SČV × roky"],0,"Len celé roky, len členovia s členstvom aspoň 1 rok.","s. 170"],
-["v.o.s. a k.s.",1,1,"Podiel komanditistu na zisku =",["(½ zisku − daň PO) × jeho SKV / Σ SKV komanditistov","½ zisku / počet komanditistov","zisk × 21 %"],0,"NALEX: (16 191 − 3 400,11) × 38,40 % = 4 911,70 €.","s. 141"],
+["v.o.s. a k.s.",1,1,"Podiel komanditistu na zisku =",["(½ zisku - daň PO) × jeho SKV / Σ SKV komanditistov","½ zisku / počet komanditistov","zisk × 21 %"],0,"NALEX: (16 191 - 3 400,11) × 38,40 % = 4 911,70 €.","s. 141"],
 ["v.o.s. a k.s.",1,1,"Podiel komplementára na zisku (OZ) =",["½ zisku / počet komplementárov (pred zdanením)","zisk × SKV","½ zisku po zdanení × SKV"],0,"NALEX: 16 191 / 3 = 5 397 €.","s. 140"],
 ["v.o.s. a k.s.",1,1,"Úrok zo splateného vkladu (v. o. s.) =",["splatený vklad × úroková sadzba","vklad × zisk","zisk × sadzba"],0,"MARINA: 8 800 × 0,06 = 528 €.","s. 133"],
-["v.o.s. a k.s.",1,1,"HV (zisk) v. o. s. =",["výnosy − (náklady + úroky zo SKV)","výnosy − náklady − daň 21 %","výnosy + úroky"],0,"MARINA: 115 060 − (78 820 + 2 116,80) = 34 123,20 €.","s. 134"],
-["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ stačí na vklady) =",["splatený vklad + (LZ − Σ vkladov) / počet spoločníkov","LZ / počet spoločníkov","LZ × vklad"],0,"Najprv vklady, zvyšok rovným dielom.","s. 135"],
-["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ nestačí na vklady) =",["LZ × vklad / Σ vkladov","LZ / počet spoločníkov","vklad − LZ"],0,"Pomer splatených vkladov.","s. 136"],
-["Riziko",0,2,"Významnosť rizika pri kvantitatívnom expertnom hodnotení =",["pravdepodobnosť × intenzita dopadu","pravdepodobnosť + dopad","dopad / pravdepodobnosť"],0,"Maximum 5 × 5 = 25.","s. 60–61"],
+["v.o.s. a k.s.",1,1,"HV (zisk) v. o. s. =",["výnosy - (náklady + úroky zo SKV)","výnosy - náklady - daň 21 %","výnosy + úroky"],0,"MARINA: 115 060 - (78 820 + 2 116,80) = 34 123,20 €.","s. 134"],
+["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ stačí na vklady) =",["splatený vklad + (LZ - Σ vkladov) / počet spoločníkov","LZ / počet spoločníkov","LZ × vklad"],0,"Najprv vklady, zvyšok rovným dielom.","s. 135"],
+["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ nestačí na vklady) =",["LZ × vklad / Σ vkladov","LZ / počet spoločníkov","vklad - LZ"],0,"Pomer splatených vkladov.","s. 136"],
+["Riziko",0,2,"Významnosť rizika pri kvantitatívnom expertnom hodnotení =",["pravdepodobnosť × intenzita dopadu","pravdepodobnosť + dopad","dopad / pravdepodobnosť"],0,"Maximum 5 × 5 = 25.","s. 60-61"],
 ["Citlivosť a stromy",0,2,"ROE (rentabilita vlastného kapitálu) =",["čistý zisk / vlastný kapitál × 100 %","čistý zisk / aktíva × 100 %","tržby / náklady"],0,"ROA = čistý zisk / aktíva × 100 %.","s. 63"],
 ["Citlivosť a stromy",0,2,"ROA (rentabilita aktív) =",["čistý zisk / aktíva × 100 %","čistý zisk / vlastný kapitál × 100 %","aktíva / pasíva"],0,"Miera zhodnotenia aktív.","s. 63"],
-["Základné pojmy",0,3,"Nákladovosť =",["náklady / výnosy (má byť menšia ako 1)","výnosy / náklady","zisk / náklady"],0,"Prednáška 1 – hospodárnosť.","prednáška 1"],
-["Základné pojmy",0,2,"Cash flow (peňažný tok) =",["príjmy − výdavky","výnosy − náklady","aktíva − pasíva"],0,"Prednáška 1 – finančná rovnováha.","prednáška 1"],
+["Základné pojmy",0,3,"Nákladovosť =",["náklady / výnosy (má byť menšia ako 1)","výnosy / náklady","zisk / náklady"],0,"Prednáška 1: hospodárnosť.","prednáška 1"],
+["Základné pojmy",0,2,"Cash flow (peňažný tok) =",["príjmy - výdavky","výnosy - náklady","aktíva - pasíva"],0,"Prednáška 1: finančná rovnováha.","prednáška 1"],
 ["a.s.",1,1,"Minimálna výška RF v a. s. =",["20 % ZI","10 % ZI","50 % ZI"],0,"s. r. o.: 10 % ZI; družstvo (NF): 50 % ZI.","s. 160"],
 ["Družstvo",1,1,"Minimálna výška nedeliteľného fondu družstva =",["50 % ZI","20 % ZI","10 % ZI"],0,"a. s.: 20 % ZI; s. r. o.: 10 % ZI.","s. 169"],
 ["s.r.o.",1,1,"Povinná výška RF v s. r. o. (strop povinných prídelov) =",["10 % ZI","20 % ZI","50 % ZI"],0,"Prídel 5 % ČZ ročne.","s. 152"],
@@ -823,10 +822,10 @@ const VZORCE = [
 ];
 
 // ---------------------------------------------------------------------
-// SLOVNÉ OTÁZKY – body = [text bodu, [kľúčové slová bez diakritiky]]
+// SLOVNÉ OTÁZKY: body = [text bodu, [kľúčové slová bez diakritiky]]
 // ---------------------------------------------------------------------
 const SLOVNE = [
-{t:"a.s.",s:1,q:"Charakterizujte akciovú spoločnosť.",z:"s. 159–162; prednáška 5; písomka (ALICA)",b:[
+{t:"a.s.",s:1,q:"Charakterizujte akciovú spoločnosť.",z:"s. 159-162; prednáška 5; písomka (ALICA)",b:[
  ["Kapitálová spoločnosť; ZI je rozvrhnuté na určitý počet akcií s menovitou hodnotou (Σ MH = ZI)",["akci","menovit","kapitalov"]],
  ["ZI min. 25 000 €; zakladá 1 PO alebo 2 a viac FO (zakladateľská zmluva/listina, stanovy)",["25 000","25000","zakladatel","stanov"]],
  ["Ručenie: spoločnosť celým majetkom, akcionári za záväzky neručia",["neruci","rucenie","ruci"]],
@@ -843,139 +842,139 @@ const SLOVNE = [
  ["Menovitá hodnota = podiel na ZI; kurzová hodnota = cena na sekundárnom trhu",["menovit","kurz"]],
  ["Kmeňové vs. prioritné akcie (prednostné právo na dividendu)",["kmenov","prioritn"]],
  ["Forma listinná/zaknihovaná, znenie na meno/na doručiteľa",["listinn","zaknihovan","dorucitel","na meno"]]]},
-{t:"Družstvo",s:1,q:"Charakterizujte družstvo podľa Obchodného zákonníka.",z:"s. 167–170; prednáška 5; písomka",b:[
+{t:"Družstvo",s:1,q:"Charakterizujte družstvo podľa Obchodného zákonníka.",z:"s. 167-170; prednáška 5; písomka",b:[
  ["Spoločenstvo neuzavretého počtu osôb založené na podnikanie alebo zabezpečovanie hospodárskych, sociálnych a iných potrieb členov",["neuzavret","potrieb","spolocenstv"]],
  ["Zakladá min. 5 FO alebo 2 PO; zapisované ZI min. 1 250 €; stanovy",["1 250","1250","5 fyzick","stanov"]],
  ["Ručenie: družstvo celým majetkom, členovia neručia",["neruci","ruci"]],
  ["Orgány: členská schôdza (najvyšší), predstavenstvo (štatutárny), kontrolná komisia",["clensk","schodz","kontroln"]],
  ["Nedeliteľný fond: pri vzniku 10 % ZI, ročne 10 % ČZ až do 50 % ZI; nesmie sa rozdeliť medzi členov",["nedelitel","50 %","50%"]],
  ["Zisk sa delí podľa splatených členských vkladov",["splaten","vklad"]],
- ["Vyrovnací podiel pri zániku členstva (ČOI − NF − vklady < 1 rok; vklad × roky)",["vyrovnac"]]]},
-{t:"Ciele podniku",s:1,q:"Charakterizujte ciele podľa vecnej náplne (obsahu) – uveďte aj príklady.",z:"s. 105–106; prednáška 4; písomka",b:[
- ["Ekonomické – výkonové (v naturálnych jednotkách), napr. zvýšiť výrobu o 5 000 ks",["vykonov","naturaln","ks"]],
- ["Ekonomické – finančné (štruktúra zdrojov, likvidita), napr. likvidita na úrovni 2",["financn","likvid"]],
- ["Ekonomické – výsledkové (zisk, náklady, rentabilita, cash flow), napr. čistý zisk aspoň 50 000 €",["vysledkov","zisk","rentabil"]],
- ["Technické – výroba, kvalita, využitie kapacity, výskum a vývoj, napr. nepodarkovosť max. 0,1 %",["technick","kvalit","kapacit","nepodark"]],
- ["Sociálne – interné (zamestnanci: mzdy, stravovanie, vzdelávanie) a externé (spoločnosť: pracovné miesta, sponzorstvo)",["socialn","zamestnan","sponzor"]],
+ ["Vyrovnací podiel pri zániku členstva (ČOI - NF - vklady < 1 rok; vklad × roky)",["vyrovnac"]]]},
+{t:"Ciele podniku",s:1,q:"Charakterizujte ciele podľa vecnej náplne (obsahu): uveďte aj príklady.",z:"s. 105-106; prednáška 4; písomka",b:[
+ ["Ekonomické: výkonové (v naturálnych jednotkách), napr. zvýšiť výrobu o 5 000 ks",["vykonov","naturaln","ks"]],
+ ["Ekonomické: finančné (štruktúra zdrojov, likvidita), napr. likvidita na úrovni 2",["financn","likvid"]],
+ ["Ekonomické: výsledkové (zisk, náklady, rentabilita, cash flow), napr. čistý zisk aspoň 50 000 €",["vysledkov","zisk","rentabil"]],
+ ["Technické: výroba, kvalita, využitie kapacity, výskum a vývoj, napr. nepodarkovosť max. 0,1 %",["technick","kvalit","kapacit","nepodark"]],
+ ["Sociálne: interné (zamestnanci: mzdy, stravovanie, vzdelávanie) a externé (spoločnosť: pracovné miesta, sponzorstvo)",["socialn","zamestnan","sponzor"]],
  ["Ciele majú byť konkrétne a merateľné (SMART)",["smart","meratel","konkretn"]]]},
-{t:"Podnikateľ, manažér, líder",s:1,q:"Uveďte aspoň 3 rozdiely medzi podnikateľom a manažérom.",z:"s. 37–41",b:[
- ["Vlastníctvo – podnikateľ je vlastník (zodpovednosť z vlastníctva), manažér je zamestnanec",["vlastn","zamestnan"]],
- ["Postoj k riziku – podnikateľ má kladný vzťah k zdravému riziku, manažér preferuje stabilitu",["rizik","stabil"]],
- ["Finančná motivácia – podnikateľ: zisk/dividendy a zhodnotenie kapitálu; manažér: mzda, odmeny",["dividend","mzd","zisk","financn"]],
- ["Čas a cieľ – podnikateľ dlhodobo (existencia a rast podniku), manažér skôr krátkodobé výsledky",["dlhodob","kratkodob","cas","ciel"]],
+{t:"Podnikateľ, manažér, líder",s:1,q:"Uveďte aspoň 3 rozdiely medzi podnikateľom a manažérom.",z:"s. 37-41",b:[
+ ["Vlastníctvo: podnikateľ je vlastník (zodpovednosť z vlastníctva), manažér je zamestnanec",["vlastn","zamestnan"]],
+ ["Postoj k riziku: podnikateľ má kladný vzťah k zdravému riziku, manažér preferuje stabilitu",["rizik","stabil"]],
+ ["Finančná motivácia: podnikateľ: zisk/dividendy a zhodnotenie kapitálu; manažér: mzda, odmeny",["dividend","mzd","zisk","financn"]],
+ ["Čas a cieľ: podnikateľ dlhodobo (existencia a rast podniku), manažér skôr krátkodobé výsledky",["dlhodob","kratkodob","cas","ciel"]],
  ["Prístup k chybám, získavanie skúseností, životné priority",["chyb","skusenost","priorit"]],
  ["Podnikateľ = prienik manažéra a lídra",["prienik","lider","lídr"]]]},
-{t:"Ciele podniku",s:1,q:"Charakterizujte ciele podniku z hľadiska hierarchie a času.",z:"s. 100–103, 108; prednáška 4",b:[
- ["Vrcholový (primárny) cieľ – pre celý podnik, napr. dlhodobá maximalizácia zisku/hodnoty",["vrcholov","primarn"]],
- ["Základné ciele – podporné k vrcholovému cieľu",["zakladn"]],
- ["Pomocné ciele – operatívne, pre funkčné oblasti (zásobovanie, výroba, predaj)",["pomocn","operativ","funkcn"]],
+{t:"Ciele podniku",s:1,q:"Charakterizujte ciele podniku z hľadiska hierarchie a času.",z:"s. 100-103, 108; prednáška 4",b:[
+ ["Vrcholový (primárny) cieľ: pre celý podnik, napr. dlhodobá maximalizácia zisku/hodnoty",["vrcholov","primarn"]],
+ ["Základné ciele: podporné k vrcholovému cieľu",["zakladn"]],
+ ["Pomocné ciele: operatívne, pre funkčné oblasti (zásobovanie, výroba, predaj)",["pomocn","operativ","funkcn"]],
  ["Časovo: dlhodobé (strategické), strednodobé (taktické), krátkodobé (operatívne)",["dlhodob","strednodob","kratkodob","strateg","taktick"]],
  ["Plnenie nižších cieľov vedie k splneniu vyšších",["vedie","plnen","napln"]]]},
-{t:"Súvaha a imanie",s:1,q:"Charakterizujte súvahu a jej štruktúru.",z:"s. 11–12",b:[
+{t:"Súvaha a imanie",s:1,q:"Charakterizujte súvahu a jej štruktúru.",z:"s. 11-12",b:[
  ["Výkaz o stave majetku a zdrojov jeho krytia k určitému dňu (súčasť účtovnej závierky)",["k urcitemu","dnu","vykaz"]],
  ["Aktíva = majetok: neobežný (DNM, DHM, DFM) a obežný (zásoby, pohľadávky, finančné účty)",["neobezn","obezn","aktiv"]],
  ["Pasíva = zdroje krytia: vlastné imanie (ZI, kapitálové fondy, fondy zo zisku, VH min. rokov, VH bežného obdobia)",["vlastn","imani","pasiv"]],
- ["Pasíva – záväzky (cudzie zdroje): rezervy, dlhodobé a krátkodobé záväzky, bankové úvery",["zavaz","uver","cudz"]],
+ ["Pasíva: záväzky (cudzie zdroje): rezervy, dlhodobé a krátkodobé záväzky, bankové úvery",["zavaz","uver","cudz"]],
  ["Bilančná rovnosť: aktíva = pasíva (chýbajúca položka sa dá dopočítať)",["aktiva = pasiva","bilanc","rovnost"]],
  ["Aktíva sa členia podľa funkcie a času, pasíva podľa vlastníctva a času",["funkci","vlastnictv"]]]},
-{t:"Súvaha a imanie",s:1,q:"Vysvetlite pojmy obchodný majetok, obchodné imanie, čisté obchodné imanie a vlastné imanie.",z:"s. 10, 16–17",b:[
- ["Obchodný majetok – súhrn majetkových hodnôt podnikateľa určených na podnikanie (právny pojem; = aktíva)",["obchodny majetok","aktiv","pravn"]],
- ["Obchodné imanie – obchodný majetok + záväzky (širší pojem)",["obchodne imanie","+ zavaz","sirs"]],
- ["Čisté obchodné imanie – obchodný majetok − záväzky",["ciste","- zavaz","odpocit"]],
- ["Vlastné imanie – vlastné zdroje krytia majetku (účtovný pojem), hodnotovo = ČOI",["vlastne imanie","uctovn","rovn"]],
+{t:"Súvaha a imanie",s:1,q:"Vysvetlite pojmy obchodný majetok, obchodné imanie, čisté obchodné imanie a vlastné imanie.",z:"s. 10, 16-17",b:[
+ ["Obchodný majetok: súhrn majetkových hodnôt podnikateľa určených na podnikanie (právny pojem; = aktíva)",["obchodny majetok","aktiv","pravn"]],
+ ["Obchodné imanie: obchodný majetok + záväzky (širší pojem)",["obchodne imanie","+ zavaz","sirs"]],
+ ["Čisté obchodné imanie: obchodný majetok - záväzky",["ciste","- zavaz","odpocit"]],
+ ["Vlastné imanie: vlastné zdroje krytia majetku (účtovný pojem), hodnotovo = ČOI",["vlastne imanie","uctovn","rovn"]],
  ["Zložky VI: ZI, kapitálové fondy, fondy zo zisku, VH minulých rokov, VH bežného obdobia",["fond","zakladne imanie"]]]},
-{t:"Riziko",s:1,q:"Charakterizujte riziká podľa vecnej náplne a uveďte príklady.",z:"s. 55, 57–59",b:[
- ["Technické – vedecko-technický rozvoj, inovácie, vývoj (napr. zaostávanie v inováciách)",["technick","inovac","vyvoj"]],
- ["Výrobné – straty vo výrobnom procese (napr. kolísanie dodávok materiálu, nekvalitná výroba)",["vyrobn"]],
- ["Ekonomické – nákladové riziká (rast cien surovín a energie)",["ekonomick","naklad","energi"]],
- ["Trhové – úspešnosť výrobkov na trhu (pokles odbytu, nový konkurent)",["trhov","odbyt","konkurent"]],
- ["Finančné – zdroje a ich alokácia (úverové riziko, riziko likvidity)",["financn","likvid","uver"]],
- ["Politické – zmeny politiky (dane, odvody, legislatíva)",["politick","dan","legislat"]]]},
-{t:"Riziko",s:0,q:"Charakterizujte delenie rizík podľa väzby na podnikateľské subjekty.",z:"s. 55–56",b:[
- ["Systematické (trhové) – vyplývajú zo zmien ekonomiky",["systemat","trhov"]],
+{t:"Riziko",s:1,q:"Charakterizujte riziká podľa vecnej náplne a uveďte príklady.",z:"s. 55, 57-59",b:[
+ ["Technické: vedecko-technický rozvoj, inovácie, vývoj (napr. zaostávanie v inováciách)",["technick","inovac","vyvoj"]],
+ ["Výrobné: straty vo výrobnom procese (napr. kolísanie dodávok materiálu, nekvalitná výroba)",["vyrobn"]],
+ ["Ekonomické: nákladové riziká (rast cien surovín a energie)",["ekonomick","naklad","energi"]],
+ ["Trhové: úspešnosť výrobkov na trhu (pokles odbytu, nový konkurent)",["trhov","odbyt","konkurent"]],
+ ["Finančné: zdroje a ich alokácia (úverové riziko, riziko likvidity)",["financn","likvid","uver"]],
+ ["Politické: zmeny politiky (dane, odvody, legislatíva)",["politick","dan","legislat"]]]},
+{t:"Riziko",s:0,q:"Charakterizujte delenie rizík podľa väzby na podnikateľské subjekty.",z:"s. 55-56",b:[
+ ["Systematické (trhové): vyplývajú zo zmien ekonomiky",["systemat","trhov"]],
  ["Ovplyvňujú všetky subjekty, dajú sa ovplyvniť len obmedzene (napr. inflácia, zmena daní)",["vsetk","obmedzen","inflac"]],
- ["Nesystematické (špecifické) – špecifické pre konkrétny podnik",["nesystemat","specific"]],
+ ["Nesystematické (špecifické): špecifické pre konkrétny podnik",["nesystemat","specific"]],
  ["Podnik ich vie predvídať a ovplyvniť (napr. závislosť od kľúčových zamestnancov, poruchy)",["predvid","ovplyvn"]],
  ["Zaradenie určuje spôsob riadenia rizika",["riaden"]]]},
-{t:"Okolie podniku",s:1,q:"Charakterizujte okolie podniku a jeho typy.",z:"s. 77–82",b:[
+{t:"Okolie podniku",s:1,q:"Charakterizujte okolie podniku a jeho typy.",z:"s. 77-82",b:[
  ["Okolie = všetko za hranicami podniku, s čím je podnik v interakcii",["hranic","interakc"]],
- ["Svetové okolie – medzinárodná úroveň (globalizácia, akcelerácia, ekologizácia…)",["svetov","globaliz"]],
- ["Všeobecné (národné) okolie – v rámci štátu; sektory: makroekonomický, technologický, politicko-právny, sociálno-kultúrny",["vseobecn","narodn","makroekon"]],
- ["Špecifické okolie – konkrétny podnik, miesto a čas (dodávatelia, odberatelia, konkurencia, banky, štát)",["specific","dodavatel","odberatel"]],
+ ["Svetové okolie: medzinárodná úroveň (globalizácia, akcelerácia, ekologizácia…)",["svetov","globaliz"]],
+ ["Všeobecné (národné) okolie: v rámci štátu; sektory: makroekonomický, technologický, politicko-právny, sociálno-kultúrny",["vseobecn","narodn","makroekon"]],
+ ["Špecifické okolie: konkrétny podnik, miesto a čas (dodávatelia, odberatelia, konkurencia, banky, štát)",["specific","dodavatel","odberatel"]],
  ["Väzby s okolím: horizontálne/vertikálne; mocenské/konkurenčné/partnerské; hmotné/finančné/informačné",["vazb","horizont","vertikal"]]]},
-{t:"Okolie podniku",s:1,q:"Vymenujte a vysvetlite druhy väzieb podniku s okolím.",z:"s. 79–80 (obr. 4.1); prednáška 3",b:[
+{t:"Okolie podniku",s:1,q:"Vymenujte a vysvetlite druhy väzieb podniku s okolím.",z:"s. 79-80 (obr. 4.1); prednáška 3",b:[
  ["Podľa postavenia: horizontálne a vertikálne",["horizont","vertikal"]],
  ["Podľa charakteru: mocenské, konkurenčné, partnerské",["mocensk","konkurencn","partnersk"]],
  ["Podľa podoby: hmotné, finančné, informačné",["hmotn","financn","informacn"]],
- ["Vertikálne = mocenské (štát, obec – dane, nariadenia)",["stat","obec","dan"]],
+ ["Vertikálne = mocenské (štát, obec: dane, nariadenia)",["stat","obec","dan"]],
  ["Horizontálne = partnerské (dodávatelia, odberatelia, banky) a konkurenčné (konkurenti)",["dodavatel","odberatel","bank"]]]},
-{t:"Predpoklady podnikania",s:0,q:"Charakterizujte subjektívne a objektívne predpoklady podnikania.",z:"s. 29, 44–49",b:[
- ["Subjektívne – osobnosť podnikateľa: znalosti, skúsenosti, vlastnosti (iniciatívnosť, tvorivosť, sebamotivácia, komunikácia)",["subjektiv","znalost","skusenost","iniciativ"]],
+{t:"Predpoklady podnikania",s:0,q:"Charakterizujte subjektívne a objektívne predpoklady podnikania.",z:"s. 29, 44-49",b:[
+ ["Subjektívne: osobnosť podnikateľa: znalosti, skúsenosti, vlastnosti (iniciatívnosť, tvorivosť, sebamotivácia, komunikácia)",["subjektiv","znalost","skusenost","iniciativ"]],
  ["Motivácia podnikateľa (nezávislosť, zisk, sebarealizácia) vs. zamestnanca (stabilný príjem, istota)",["motiv","nezavisl"]],
- ["Objektívne – vytvára ich trhová ekonomika: príležitosti, zdroje, prostredie",["objektiv","trhov","prilezit"]],
- ["Úloha štátu – funkcie regulačná a stabilizačná, redistribučná, alokačná",["stat","regulac","alokac"]],
+ ["Objektívne: vytvára ich trhová ekonomika: príležitosti, zdroje, prostredie",["objektiv","trhov","prilezit"]],
+ ["Úloha štátu: funkcie regulačná a stabilizačná, redistribučná, alokačná",["stat","regulac","alokac"]],
  ["Vonkajšia a vnútorná podnikavosť; nápad → podnikateľská príležitosť",["podnikavost","napad"]]]},
 {t:"Predpoklady podnikania",s:0,q:"Vysvetlite funkcie štátu vo vzťahu k podnikaniu.",z:"s. 45",b:[
- ["Regulačná a stabilizačná – stabilné podmienky, právny štát, vymáhateľnosť práva, stabilita meny",["regulac","stabiliz","pravn"]],
- ["Redistribučná – zmierňuje sociálne neúnosné dôsledky rozdeľovania na trhu",["redistrib","socialn"]],
- ["Alokačná – napráva zlyhania trhu pri verejných statkoch",["alokac","verejn","zlyhan"]],
+ ["Regulačná a stabilizačná: stabilné podmienky, právny štát, vymáhateľnosť práva, stabilita meny",["regulac","stabiliz","pravn"]],
+ ["Redistribučná: zmierňuje sociálne neúnosné dôsledky rozdeľovania na trhu",["redistrib","socialn"]],
+ ["Alokačná: napráva zlyhania trhu pri verejných statkoch",["alokac","verejn","zlyhan"]],
  ["Štát vytvára priaznivé podnikateľské prostredie, chráni hospodársku súťaž, minimalizuje byrokraciu",["prostredi","sutaz","administr"]]]},
-{t:"Živnosti",s:1,q:"Charakterizujte živnosť a druhy živností.",z:"s. 129–130; prednáška 5",b:[
+{t:"Živnosti",s:1,q:"Charakterizujte živnosť a druhy živností.",z:"s. 129-130; prednáška 5",b:[
  ["Živnosť = sústavná činnosť FO alebo PO, samostatne, vo vlastnom mene, na vlastnú zodpovednosť, za účelom zisku za podmienok živnostenského zákona",["sustavn","vlastnom mene","zodpovednost"]],
  ["Všeobecné podmienky: 18 rokov, spôsobilosť na právne úkony, bezúhonnosť",["18","bezuhon","sposobil"]],
  ["Podľa odbornej spôsobilosti: remeselné (vyučenie), viazané (iná spôsobilosť), voľné (bez spôsobilosti)",["remeseln","viazan","voln"]],
  ["Podľa predmetu: obchodné, výrobné, poskytujúce služby",["obchodn","vyrobn","sluzb"]],
  ["Príklady: tesárstvo (remeselná), vedenie účtovníctva (viazaná), maloobchod (voľná)",["tesar","uctovnictv","maloobchod"]]]},
-{t:"v.o.s. a k.s.",s:0,q:"Charakterizujte verejnú obchodnú spoločnosť.",z:"s. 132–136; prednáška 5",b:[
+{t:"v.o.s. a k.s.",s:0,q:"Charakterizujte verejnú obchodnú spoločnosť.",z:"s. 132-136; prednáška 5",b:[
  ["Min. 2 osoby, podnikajú pod spoločným menom; spoločenská zmluva",["2 osob","dve osob","spolocensk"]],
  ["Spoločníci ručia celým svojím majetkom (neobmedzene)",["celym","neobmedzen"]],
- ["ZI ani vklady nie sú predpísané; obchodné vedenie – všetci spoločníci",["nie je predpisan","vsetci"]],
+ ["ZI ani vklady nie sú predpísané; obchodné vedenie: všetci spoločníci",["nie je predpisan","vsetci"]],
  ["Zisk rovným dielom + úroky zo splatených vkladov (aj pri strate)",["rovnym","urok"]],
- ["Spoločnosť neplatí daň z príjmov PO – zdaňujú spoločníci",["dan","zdanuj"]],
+ ["Spoločnosť neplatí daň z príjmov PO: zdaňujú spoločníci",["dan","zdanuj"]],
  ["Likvidačný zostatok: najprv splatené vklady, zvyšok rovným dielom",["likvidacn"]]]},
-{t:"v.o.s. a k.s.",s:0,q:"Charakterizujte komanditnú spoločnosť.",z:"s. 139–148; prednáška 5",b:[
+{t:"v.o.s. a k.s.",s:0,q:"Charakterizujte komanditnú spoločnosť.",z:"s. 139-148; prednáška 5",b:[
  ["Min. 1 komplementár (ručí neobmedzene) a 1 komanditista (ručí do výšky nesplateného vkladu, vklad min. 250 €)",["komplementar","komanditist"]],
  ["Zisk 50 : 50 medzi skupiny komplementárov a komanditistov",["50"]],
  ["Komplementári: pred zdanením, rovným dielom",["pred zdanen","rovnym"]],
  ["Komanditisti: po zdanení daňou PO (21 %), podľa splatených vkladov",["po zdanen","21"]],
- ["Obchodné vedenie – komplementári",["obchodne vedenie","veden"]],
+ ["Obchodné vedenie: komplementári",["obchodne vedenie","veden"]],
  ["Likvidácia: komanditisti majú prednostné právo na vrátenie vkladov",["prednostn","likvidac"]]]},
-{t:"s.r.o.",s:0,q:"Charakterizujte spoločnosť s ručením obmedzeným.",z:"s. 151–153; prednáška 5",b:[
- ["1 – 50 spoločníkov; ZI min. 5 000 €, vklad min. 750 €",["5 000","5000","750"]],
+{t:"s.r.o.",s:0,q:"Charakterizujte spoločnosť s ručením obmedzeným.",z:"s. 151-153; prednáška 5",b:[
+ ["1 - 50 spoločníkov; ZI min. 5 000 €, vklad min. 750 €",["5 000","5000","750"]],
  ["Spoločník ručí do výšky nesplateného vkladu; spoločnosť celým majetkom",["nesplaten","ruci"]],
  ["Orgány: valné zhromaždenie, konatelia (štatutárny orgán), dozorná rada",["valne","konatel","dozorn"]],
  ["Daň 15 % / 21 % (hranica 100 000 € výnosov)",["15","21","dan"]],
  ["RF: 5 % ČZ až do 10 % ZI (v prvom ziskovom roku max. 10 % ZI)",["rezervn","5 %","10 %"]],
  ["Zisk na rozdelenie podľa splatených vkladov (SKV)",["splaten","skv"]]]},
-{t:"Citlivosť a stromy",s:0,q:"Vysvetlite postup analýzy citlivosti.",z:"s. 63–64",b:[
+{t:"Citlivosť a stromy",s:0,q:"Vysvetlite postup analýzy citlivosti.",z:"s. 63-64",b:[
  ["1. Stanovenie hodnotiaceho kritéria (zisk) a veličín, ktoré ho ovplyvňujú",["kriteri","velicin"]],
- ["2. Matematické vyjadrenie závislosti: Z = Cj × Q − (FN + VNj × Q)",["cj","vnj","fn"]],
+ ["2. Matematické vyjadrenie závislosti: Z = Cj × Q - (FN + VNj × Q)",["cj","vnj","fn"]],
  ["3. Výpočet kritéria pri pôvodných (najpravdepodobnejších) hodnotách",["povodn","pravdepodob"]],
  ["4. Zmena vždy len jednej veličiny o rovnaké % v nepriaznivom smere a nový výpočet zisku",["jednej","%"]],
- ["5. Vyhodnotenie – zoradenie faktorov podľa poklesu zisku, najvýznamnejšie rizikové faktory",["poradi","zorad","najvyznam","pokles"]]]},
-{t:"Citlivosť a stromy",s:0,q:"Vysvetlite podstatu rozhodovacieho stromu.",z:"s. 67–70",b:[
- ["Grafické znázornenie rozhodovacieho problému – rozhodnutia a náhodné udalosti chronologicky (zľava doprava)",["grafick","chronolog","zlava"]],
+ ["5. Vyhodnotenie: zoradenie faktorov podľa poklesu zisku, najvýznamnejšie rizikové faktory",["poradi","zorad","najvyznam","pokles"]]]},
+{t:"Citlivosť a stromy",s:0,q:"Vysvetlite podstatu rozhodovacieho stromu.",z:"s. 67-70",b:[
+ ["Grafické znázornenie rozhodovacieho problému: rozhodnutia a náhodné udalosti chronologicky (zľava doprava)",["grafick","chronolog","zlava"]],
  ["Štvorec = rozhodovací uzol, krúžok = náhodný uzol",["stvorec","kruzok","uzol"]],
  ["Pravdepodobnosti budúcich situácií (súčet = 1)",["pravdepodob"]],
- ["Očakávaná hodnota = vážený priemer (Σ p × hodnota) − náklady variantu",["vazen","priemer","ocakavan"]],
+ ["Očakávaná hodnota = vážený priemer (Σ p × hodnota) - náklady variantu",["vazen","priemer","ocakavan"]],
  ["Vyberie sa variant s najvyššou očakávanou hodnotou kritéria",["najvyss","vyber"]]]},
-{t:"Podnikateľ, manažér, líder",s:0,q:"Porovnajte manažéra a lídra.",z:"s. 37–42",b:[
+{t:"Podnikateľ, manažér, líder",s:0,q:"Porovnajte manažéra a lídra.",z:"s. 37-42",b:[
  ["Manažér preberá zodpovednosť za riadenie a výsledky; líder ju prenecháva iným",["zodpovednost"]],
- ["Manažér – prítomnosť, krátkodobé a materiálne výsledky; líder – vízia, dlhodobé a nemateriálne výsledky",["vizi","kratkodob","dlhodob"]],
+ ["Manažér: prítomnosť, krátkodobé a materiálne výsledky; líder: vízia, dlhodobé a nemateriálne výsledky",["vizi","kratkodob","dlhodob"]],
  ["Manažér riadi a kontroluje; líder vedie, inšpiruje, ľudia ho nasledujú dobrovoľne",["kontrol","inspir","nasleduj"]],
  ["Manažér miluje stabilitu, líder sa uplatní najmä v krízach",["stabilit","kriz"]],
  ["Covey: manažéri rozkazujú, lídri komunikujú",["rozkaz","komunik"]]]},
 {t:"Riziko",s:0,q:"Vysvetlite spôsoby znižovania podnikateľského rizika.",z:"prednáška 2",b:[
- ["Diverzifikácia – horizontálna, vertikálna, konglomerátna",["diverzif"]],
- ["Flexibilita – univerzálne zariadenia, leasing, nižšie fixné náklady",["flexib","leasing"]],
- ["Delenie rizika – spoločné podniky, dotácie",["delen","spolocn"]],
- ["Transfer – dlhodobé zmluvy, termínové obchody, faktoring",["transfer","faktoring"]],
- ["Poistenie – požiar, prerušenie prevádzky, zodpovednosť za škodu, krádež",["poisten"]]]},
+ ["Diverzifikácia: horizontálna, vertikálna, konglomerátna",["diverzif"]],
+ ["Flexibilita: univerzálne zariadenia, leasing, nižšie fixné náklady",["flexib","leasing"]],
+ ["Delenie rizika: spoločné podniky, dotácie",["delen","spolocn"]],
+ ["Transfer: dlhodobé zmluvy, termínové obchody, faktoring",["transfer","faktoring"]],
+ ["Poistenie: požiar, prerušenie prevádzky, zodpovednosť za škodu, krádež",["poisten"]]]},
 {t:"Ciele podniku",s:0,q:"Vysvetlite pojmy poslanie, vízia, hodnoty a ciele podniku.",z:"s. 95",b:[
- ["Poslanie (misia) – zmysel existencie: čo podnik robí a pre koho",["poslani","misi","pre koho"]],
- ["Vízia – kam podnik smeruje, predstava o budúcom postavení",["vizi","smeruj","buduc"]],
- ["Hodnoty – čo je pre podnik cenné vo vzťahu k zainteresovaným stranám",["hodnot","cenn"]],
- ["Ciele – konkrétne záväzky: množstvo, druh a termín výsledku",["ciel","termin","konkretn"]],
+ ["Poslanie (misia): zmysel existencie: čo podnik robí a pre koho",["poslani","misi","pre koho"]],
+ ["Vízia: kam podnik smeruje, predstava o budúcom postavení",["vizi","smeruj","buduc"]],
+ ["Hodnoty: čo je pre podnik cenné vo vzťahu k zainteresovaným stranám",["hodnot","cenn"]],
+ ["Ciele: konkrétne záväzky: množstvo, druh a termín výsledku",["ciel","termin","konkretn"]],
  ["Poslanie = súčasnosť, vízia = budúcnosť; spolu tvoria podnikovú filozofiu",["sucasnost","filozof"]]]},
 {t:"Obchodné spoločnosti",s:0,q:"Porovnajte personálne a kapitálové spoločnosti.",z:"s. 10, 123; prednáška 5",b:[
  ["Personálne: v. o. s., k. s.; kapitálové: s. r. o., a. s. (j. s. a.)",["v.o.s","vos","s.r.o","a.s"]],
@@ -998,7 +997,7 @@ function zamiesaj(pole) {
 }
 function naStovky(x, krok = 100) { return Math.round(x / krok) * krok; }
 const NUMF = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 2 });
-function fmt(x) { if (Object.is(x, -0) || Math.abs(x) < 0.005) x = 0; return NUMF.format(x).replace(/−/g, "−").replace(/^-/, "−"); }
+function fmt(x) { if (Object.is(x, -0) || Math.abs(x) < 0.005) x = 0; return NUMF.format(x).replace(/-/g, "-").replace(/^-/, "-"); }
 const eur = (x) => fmt(x) + " €";
 const pc = (x) => fmt(x) + " %";
 function parseNum(s) {
@@ -1056,7 +1055,7 @@ function pole(task, k, v, typ, label) { task.polia[k] = { v, tol: TOL[typ](v), l
 function vyber(task, k, v, moznosti, label) { task.polia[k] = { sel: moznosti, v, label }; }
 
 // =====================================================================
-// 1) SÚVAHA – dopočítanie, obchodný majetok, OI, ČOI (typ písomka C/F)
+// 1) SÚVAHA - dopočítanie, obchodný majetok, OI, ČOI (typ písomka C/F)
 // =====================================================================
 function genSuvaha() {
   for (let pokus = 0; pokus < 500; pokus++) {
@@ -1109,21 +1108,21 @@ function genSuvaha() {
 <li>Obežný majetok = zásoby + DP + KP + finančné účty = ${fmt(zas)} + ${fmt(dpo)} + ${fmt(kpo)} + ${fmt(fu)} = <b>${eur(OM)}</b></li>
 <li>Spolu aktíva = ${fmt(NM)} + ${fmt(OM)} = <b>${eur(A)}</b>; bilančná rovnosť → spolu pasíva = <b>${eur(A)}</b></li>
 ${variantF
-  ? `<li>VH bežného obdobia = VI − ZI − kapitálové fondy − fondy zo zisku − VH minulých rokov = ${fmt(VI)} − ${fmt(zi)} − ${fmt(kf)} − ${fmt(fz)} − ${fmt(vhm)} = <b>${eur(vhb)}</b> ${vhb < 0 ? "(strata – preto záporné)" : "(zisk)"}</li>`
+  ? `<li>VH bežného obdobia = VI - ZI - kapitálové fondy - fondy zo zisku - VH minulých rokov = ${fmt(VI)} - ${fmt(zi)} - ${fmt(kf)} - ${fmt(fz)} - ${fmt(vhm)} = <b>${eur(vhb)}</b> ${vhb < 0 ? "(strata: preto záporné)" : "(zisk)"}</li>`
   : `<li>Vlastné imanie = ZI + KF + fondy zo zisku + VH min. rokov + VH bežného obdobia = ${fmt(zi)} + ${fmt(kf)} + ${fmt(fz)} + ${fmt(vhm)} + (${fmt(vhb)}) = <b>${eur(VI)}</b></li>`}
-<li>Záväzky = pasíva − vlastné imanie = ${fmt(A)} − ${fmt(VI)} = <b>${eur(Z)}</b></li>
-<li>Bankové úvery = záväzky − krátkodobé − dlhodobé = ${fmt(Z)} − ${fmt(kz)} − ${fmt(dz)} = <b>${eur(bu)}</b></li>
+<li>Záväzky = pasíva - vlastné imanie = ${fmt(A)} - ${fmt(VI)} = <b>${eur(Z)}</b></li>
+<li>Bankové úvery = záväzky - krátkodobé - dlhodobé = ${fmt(Z)} - ${fmt(kz)} - ${fmt(dz)} = <b>${eur(bu)}</b></li>
 <li>Obchodný majetok = súčet všetkých aktív = <b>${eur(A)}</b></li>
 <li>Obchodné imanie = obchodný majetok + záväzky = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b></li>
-<li>Čisté obchodné imanie = obchodný majetok − záväzky = ${fmt(A)} − ${fmt(Z)} = <b>${eur(A - Z)}</b> (= vlastné imanie)</li></ol>`;
-    t.zdroj = "praktikum s. 16–19 (GREGOR, HANYCH, JARMILA); písomka ZS2025 C, F";
+<li>Čisté obchodné imanie = obchodný majetok - záväzky = ${fmt(A)} - ${fmt(Z)} = <b>${eur(A - Z)}</b> (= vlastné imanie)</li></ol>`;
+    t.zdroj = "praktikum s. 16-19 (GREGOR, HANYCH, JARMILA); písomka ZS2025 C, F";
     return t;
   }
   throw new Error("genSuvaha");
 }
 
 // =====================================================================
-// 2) SÚVAHA + KAPITALIZÁCIA POHĽADÁVKY (typ písomka G – KATA/NANI)
+// 2) SÚVAHA + KAPITALIZÁCIA POHĽADÁVKY (typ písomka G - KATA/NANI)
 // =====================================================================
 function genKapitalizacia() {
   for (let pokus = 0; pokus < 500; pokus++) {
@@ -1177,22 +1176,22 @@ function genKapitalizacia() {
       ulohy([["Obchodné imanie (€)", "OI"], ["Čisté obchodné imanie (€)", "COI"], ["Základné imanie po kapitalizácii (€)", "ZIPO"], ["Vlastné imanie po kapitalizácii (€)", "VIPO"], ["Záväzky po kapitalizácii (€)", "ZPO"], [`Výška obchodného podielu ${veritel} (%)`, "POD"], [`Účtovná hodnota obchodného podielu ${veritel} (€)`, "HOD"]]);
     t.postup = `<ol>
 <li>Neobežný majetok = ${fmt(stavby)} + ${fmt(stroje)} + ${fmt(sw)} = <b>${eur(NM)}</b></li>
-<li>Finančné účty = obežný majetok − zásoby${pohl ? " − pohľadávky" : ""} = ${fmt(OM)} − ${fmt(zas)}${pohl ? " − " + fmt(pohl) : ""} = <b>${eur(fu)}</b></li>
+<li>Finančné účty = obežný majetok - zásoby${pohl ? " - pohľadávky" : ""} = ${fmt(OM)} - ${fmt(zas)}${pohl ? " - " + fmt(pohl) : ""} = <b>${eur(fu)}</b></li>
 <li>Spolu aktíva = ${fmt(NM)} + ${fmt(OM)} = <b>${eur(A)}</b> = spolu pasíva</li>
-<li>VH bežného obdobia = VI − ZI − RF = ${fmt(VI)} − ${fmt(zi)} − ${fmt(rf)} = <b>${eur(vhb)}</b></li>
-<li>Záväzky = pasíva − VI = ${fmt(A)} − ${fmt(VI)} = <b>${eur(Z)}</b>; ostatné zložky záväzkov = ${fmt(Z)} − ${fmt(L)} (pôžička) = <b>${eur(ost)}</b></li>
-<li>Obchodné imanie = OM + Z = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b>; čisté obchodné imanie = ${fmt(A)} − ${fmt(Z)} = <b>${eur(A - Z)}</b></li>
-<li>Kapitalizácia: pohľadávka sa stane nepeňažným vkladom do ZI. ZI = ${fmt(zi)} + ${fmt(L)} = <b>${eur(ZIpo)}</b>; VI = ${fmt(VI)} + ${fmt(L)} = <b>${eur(VIpo)}</b>; záväzky klesnú na ${fmt(Z)} − ${fmt(L)} = <b>${eur(Zpo)}</b> (štruktúra záväzkov sa zmení – pôžička zanikne).</li>
+<li>VH bežného obdobia = VI - ZI - RF = ${fmt(VI)} - ${fmt(zi)} - ${fmt(rf)} = <b>${eur(vhb)}</b></li>
+<li>Záväzky = pasíva - VI = ${fmt(A)} - ${fmt(VI)} = <b>${eur(Z)}</b>; ostatné zložky záväzkov = ${fmt(Z)} - ${fmt(L)} (pôžička) = <b>${eur(ost)}</b></li>
+<li>Obchodné imanie = OM + Z = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b>; čisté obchodné imanie = ${fmt(A)} - ${fmt(Z)} = <b>${eur(A - Z)}</b></li>
+<li>Kapitalizácia: pohľadávka sa stane nepeňažným vkladom do ZI. ZI = ${fmt(zi)} + ${fmt(L)} = <b>${eur(ZIpo)}</b>; VI = ${fmt(VI)} + ${fmt(L)} = <b>${eur(VIpo)}</b>; záväzky klesnú na ${fmt(Z)} - ${fmt(L)} = <b>${eur(Zpo)}</b> (štruktúra záväzkov sa zmení: pôžička zanikne).</li>
 <li>Výška obchodného podielu = vklad / nové ZI × 100 = ${fmt(L)} / ${fmt(ZIpo)} × 100 = <b>${pc(podiel)}</b></li>
 <li>Účtovná hodnota podielu = výška podielu × VI po kapitalizácii = ${pc(podiel)} × ${fmt(VIpo)} = <b>${eur(hodnota)}</b> (výška podielu je %, hodnota je €)</li></ol>`;
-    t.zdroj = "praktikum s. 131–132 (KALIA/ALESKO, FRIXA); písomka ZS2025 G (KATA/NANI)";
+    t.zdroj = "praktikum s. 131-132 (KALIA/ALESKO, FRIXA); písomka ZS2025 G (KATA/NANI)";
     return t;
   }
   throw new Error("genKapitalizacia");
 }
 
 // =====================================================================
-// 3) DRUŽSTVO – podiel na zisku + vyrovnací podiel (typ MONDEO)
+// 3) DRUŽSTVO - podiel na zisku + vyrovnací podiel (typ MONDEO)
 // =====================================================================
 function genDruzstvo() {
   for (let pokus = 0; pokus < 500; pokus++) {
@@ -1228,12 +1227,12 @@ function genDruzstvo() {
     pole(t, "CZ", CZ, "eur", "Čistý zisk");
     pole(t, "NF", NF, "eur", "Prídel do nedeliteľného fondu");
     pole(t, "ZNR", ZnR, "eurp", "Zisk na rozdelenie");
-    kto.forEach((_, i) => pole(t, "P" + i, podiely[i], "eurp", "Podiel na zisku – " + kto[i]));
+    kto.forEach((_, i) => pole(t, "P" + i, podiely[i], "eurp", "Podiel na zisku: " + kto[i]));
     pole(t, "VI", VI, "eur", "Vlastné imanie (ČOI)");
     pole(t, "ZAK", zaklad, "eur", "Základ pre VP");
     pole(t, "SUM", SUM, "eur", "Σ (vklad × roky)");
-    kto.forEach((_, i) => pole(t, "V" + i, vp[i], "eurp", "Vyrovnací podiel – " + kto[i]));
-    t.html = `<p>Družstvo <b>${meno}</b> má nasledovných členov (údaje v tabuľke). V roku 2025 boli všetci členmi celý rok. Posledný stĺpec je hypotetická dĺžka členstva v roku XY – použiješ ju v úlohe 2.</p>` +
+    kto.forEach((_, i) => pole(t, "V" + i, vp[i], "eurp", "Vyrovnací podiel: " + kto[i]));
+    t.html = `<p>Družstvo <b>${meno}</b> má nasledovných členov (údaje v tabuľke). V roku 2025 boli všetci členmi celý rok. Posledný stĺpec je hypotetická dĺžka členstva v roku XY: použiješ ju v úlohe 2.</p>` +
       tabulka(["Člen", "Splatený vklad (v €)", "Dĺžka členstva v roku XY"], kto.map((k, i) => [k, vk[i], clen[i].txt])) +
       `<p>Za rok 2025 dosiahlo výnosy vo výške <b>${eur(V)}</b> a náklady vo výške <b>${eur(N)}</b>.</p>
 <p><b>1.</b> Vypočítajte podiel na zisku členov družstva, ak na členskej schôdzi odsúhlasili delenie zisku nasledovne:</p>
@@ -1243,23 +1242,23 @@ function genDruzstvo() {
       ulohy([["Vlastné imanie = čisté obchodné imanie v roku XY (€)", "VI"], ["Základ pre výpočet vyrovnacieho podielu (€)", "ZAK"], ["Σ (splatený vklad × ukončené roky členstva)", "SUM"]]) +
       tabulka(["Člen", "Podiel na zisku 2025 (€)", "Vyrovnací podiel v roku XY (€)"], kto.map((k, i) => [k, { f: "P" + i }, { f: "V" + i }]));
     t.postup = `<ol>
-<li>Zisk pred zdanením = výnosy − náklady = ${fmt(V)} − ${fmt(N)} = <b>${eur(zisk)}</b></li>
+<li>Zisk pred zdanením = výnosy - náklady = ${fmt(V)} - ${fmt(N)} = <b>${eur(zisk)}</b></li>
 <li>Daň = ${fmt(zisk)} × ${fmt(t21 * 100)} % = <b>${eur(dan)}</b> (výnosy ${V > 100000 ? "nad" : "do"} 100 000 €) → čistý zisk = <b>${eur(CZ)}</b></li>
 <li>Nedeliteľný fond (pri družstve namiesto rezervného fondu) = 10 % ČZ = <b>${eur(NF)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(NF)} − ${fmt(odm)} (odmeny) − ${fmt(fond)} (fondy) = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(NF)} - ${fmt(odm)} (odmeny) - ${fmt(fond)} (fondy) = <b>${eur(ZnR)}</b></li>
 <li>Delí sa podľa splatených členských vkladov (Σ = ${eur(sv)}): ${kto.map((k, i) => `${k}: ${fmt(ZnR)} × ${fmt(vk[i])} / ${fmt(sv)} = <b>${eur(podiely[i])}</b>`).join("; ")}</li>
-<li>VI = Σ vkladov + NF + nerozdelený zisk ${vhb2 < 0 ? "− strata" : "+ zisk"} = ${fmt(sv)} + ${fmt(nf2)} + ${fmt(nz)} ${vhb2 < 0 ? "− " + fmt(-vhb2) : "+ " + fmt(vhb2)} = <b>${eur(VI)}</b> (= ČOI)</li>
-<li>Základ = ČOI − NF − vklady členov s členstvom < 1 rok = ${fmt(VI)} − ${fmt(nf2)} − ${fmt(vk[kratky])} (${kto[kratky]}) = <b>${eur(zaklad)}</b></li>
+<li>VI = Σ vkladov + NF + nerozdelený zisk ${vhb2 < 0 ? "- strata" : "+ zisk"} = ${fmt(sv)} + ${fmt(nf2)} + ${fmt(nz)} ${vhb2 < 0 ? "- " + fmt(-vhb2) : "+ " + fmt(vhb2)} = <b>${eur(VI)}</b> (= ČOI)</li>
+<li>Základ = ČOI - NF - vklady členov s členstvom < 1 rok = ${fmt(VI)} - ${fmt(nf2)} - ${fmt(vk[kratky])} (${kto[kratky]}) = <b>${eur(zaklad)}</b></li>
 <li>Σ(vklad × ukončené roky) = ${kto.map((k, i) => (i === kratky ? null : `${fmt(vk[i])} × ${clen[i].r}`)).filter(Boolean).join(" + ")} = <b>${fmt(SUM)}</b> (rátajú sa len celé roky)</li>
-<li>VP = základ × (vklad × roky) / Σ: ${kto.map((k, i) => (i === kratky ? `${k}: <b>0</b> (členstvo < 1 rok – nemá nárok)` : `${k}: ${fmt(zaklad)} × ${fmt(vk[i] * clen[i].r)} / ${fmt(SUM)} = <b>${eur(vp[i])}</b>`)).join("; ")}</li></ol>`;
-    t.zdroj = "praktikum s. 167–179 (POPCORN, PŠENO); písomka ZS2025 C, F (MONDEO)";
+<li>VP = základ × (vklad × roky) / Σ: ${kto.map((k, i) => (i === kratky ? `${k}: <b>0</b> (členstvo < 1 rok: nemá nárok)` : `${k}: ${fmt(zaklad)} × ${fmt(vk[i] * clen[i].r)} / ${fmt(SUM)} = <b>${eur(vp[i])}</b>`)).join("; ")}</li></ol>`;
+    t.zdroj = "praktikum s. 167-179 (POPCORN, PŠENO); písomka ZS2025 C, F (MONDEO)";
     return t;
   }
   throw new Error("genDruzstvo");
 }
 
 // =====================================================================
-// 4) AKCIOVÁ SPOLOČNOSŤ – akcie, dividendy, kurz, RF (typ ALICA/TRADE)
+// 4) AKCIOVÁ SPOLOČNOSŤ - akcie, dividendy, kurz, RF (typ ALICA/TRADE)
 // =====================================================================
 function genAkciova() {
   for (let pokus = 0; pokus < 2000; pokus++) {
@@ -1324,15 +1323,15 @@ function genAkciova() {
       ]);
     t.postup = `<ol>
 <li>${danePocet ? `Počet akcií = ZI / MH = ${fmt(ZI)} / ${fmt(MH)} = <b>${fmt(N)} ks</b>` : `ZI = počet akcií × MH = ${fmt(N)} × ${fmt(MH)} = <b>${eur(ZI)}</b>`}; prioritné = ${fmt(N)} × ${pPA} % = <b>${fmt(nPA)} ks</b>; kmeňové = <b>${fmt(nKA)} ks</b></li>
-<li>Zisk pred zdanením = ${fmt(V)} − ${fmt(Nk)} = ${eur(HZ)}; daň ${fmt(tx * 100)} % = ${eur(dan)}; čistý zisk = <b>${eur(CZ)}</b></li>
+<li>Zisk pred zdanením = ${fmt(V)} - ${fmt(Nk)} = ${eur(HZ)}; daň ${fmt(tx * 100)} % = ${eur(dan)}; čistý zisk = <b>${eur(CZ)}</b></li>
 <li>Prídel do RF = ${q} % × ${fmt(CZ)} = <b>${eur(RFp)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(RFp)} − ${fmt(tant)} − ${fmt(inv)}${fond ? " − " + fmt(fond) : ""} = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(RFp)} - ${fmt(tant)} - ${fmt(inv)}${fond ? " - " + fmt(fond) : ""} = <b>${eur(ZnR)}</b></li>
 <li>Dividenda PA = ${fmt(MH)} × ${dPAp} % = <b>${eur(dPA1)}</b>/akcia; spolu × ${fmt(nPA)} ks = <b>${eur(dPAs)}</b></li>
-<li>Na kmeňové akcie = ${fmt(ZnR)} − ${fmt(dPAs)} = <b>${eur(dKAs)}</b>; na 1 KA = ${fmt(dKAs)} / ${fmt(nKA)} = <b>${eur(dKA1)}</b> (${pc(r2((dKA1 / MH) * 100))} z MH)</li>
+<li>Na kmeňové akcie = ${fmt(ZnR)} - ${fmt(dPAs)} = <b>${eur(dKAs)}</b>; na 1 KA = ${fmt(dKAs)} / ${fmt(nKA)} = <b>${eur(dKA1)}</b> (${pc(r2((dKA1 / MH) * 100))} z MH)</li>
 <li>Kurz = dividenda na akciu / úroková miera: PA = ${fmt(dPA1)} / ${fmt(ir / 100)} = <b>${eur(kPA)}</b>; KA = ${fmt(dKA1)} / ${fmt(ir / 100)} = <b>${eur(kKA)}</b></li>
 <li>RF pri vzniku = 10 % ZI = ${eur(RFv)}; po roku 2025 = ${fmt(RFv)} + ${fmt(RFp)} = <b>${eur(RF1)}</b></li>
-<li>Minimum podľa OZ = 20 % ZI = <b>${eur(RFmin)}</b>; chýba ešte ${fmt(RFmin)} − ${fmt(RF1)} = <b>${eur(dopl)}</b></li></ol>`;
-    t.zdroj = "praktikum s. 159–166 (TRADE, INVEST, JANEKO); písomka (ALICA, a. s.)";
+<li>Minimum podľa OZ = 20 % ZI = <b>${eur(RFmin)}</b>; chýba ešte ${fmt(RFmin)} - ${fmt(RF1)} = <b>${eur(dopl)}</b></li></ol>`;
+    t.zdroj = "praktikum s. 159-166 (TRADE, INVEST, JANEKO); písomka (ALICA, a. s.)";
     return t;
   }
   throw new Error("genAkciova");
@@ -1356,8 +1355,8 @@ function genCitlivost() {
       Z0 = Cj * Q - (FN + VNj * Q);
       const zisk = (q, c, v, f) => c * q - (f + v * q);
       faktory = [
-        { n: "Q (ks)", j: "ks", v: Q, nv: r2(Q * (1 - k)), z: zisk(Q * (1 - k), Cj, VNj, FN), smer: "−" },
-        { n: "Cj (€/ks)", j: "€", v: Cj, nv: r2(Cj * (1 - k)), z: zisk(Q, Cj * (1 - k), VNj, FN), smer: "−" },
+        { n: "Q (ks)", j: "ks", v: Q, nv: r2(Q * (1 - k)), z: zisk(Q * (1 - k), Cj, VNj, FN), smer: "-" },
+        { n: "Cj (€/ks)", j: "€", v: Cj, nv: r2(Cj * (1 - k)), z: zisk(Q, Cj * (1 - k), VNj, FN), smer: "-" },
         { n: "VNj (€/ks)", j: "€", v: VNj, nv: r2(VNj * (1 + k)), z: zisk(Q, Cj, VNj * (1 + k), FN), smer: "+" },
         { n: "FN (€)", j: "€", v: FN, nv: r2(FN * (1 + k)), z: zisk(Q, Cj, VNj, FN * (1 + k)), smer: "+" },
       ];
@@ -1370,8 +1369,8 @@ function genCitlivost() {
       if (Z0 <= 0) continue;
       const z = (o) => { const x = Object.assign({ Q, Cj, mat, mz, ost, VR, SR }, o); return x.Cj * x.Q - ((x.mat + x.mz + x.ost) * x.Q + x.VR + x.SR); };
       faktory = [
-        { n: "Cj (€/ks)", v: Cj, nv: r2(Cj * (1 - k)), z: z({ Cj: Cj * (1 - k) }), smer: "−" },
-        { n: "Q (ks)", v: Q, nv: r2(Q * (1 - k)), z: z({ Q: Q * (1 - k) }), smer: "−" },
+        { n: "Cj (€/ks)", v: Cj, nv: r2(Cj * (1 - k)), z: z({ Cj: Cj * (1 - k) }), smer: "-" },
+        { n: "Q (ks)", v: Q, nv: r2(Q * (1 - k)), z: z({ Q: Q * (1 - k) }), smer: "-" },
         { n: "MatNj (€/ks)", v: mat, nv: r2(mat * (1 + k)), z: z({ mat: mat * (1 + k) }), smer: "+" },
         { n: "MzNj (€/ks)", v: mz, nv: r2(mz * (1 + k)), z: z({ mz: mz * (1 + k) }), smer: "+" },
         { n: "OstNj (€/ks)", v: ost, nv: r2(ost * (1 + k)), z: z({ ost: ost * (1 + k) }), smer: "+" },
@@ -1392,13 +1391,13 @@ function genCitlivost() {
     const t = novaUloha({ typ: "citlivost" });
     pole(t, "ZP", Z0, "eur", "Pôvodný zisk");
     faktory.forEach((f, i) => {
-      pole(t, "N" + i, f.nv, f.v < 100 ? "cent" : "eur", "Zmenená hodnota – " + f.n);
-      pole(t, "Z" + i, f.z, "eurp", "Zisk po zmene – " + f.n);
-      pole(t, "A" + i, f.abs, "eurp", "Absolútny pokles – " + f.n);
-      pole(t, "R" + i, f.rel, "pct", "Relatívny pokles % – " + f.n);
-      pole(t, "O" + i, f.por, "presne", "Poradie – " + f.n);
+      pole(t, "N" + i, f.nv, f.v < 100 ? "cent" : "eur", "Zmenená hodnota: " + f.n);
+      pole(t, "Z" + i, f.z, "eurp", "Zisk po zmene: " + f.n);
+      pole(t, "A" + i, f.abs, "eurp", "Absolútny pokles: " + f.n);
+      pole(t, "R" + i, f.rel, "pct", "Relatívny pokles %: " + f.n);
+      pole(t, "O" + i, f.por, "presne", "Poradie: " + f.n);
     });
-    const vzorec = detail ? "Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]" : "Z = Cj × Q − (FN + VNj × Q)";
+    const vzorec = detail ? "Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]" : "Z = Cj × Q - (FN + VNj × Q)";
     t.html = `<p>Spoločnosť <b>${firma}</b> chce zistiť, aký dopad na výsledok hospodárenia (zisk) by mali zmeny uvedených faktorov o <b>±${p} %</b> a zmena ktorého faktora by ho ovplyvnila najviac. Každý faktor meň v nepriaznivom smere (cena a množstvo klesajú, náklady rastú), vždy len jeden.</p>
 <p class="hint">${vzorec}</p>` +
       tabulka(["Faktor rizika", "Pravdepodobná hodnota", `±${p} %`, "Zisk po zmene (€)", "Absolútna zmena (€)", "Zmena v %", "Poradie"],
@@ -1406,16 +1405,16 @@ function genCitlivost() {
       `<p class="hint">Absolútna zmena = pokles zisku (kladné číslo). Poradie: 1 = najvýznamnejší faktor.</p>`;
     t.postup = `<ol>
 <li>Pôvodný zisk: ${vzorec} = <b>${eur(Z0)}</b></li>
-${faktory.map((f) => `<li>${f.n}: ${fmt(f.v)} ${f.smer} ${p} % = ${fmt(f.nv)} → zisk = ${eur(f.z)}; pokles = ${fmt(Z0)} − ${fmt(f.z)} = <b>${eur(f.abs)}</b>; relatívne ${fmt(f.abs)} / ${fmt(Z0)} × 100 = <b>${pc(f.rel)}</b></li>`).join("\n")}
+${faktory.map((f) => `<li>${f.n}: ${fmt(f.v)} ${f.smer} ${p} % = ${fmt(f.nv)} → zisk = ${eur(f.z)}; pokles = ${fmt(Z0)} - ${fmt(f.z)} = <b>${eur(f.abs)}</b>; relatívne ${fmt(f.abs)} / ${fmt(Z0)} × 100 = <b>${pc(f.rel)}</b></li>`).join("\n")}
 <li>Poradie (od najväčšieho poklesu): ${zor.map((f, i) => `${i + 1}. ${f.n}`).join(", ")} → najvýznamnejší rizikový faktor je <b>${zor[0].n}</b>.</li></ol>`;
-    t.zdroj = "praktikum s. 63–67 (DAMELA, POMA, RUMINA); písomka ZS2025 G";
+    t.zdroj = "praktikum s. 63-67 (DAMELA, POMA, RUMINA); písomka ZS2025 G";
     return t;
   }
   throw new Error("genCitlivost");
 }
 
 // =====================================================================
-// 6) S. R. O. – delenie zisku (typ AXA, ANITA, PRIMA)
+// 6) S. R. O.: delenie zisku (typ AXA, ANITA, PRIMA)
 // =====================================================================
 function genSro() {
   for (let pokus = 0; pokus < 1000; pokus++) {
@@ -1450,27 +1449,27 @@ function genSro() {
     pole(t, "RF", RF, "eur", "Prídel do RF");
     pole(t, "ZNR", ZnR, "eur", "Zisk na rozdelenie");
     pole(t, "SSKV", sskv, "eur", "Σ SKV");
-    kto.forEach((k, i) => pole(t, "P" + i, pz[i], "eurp", "Podiel – " + k));
+    kto.forEach((k, i) => pole(t, "P" + i, pz[i], "eurp", "Podiel: " + k));
     t.html = `<p>Spoločnosť <b>${firma}</b> založili ${n} spoločníci. Základné imanie je <b>${eur(ZI)}</b>. Všetci splatili vklady na 100 %, okrem spoločníka <b>${kto[ciastocny]}</b>, ktorý svoj vklad splatil na <b>${pctS} %</b> v súlade so spoločenskou zmluvou.</p>` +
       tabulka(["Spoločník", "Vklad podľa SZ (v €)"], kto.map((k, i) => [k, vk[i]])) +
-      `<p>V roku 2025 dosiahla výnosy <b>${eur(V)}</b> a náklady <b>${eur(Nk)}</b>. ${prvy ? "Rok 2025 je <b>prvým ziskovým rokom</b> – rezervný fond sa začína tvoriť podľa OZ." : `Rezervný fond už má výšku <b>${eur(RF0)}</b> a dopĺňa sa podľa OZ.`} Valné zhromaždenie rozhodlo o rozdelení zisku takto:</p>
+      `<p>V roku 2025 dosiahla výnosy <b>${eur(V)}</b> a náklady <b>${eur(Nk)}</b>. ${prvy ? "Rok 2025 je <b>prvým ziskovým rokom</b>: rezervný fond sa začína tvoriť podľa OZ." : `Rezervný fond už má výšku <b>${eur(RF0)}</b> a dopĺňa sa podľa OZ.`} Valné zhromaždenie rozhodlo o rozdelení zisku takto:</p>
 <ul><li>prídel do rezervného fondu podľa OZ,</li>${fak ? `<li>prídel do fakultatívneho fondu ${eur(fak)},</li>` : ""}${inv ? `<li>investície ${eur(inv)},</li>` : ""}${odm ? `<li>odmeny konateľom ${eur(odm)},</li>` : ""}<li>zvyšok sa rozdelí medzi spoločníkov podľa OZ.</li></ul>` +
       ulohy([["Zisk pred zdanením (€)", "HZ"], ["Daň z príjmov (€)", "DAN"], ["Čistý zisk (€)", "CZ"], ["Prídel do rezervného fondu (€)", "RF"], ["Zisk na rozdelenie (€)", "ZNR"], ["Súčet splatených vkladov Σ SKV (€)", "SSKV"]]) +
       tabulka(["Spoločník", "Podiel na zisku (€)"], kto.map((k, i) => [k, { f: "P" + i }]));
     t.postup = `<ol>
-<li>Zisk pred zdanením = ${fmt(V)} − ${fmt(Nk)} = <b>${eur(HZ)}</b>; výnosy ${V > 100000 ? "nad" : "do"} 100 000 € → daň ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; ČZ = <b>${eur(CZ)}</b></li>
+<li>Zisk pred zdanením = ${fmt(V)} - ${fmt(Nk)} = <b>${eur(HZ)}</b>; výnosy ${V > 100000 ? "nad" : "do"} 100 000 € → daň ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; ČZ = <b>${eur(CZ)}</b></li>
 <li>RF: 5 % ČZ = ${eur(r2(CZ * 0.05))}, ale RF smie dosiahnuť najviac 10 % ZI = ${eur(r2(ZI * 0.1))}${RF0 ? ` (už je v ňom ${eur(RF0)}, ostáva ${eur(strop)})` : " (v prvom ziskovom roku max. 10 % ZI)"} → prídel = <b>${eur(RF)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(RF)}${fak ? " − " + fmt(fak) : ""}${inv ? " − " + fmt(inv) : ""}${odm ? " − " + fmt(odm) : ""} = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(RF)}${fak ? " - " + fmt(fak) : ""}${inv ? " - " + fmt(inv) : ""}${odm ? " - " + fmt(odm) : ""} = <b>${eur(ZnR)}</b></li>
 <li>SKV ${kto[ciastocny]} = ${fmt(vk[ciastocny])} × ${pctS} % = ${eur(skv[ciastocny])}; Σ SKV = <b>${eur(sskv)}</b></li>
 <li>Podiely podľa SKV: ${kto.map((k, i) => `${k}: ${fmt(ZnR)} × ${fmt(skv[i])} / ${fmt(sskv)} = <b>${eur(pz[i])}</b>`).join("; ")}</li></ol>`;
-    t.zdroj = "praktikum s. 151–158 (AXA, ANITA, PRIMA)";
+    t.zdroj = "praktikum s. 151-158 (AXA, ANITA, PRIMA)";
     return t;
   }
   throw new Error("genSro");
 }
 
 // =====================================================================
-// 7) V. O. S. – úroky, zisk, likvidačný zostatok (typ MARINA)
+// 7) V. O. S.: úroky, zisk, likvidačný zostatok (typ MARINA)
 // =====================================================================
 function genVos() {
   for (let pokus = 0; pokus < 1000; pokus++) {
@@ -1495,30 +1494,30 @@ function genVos() {
     const plz = vk.map((v) => r2(stacie ? v + (LZ - sv) / n : (LZ * v) / sv));
     const firma = pick(FIRMY) + ", v. o. s.";
     const t = novaUloha({ typ: "vos" });
-    kto.forEach((k, i) => pole(t, "U" + i, ur[i], "eur", "Úrok – " + k));
+    kto.forEach((k, i) => pole(t, "U" + i, ur[i], "eur", "Úrok: " + k));
     pole(t, "US", U, "eur", "Úroky spolu");
     pole(t, "HV", HV, "eur", "Hospodársky výsledok");
-    kto.forEach((k, i) => pole(t, "P" + i, pz[i], "eurp", "Podiel na zisku – " + k));
-    kto.forEach((k, i) => pole(t, "L" + i, plz[i], "eurp", "Podiel na LZ – " + k));
+    kto.forEach((k, i) => pole(t, "P" + i, pz[i], "eurp", "Podiel na zisku: " + k));
+    kto.forEach((k, i) => pole(t, "L" + i, plz[i], "eurp", "Podiel na LZ: " + k));
     t.html = `<p>${n} spoločníci založili <b>${firma}</b>. Dohodli sa na <b>${u} %</b> úročení splatených kapitálových vkladov (SKV). ${vsetky100 ? "Všetci splatili vklady na 100 %." : `V prvom roku splatil celý vklad iba <b>${kto[plny]}</b>, ostatní splatili vklady na <b>${pctS} %</b>.`}</p>` +
       tabulka(["Spoločník", "Kapitálový vklad podľa SZ (v €)"], kto.map((k, i) => [k, vk[i]])) +
       `<p>Spoločnosť dosiahla výnosy <b>${eur(V)}</b> a náklady (bez úrokov vyplácaných spoločníkom) <b>${eur(Nb)}</b>.</p>
 <p><b>Úlohy:</b> 1. Vypočítajte úroky zo SKV a hospodársky výsledok. 2. Vypočítajte podiel na zisku každého spoločníka, ak ${podlaSKV ? "sa v spoločenskej zmluve dohodli na delení zisku <b>podľa splatených vkladov</b>" : "spoločenská zmluva <b>neupravuje</b> delenie zisku (postupuje sa podľa OZ)"}. 3. Vypočítajte hypotetický podiel na likvidačnom zostatku, ak by boli všetky vklady splatené na 100 %, LZ by bol <b>${eur(LZ)}</b> a postupuje sa podľa OZ.</p>` +
-      ulohy([["Úroky spolu (€)", "US"], ["Hospodársky výsledok – zisk (€)", "HV"]]) +
+      ulohy([["Úroky spolu (€)", "US"], ["Hospodársky výsledok: zisk (€)", "HV"]]) +
       tabulka(["Spoločník", "Úrok zo SKV (€)", "Podiel na zisku (€)", "Podiel na LZ (€)"], kto.map((k, i) => [k, { f: "U" + i }, { f: "P" + i }, { f: "L" + i }]));
     t.postup = `<ol>
 <li>SKV: ${kto.map((k, i) => `${k} ${fmt(skv[i])}`).join(", ")}; úrok = SKV × ${u} %: ${kto.map((k, i) => `${fmt(ur[i])}`).join(" + ")} = <b>${eur(U)}</b></li>
-<li>HV = výnosy − (náklady + úroky) = ${fmt(V)} − (${fmt(Nb)} + ${fmt(U)}) = <b>${eur(HV)}</b> (v. o. s. zisk nezdaňuje – zdaňujú ho spoločníci)</li>
+<li>HV = výnosy - (náklady + úroky) = ${fmt(V)} - (${fmt(Nb)} + ${fmt(U)}) = <b>${eur(HV)}</b> (v. o. s. zisk nezdaňuje: zdaňujú ho spoločníci)</li>
 <li>${podlaSKV ? `Podiel podľa SKV (Σ ${eur(sskv)}): ${kto.map((k, i) => `${k} = ${fmt(HV)} × ${fmt(skv[i])} / ${fmt(sskv)} = <b>${eur(pz[i])}</b>`).join("; ")}` : `Podľa OZ rovným dielom: ${fmt(HV)} / ${n} = <b>${eur(pz[0])}</b> každý`}</li>
 <li>${stacie ? `LZ ${eur(LZ)} ≥ vklady ${eur(sv)} → najprv vrátenie vkladov, zvyšok ${fmt(LZ - sv)} / ${n} = ${eur(r2((LZ - sv) / n))} každému: ${kto.map((k, i) => `${k} ${fmt(vk[i])} + ${fmt(r2((LZ - sv) / n))} = <b>${eur(plz[i])}</b>`).join("; ")}` : `LZ ${eur(LZ)} nestačí na vrátenie vkladov (${eur(sv)}) → delí sa v pomere vkladov: ${kto.map((k, i) => `${k} = ${fmt(LZ)} × ${fmt(vk[i])} / ${fmt(sv)} = <b>${eur(plz[i])}</b>`).join("; ")}`}</li></ol>`;
-    t.zdroj = "praktikum s. 132–138 (MARINA, OLYMPIA, KONZULT)";
+    t.zdroj = "praktikum s. 132-138 (MARINA, OLYMPIA, KONZULT)";
     return t;
   }
   throw new Error("genVos");
 }
 
 // =====================================================================
-// 8) K. S. – zisk a likvidačný zostatok (typ NALEX, PRIMAX)
+// 8) K. S.: zisk a likvidačný zostatok (typ NALEX, PRIMAX)
 // =====================================================================
 function genKs() {
   for (let pokus = 0; pokus < 1000; pokus++) {
@@ -1554,10 +1553,10 @@ function genKs() {
     pole(t, "POL", pol, "eur", "Polovica zisku");
     pole(t, "DAN", dan, "eur", "Daň komanditistov");
     pole(t, "POZD", poZd, "eur", "Zisk komanditistov po zdanení");
-    kom.forEach((k, i) => pole(t, "K" + i, kPZ, "eurp", "Podiel na zisku – " + k));
-    kmd.forEach((k, i) => pole(t, "M" + i, mPZ[i], "eurp", "Podiel na zisku – " + k));
-    kom.forEach((k, i) => pole(t, "KL" + i, lzK[i], "eurp", "Podiel na LZ – " + k));
-    kmd.forEach((k, i) => pole(t, "ML" + i, lzM[i], "eurp", "Podiel na LZ – " + k));
+    kom.forEach((k, i) => pole(t, "K" + i, kPZ, "eurp", "Podiel na zisku: " + k));
+    kmd.forEach((k, i) => pole(t, "M" + i, mPZ[i], "eurp", "Podiel na zisku: " + k));
+    kom.forEach((k, i) => pole(t, "KL" + i, lzK[i], "eurp", "Podiel na LZ: " + k));
+    kmd.forEach((k, i) => pole(t, "ML" + i, lzM[i], "eurp", "Podiel na LZ: " + k));
     t.html = `<p>Komanditnú spoločnosť <b>${firma}</b> založili ${nk + nm} spoločníci. Komplementári: <b>${kom.join(", ")}</b>. Komanditisti: <b>${kmd.join(", ")}</b>. Komanditisti splatili vklady na 100 %${pctK < 100 ? `, komplementári na <b>${pctK} %</b>` : ", komplementári tiež na 100 %"}.</p>` +
       tabulka(["Spoločník", "Postavenie", "Kapitálový vklad podľa SZ (v €)"], kom.map((k, i) => [k, "komplementár", vk[i]]).concat(kmd.map((k, i) => [k, "komanditista", vm[i]]))) +
       `<p>Spoločnosť dosiahla výnosy <b>${eur(V)}</b> a náklady <b>${eur(Nk)}</b>.</p>
@@ -1565,12 +1564,12 @@ function genKs() {
       ulohy([["Zisk spoločnosti (€)", "HZ"], ["Časť zisku pre každú skupinu (€)", "POL"], ["Daň z časti komanditistov (€)", "DAN"], ["Časť komanditistov po zdanení (€)", "POZD"]]) +
       tabulka(["Spoločník", "Podiel na zisku (€)", "Podiel na LZ (€)"], kom.map((k, i) => [k + " (kompl.)", { f: "K" + i }, { f: "KL" + i }]).concat(kmd.map((k, i) => [k + " (komand.)", { f: "M" + i }, { f: "ML" + i }])));
     t.postup = `<ol>
-<li>Zisk = ${fmt(V)} − ${fmt(Nk)} = <b>${eur(HZ)}</b>; podľa OZ 50 : 50 → každá skupina <b>${eur(pol)}</b></li>
+<li>Zisk = ${fmt(V)} - ${fmt(Nk)} = <b>${eur(HZ)}</b>; podľa OZ 50 : 50 → každá skupina <b>${eur(pol)}</b></li>
 <li>Komplementári: pred zdanením, rovným dielom: ${fmt(pol)} / ${nk} = <b>${eur(kPZ)}</b> (zdaní každý sám)</li>
 <li>Komanditisti: daň PO ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; po zdanení <b>${eur(poZd)}</b>; podľa SKV (Σ ${eur(svm)}): ${kmd.map((k, i) => `${k} = ${fmt(poZd)} × ${fmt(vm[i])} / ${fmt(svm)} = <b>${eur(mPZ[i])}</b>`).join("; ")}</li>
-${pctK < 100 ? `<li>Pozn.: SKV komplementárov (${pctK} %) pri delení podľa OZ nehrá rolu – delia sa rovným dielom.</li>` : ""}
+${pctK < 100 ? `<li>Pozn.: SKV komplementárov (${pctK} %) pri delení podľa OZ nehrá rolu: delia sa rovným dielom.</li>` : ""}
 <li>Likvidačný zostatok: ${popis} Výsledok: ${kom.map((k, i) => `${k} <b>${eur(lzK[i])}</b>`).join(", ")}, ${kmd.map((k, i) => `${k} <b>${eur(lzM[i])}</b>`).join(", ")}.</li></ol>`;
-    t.zdroj = "praktikum s. 139–151 (NALEX, VILEMA, PRIMAX, RUBÍN)";
+    t.zdroj = "praktikum s. 139-151 (NALEX, VILEMA, PRIMAX, RUBÍN)";
     return t;
   }
   throw new Error("genKs");
@@ -1595,16 +1594,16 @@ function genStrom() {
       if (sorted[0] - sorted[1] < 3000 || ev.some((x) => x <= 0)) continue;
       const alt = ["Modernizácia súčasnej linky", "Nová linka od dodávateľa ALFA", "Nová linka od dodávateľa BETA"];
       const best = alt[ev.indexOf(sorted[0])];
-      alt.forEach((a, i) => { pole(t, "T" + i, ocT[i], "eur", "Očakávané tržby – " + a); pole(t, "E" + i, ev[i], "eur", "Očakávaný efekt – " + a); });
+      alt.forEach((a, i) => { pole(t, "T" + i, ocT[i], "eur", "Očakávané tržby: " + a); pole(t, "E" + i, ev[i], "eur", "Očakávaný efekt: " + a); });
       vyber(t, "BEST", best, alt, "Najlepší variant");
       t.html = `<p>Spoločnosť <b>${firma}, a. s.</b> sa rozhoduje, či zmodernizuje súčasnú obalovú linku, alebo kúpi novú od dodávateľa ALFA alebo BETA. Náklady sú prepočítané na mesačnú prevádzku.</p>` +
-        tabulka(["Variant", "Náklady (€)", "P(vysoký dopyt)", "P(nízky dopyt)", "Tržby – vysoký dopyt (€)", "Tržby – nízky dopyt (€)"], alt.map((a, i) => [a, c[i], fmt(p[i]), fmt(r2(1 - p[i])), tr[i][0], tr[i][1]])) +
-        `<p><b>Úloha:</b> Pomocou rozhodovacieho stromu určte, pre ktorý variant sa má podnik rozhodnúť. Kritérium = očakávané tržby (vážený priemer) − náklady.</p>` +
-        tabulka(["Variant", "Očakávané tržby (€)", "Očakávaný efekt = tržby − náklady (€)"], alt.map((a, i) => [a, { f: "T" + i }, { f: "E" + i }])) +
+        tabulka(["Variant", "Náklady (€)", "P(vysoký dopyt)", "P(nízky dopyt)", "Tržby: vysoký dopyt (€)", "Tržby: nízky dopyt (€)"], alt.map((a, i) => [a, c[i], fmt(p[i]), fmt(r2(1 - p[i])), tr[i][0], tr[i][1]])) +
+        `<p><b>Úloha:</b> Pomocou rozhodovacieho stromu určte, pre ktorý variant sa má podnik rozhodnúť. Kritérium = očakávané tržby (vážený priemer) - náklady.</p>` +
+        tabulka(["Variant", "Očakávané tržby (€)", "Očakávaný efekt = tržby - náklady (€)"], alt.map((a, i) => [a, { f: "T" + i }, { f: "E" + i }])) +
         ulohy([["Najlepší variant", "BEST"]]);
       t.postup = `<ol>
 <li>Rozhodovací uzol (štvorec) = voľba variantu; z každého variantu vedie náhodný uzol (krúžok) s vysokým a nízkym dopytom.</li>
-${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p[i]))} × ${fmt(tr[i][1])} = ${eur(ocT[i])}; − ${fmt(c[i])} = <b>${eur(ev[i])}</b></li>`).join("\n")}
+${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p[i]))} × ${fmt(tr[i][1])} = ${eur(ocT[i])}; - ${fmt(c[i])} = <b>${eur(ev[i])}</b></li>`).join("\n")}
 <li>Najvyšší očakávaný efekt má <b>${best}</b>.</li></ol>`;
     } else {
       const ps = pick([[0.2, 0.5, 0.3], [0.3, 0.5, 0.2], [0.25, 0.5, 0.25], [0.3, 0.4, 0.3], [0.2, 0.6, 0.2], [0.1, 0.6, 0.3]]);
@@ -1619,7 +1618,7 @@ ${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p
       const sorted = ev.slice().sort((a, b) => b - a);
       if (sorted[0] - sorted[1] < 1000) continue;
       const best = alt[ev.indexOf(sorted[0])];
-      alt.forEach((a, i) => pole(t, "E" + i, ev[i], "eur", "Očakávaný zisk – " + a));
+      alt.forEach((a, i) => pole(t, "E" + i, ev[i], "eur", "Očakávaný zisk: " + a));
       vyber(t, "BEST", best, alt, "Najlepšia stratégia");
       t.html = `<p>Podnik <b>${firma}, s. r. o.</b> chce uviesť na trh nový výrobok a rozhoduje sa, koľko strojov kúpi. Zisk pre jednotlivé budúce situácie (rast dopytu) je v tabuľke.</p>` +
         tabulka(["Variant nákupu", ...sit.map((s, j) => `${s} (p = ${fmt(ps[j])})`)], alt.map((a, i) => [a, ...tab[i]])) +
@@ -1630,26 +1629,26 @@ ${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p
 ${alt.map((a, i) => `<li>${a}: ${tab[i].map((x, j) => `${fmt(ps[j])} × ${fmt(x)}`).join(" + ")} = <b>${eur(ev[i])}</b></li>`).join("\n")}
 <li>Najvyšší očakávaný zisk má variant <b>${best}</b>.</li></ol>`;
     }
-    t.zdroj = "praktikum s. 67–72 (TAMI, GUNARI, ALENA)";
+    t.zdroj = "praktikum s. 67-72 (TAMI, GUNARI, ALENA)";
     return t;
   }
   throw new Error("genStrom");
 }
 
 const GENY = [
-  { typ: "suvaha", nazov: "Súvaha – dopočítanie + OI a ČOI", star: true, tema: "Súvaha a imanie", popis: "typ FELIX/OMA – bolo na všetkých písomkách", gen: genSuvaha },
-  { typ: "kapitalizacia", nazov: "Súvaha + kapitalizácia pohľadávky", star: true, tema: "Súvaha a imanie", popis: "typ KATA/NANI – obchodný podiel", gen: genKapitalizacia },
-  { typ: "druzstvo", nazov: "Družstvo – zisk a vyrovnací podiel", star: true, tema: "Družstvo", popis: "typ MONDEO", gen: genDruzstvo },
-  { typ: "akciova", nazov: "a. s. – akcie, dividendy, kurz, RF", star: true, tema: "a.s.", popis: "typ ALICA / TRADE", gen: genAkciova },
+  { typ: "suvaha", nazov: "Súvaha: dopočítanie + OI a ČOI", star: true, tema: "Súvaha a imanie", popis: "typ FELIX/OMA: bolo na všetkých písomkách", gen: genSuvaha },
+  { typ: "kapitalizacia", nazov: "Súvaha + kapitalizácia pohľadávky", star: true, tema: "Súvaha a imanie", popis: "typ KATA/NANI: obchodný podiel", gen: genKapitalizacia },
+  { typ: "druzstvo", nazov: "Družstvo: zisk a vyrovnací podiel", star: true, tema: "Družstvo", popis: "typ MONDEO", gen: genDruzstvo },
+  { typ: "akciova", nazov: "a. s.: akcie, dividendy, kurz, RF", star: true, tema: "a.s.", popis: "typ ALICA / TRADE", gen: genAkciova },
   { typ: "citlivost", nazov: "Analýza citlivosti", star: true, tema: "Citlivosť a stromy", popis: "Q, Cj, VNj, FN ±10 %", gen: genCitlivost },
-  { typ: "sro", nazov: "s. r. o. – delenie zisku", star: false, tema: "s.r.o.", popis: "typ AXA – daň, RF, SKV", gen: genSro },
-  { typ: "vos", nazov: "v. o. s. – úroky, zisk, LZ", star: false, tema: "v.o.s. a k.s.", popis: "typ MARINA", gen: genVos },
-  { typ: "ks", nazov: "k. s. – zisk a likvidačný zostatok", star: false, tema: "v.o.s. a k.s.", popis: "typ NALEX / PRIMAX", gen: genKs },
+  { typ: "sro", nazov: "s. r. o.: delenie zisku", star: false, tema: "s.r.o.", popis: "typ AXA: daň, RF, SKV", gen: genSro },
+  { typ: "vos", nazov: "v. o. s.: úroky, zisk, LZ", star: false, tema: "v.o.s. a k.s.", popis: "typ MARINA", gen: genVos },
+  { typ: "ks", nazov: "k. s.: zisk a likvidačný zostatok", star: false, tema: "v.o.s. a k.s.", popis: "typ NALEX / PRIMAX", gen: genKs },
   { typ: "strom", nazov: "Rozhodovací strom", star: false, tema: "Citlivosť a stromy", popis: "typ TAMI / ALENA", gen: genStrom },
 ];
 
 // =====================================================================
-// MINI VÝPOČTY (ABC so zakaždým inými číslami) – kategória Vzorce
+// MINI VÝPOČTY (ABC so zakaždým inými číslami) - kategória Vzorce
 // =====================================================================
 function abcMoznosti(spravna, zle, f = eur) {
   const vals = [spravna];
@@ -1661,18 +1660,18 @@ function abcMoznosti(spravna, zle, f = eur) {
 const MINI = [
   { id: "M-vi", tema: "Súvaha a imanie", gen() {
     const A = ri(80, 400) * 1000, Z = ri(20, Math.floor(A / 1000) - 10) * 1000;
-    return { q: `Aktíva = ${eur(A)}, záväzky = ${eur(Z)}. Vlastné imanie = ?`, ...abcMoznosti(A - Z, [A + Z, Z]), v: `VI = A − Z = ${fmt(A)} − ${fmt(Z)} = ${eur(A - Z)}.`, z: "s. 12" }; } },
+    return { q: `Aktíva = ${eur(A)}, záväzky = ${eur(Z)}. Vlastné imanie = ?`, ...abcMoznosti(A - Z, [A + Z, Z]), v: `VI = A - Z = ${fmt(A)} - ${fmt(Z)} = ${eur(A - Z)}.`, z: "s. 12" }; } },
   { id: "M-oi", tema: "Súvaha a imanie", gen() {
     const OM = ri(80, 400) * 1000, Z = ri(20, Math.floor(OM / 1000) - 10) * 1000;
     return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Obchodné imanie = ?`, ...abcMoznosti(OM + Z, [OM - Z, OM]), v: `OI = OM + Z = ${eur(OM + Z)} (ČOI by bolo ${eur(OM - Z)}).`, z: "s. 17" }; } },
   { id: "M-coi", tema: "Súvaha a imanie", gen() {
     const OM = ri(80, 400) * 1000, Z = ri(20, Math.floor(OM / 1000) - 10) * 1000;
-    return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Čisté obchodné imanie = ?`, ...abcMoznosti(OM - Z, [OM + Z, Z]), v: `ČOI = OM − Z = ${eur(OM - Z)} (= vlastné imanie).`, z: "s. 17" }; } },
+    return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Čisté obchodné imanie = ?`, ...abcMoznosti(OM - Z, [OM + Z, Z]), v: `ČOI = OM - Z = ${eur(OM - Z)} (= vlastné imanie).`, z: "s. 17" }; } },
   { id: "M-vhb", tema: "Súvaha a imanie", gen() {
     const zi = ri(5, 60, 5) * 1000, kf = ri(0, 8) * 500, fz = ri(1, 8) * 500, vhm = ri(0, 25) * 1000, vhb = (Math.random() < 0.6 ? -1 : 1) * ri(2, 15) * 1000;
     const VI = zi + kf + fz + vhm + vhb;
     if (VI <= 0) return MINI[3].gen();
-    return { q: `VI = ${eur(VI)}, ZI = ${eur(zi)}, kapitálové fondy = ${eur(kf)}, fondy zo zisku = ${eur(fz)}, VH minulých rokov = ${eur(vhm)}. VH bežného obdobia = ?`, ...abcMoznosti(vhb, [-vhb, VI - zi]), v: `VH bežného = VI − ZI − KF − FZ − VH min. rokov = ${eur(vhb)}${vhb < 0 ? " (strata)" : ""}.`, z: "s. 17" }; } },
+    return { q: `VI = ${eur(VI)}, ZI = ${eur(zi)}, kapitálové fondy = ${eur(kf)}, fondy zo zisku = ${eur(fz)}, VH minulých rokov = ${eur(vhm)}. VH bežného obdobia = ?`, ...abcMoznosti(vhb, [-vhb, VI - zi]), v: `VH bežného = VI - ZI - KF - FZ - VH min. rokov = ${eur(vhb)}${vhb < 0 ? " (strata)" : ""}.`, z: "s. 17" }; } },
   { id: "M-cz", tema: "s.r.o.", gen() {
     const V = pick([ri(60, 100) * 1000, ri(120, 500) * 1000]), HZ = ri(10, Math.min(90, Math.floor(V / 1000) - 5)) * 1000, tx = sadzbaPO(V);
     const CZ = r2(HZ * (1 - tx)), ina = tx === 0.21 ? danovaSadzbaMala() : 0.21;
@@ -1690,20 +1689,20 @@ const MINI = [
   { id: "M-zisk", tema: "Citlivosť a stromy", gen() {
     const Q = ri(5, 50) * 1000, Cj = pick([8, 10, 12, 15, 20]), VNj = Math.round(Cj * rnd(0.4, 0.6)), FN = Math.round(((Cj - VNj) * Q * rnd(0.3, 0.6)) / 1000) * 1000;
     const Z = Cj * Q - (FN + VNj * Q);
-    return { q: `Q = ${fmt(Q)} ks, Cj = ${eur(Cj)}, VNj = ${eur(VNj)}, FN = ${eur(FN)}. Zisk = ?`, ...abcMoznosti(Z, [Cj * Q - FN, (Cj - VNj) * Q]), v: `Z = Cj × Q − (FN + VNj × Q) = ${fmt(Cj * Q)} − (${fmt(FN)} + ${fmt(VNj * Q)}) = ${eur(Z)}.`, z: "s. 63" }; } },
+    return { q: `Q = ${fmt(Q)} ks, Cj = ${eur(Cj)}, VNj = ${eur(VNj)}, FN = ${eur(FN)}. Zisk = ?`, ...abcMoznosti(Z, [Cj * Q - FN, (Cj - VNj) * Q]), v: `Z = Cj × Q - (FN + VNj × Q) = ${fmt(Cj * Q)} - (${fmt(FN)} + ${fmt(VNj * Q)}) = ${eur(Z)}.`, z: "s. 63" }; } },
   { id: "M-ev", tema: "Citlivosť a stromy", gen() {
     const p = pick([0.3, 0.4, 0.5, 0.6, 0.7, 0.8]), Th = ri(30, 60) * 10000, Tl = ri(10, 25) * 10000, c = ri(5, 20) * 10000;
     const ev = r2(p * Th + (1 - p) * Tl - c);
-    return { q: `P(vysoký dopyt) = ${fmt(p)}, tržby: vysoký ${eur(Th)}, nízky ${eur(Tl)}; náklady variantu ${eur(c)}. Očakávaný efekt = ?`, ...abcMoznosti(ev, [r2(p * Th + (1 - p) * Tl), r2((1 - p) * Th + p * Tl - c)]), v: `${fmt(p)} × ${fmt(Th)} + ${fmt(r2(1 - p))} × ${fmt(Tl)} − ${fmt(c)} = ${eur(ev)}.`, z: "s. 69" }; } },
+    return { q: `P(vysoký dopyt) = ${fmt(p)}, tržby: vysoký ${eur(Th)}, nízky ${eur(Tl)}; náklady variantu ${eur(c)}. Očakávaný efekt = ?`, ...abcMoznosti(ev, [r2(p * Th + (1 - p) * Tl), r2((1 - p) * Th + p * Tl - c)]), v: `${fmt(p)} × ${fmt(Th)} + ${fmt(r2(1 - p))} × ${fmt(Tl)} - ${fmt(c)} = ${eur(ev)}.`, z: "s. 69" }; } },
   { id: "M-podiel", tema: "Súvaha a imanie", gen() {
     const ZI = ri(10, 80) * 1000, L = ri(10, 80) * 1000, pod = r2((L / (ZI + L)) * 100);
     return { q: `ZI dlžníka = ${eur(ZI)}. Veriteľ kapitalizuje pohľadávku ${eur(L)}. Výška jeho obchodného podielu = ?`, ...abcMoznosti(pod, [r2((L / ZI) * 100), r2((ZI / (ZI + L)) * 100)], pc), v: `${fmt(L)} / (${fmt(ZI)} + ${fmt(L)}) × 100 = ${pc(pod)}.`, z: "s. 132" }; } },
   { id: "M-komand", tema: "v.o.s. a k.s.", gen() {
     const HZ = ri(20, 90) * 1000, x = r2((HZ / 2) * 0.79);
-    return { q: `Zisk k. s. je ${eur(HZ)} (výnosy nad 100 000 €). Koľko si spolu rozdelia komanditisti (podľa OZ)?`, ...abcMoznosti(x, [HZ / 2, r2(HZ * 0.79)]), v: `½ zisku = ${eur(HZ / 2)}; po dani 21 % = ${eur(x)}.`, z: "s. 140–141" }; } },
+    return { q: `Zisk k. s. je ${eur(HZ)} (výnosy nad 100 000 €). Koľko si spolu rozdelia komanditisti (podľa OZ)?`, ...abcMoznosti(x, [HZ / 2, r2(HZ * 0.79)]), v: `½ zisku = ${eur(HZ / 2)}; po dani 21 % = ${eur(x)}.`, z: "s. 140-141" }; } },
   { id: "M-vp", tema: "Družstvo", gen() {
     const VI = ri(30, 120) * 1000, NF = ri(2, 15) * 1000, kr = ri(1, 6) * 500, b = VI - NF - kr;
-    return { q: `Družstvo: ČOI = ${eur(VI)}, nedeliteľný fond = ${eur(NF)}, vklad člena s členstvom 8 mesiacov = ${eur(kr)}. Základ pre vyrovnací podiel = ?`, ...abcMoznosti(b, [VI - NF, VI - kr]), v: `Základ = ČOI − NF − vklady členov < 1 rok = ${eur(b)}.`, z: "s. 169" }; } },
+    return { q: `Družstvo: ČOI = ${eur(VI)}, nedeliteľný fond = ${eur(NF)}, vklad člena s členstvom 8 mesiacov = ${eur(kr)}. Základ pre vyrovnací podiel = ?`, ...abcMoznosti(b, [VI - NF, VI - kr]), v: `Základ = ČOI - NF - vklady členov < 1 rok = ${eur(b)}.`, z: "s. 169" }; } },
   { id: "M-urok", tema: "v.o.s. a k.s.", gen() {
     const vk = ri(6, 30) * 500, p = pick([70, 80]), u = pick([5, 6, 7, 8]), skv = (vk * p) / 100, x = r2((skv * u) / 100);
     return { q: `Spoločník v. o. s. má vklad ${eur(vk)}, splatený na ${p} %, úrok ${u} %. Úrok zo SKV = ?`, ...abcMoznosti(x, [r2((vk * u) / 100), r2((vk * (100 - p) * u) / 10000)]), v: `SKV = ${fmt(skv)}; × ${u} % = ${eur(x)}.`, z: "s. 133" }; } },
@@ -1713,45 +1712,45 @@ const MINI = [
 // ŤAHÁK POSTUPOV (databáza)
 // =====================================================================
 const POSTUPY = [
-  { n: "Súvaha – dopočítanie", h: `<span class="formula">Aktíva = neobežný majetok (DNM + DHM + DFM) + obežný majetok (zásoby + pohľadávky + finančné účty)
+  { n: "Súvaha: dopočítanie", h: `<span class="formula">Aktíva = neobežný majetok (DNM + DHM + DFM) + obežný majetok (zásoby + pohľadávky + finančné účty)
 Pasíva = vlastné imanie + záväzky;   aktíva = pasíva
 VI = ZI + kapitálové fondy + fondy zo zisku + VH minulých rokov + VH bežného obdobia
-Záväzky = pasíva − VI  (rezervy + dlhodobé + krátkodobé + bankové úvery)
-Obchodný majetok = aktíva;  OI = OM + Z;  ČOI = OM − Z = VI</span>Postup: najprv aktíva, potom pasíva = aktíva, dopočítaj VI alebo VH bežného obdobia (strata = záporné), potom záväzky a chýbajúcu položku záväzkov.` },
-  { n: "Kapitalizácia pohľadávky", h: `<span class="formula">ZI po = ZI + pohľadávka;  VI po = VI + pohľadávka;  záväzky po = Z − pohľadávka
+Záväzky = pasíva - VI  (rezervy + dlhodobé + krátkodobé + bankové úvery)
+Obchodný majetok = aktíva;  OI = OM + Z;  ČOI = OM - Z = VI</span>Postup: najprv aktíva, potom pasíva = aktíva, dopočítaj VI alebo VH bežného obdobia (strata = záporné), potom záväzky a chýbajúcu položku záväzkov.` },
+  { n: "Kapitalizácia pohľadávky", h: `<span class="formula">ZI po = ZI + pohľadávka;  VI po = VI + pohľadávka;  záväzky po = Z - pohľadávka
 Výška obchodného podielu = pohľadávka / ZI po × 100 %
 Účtovná hodnota podielu = výška podielu × VI po</span>` },
-  { n: "Družstvo – zisk", h: `<span class="formula">Zisk = výnosy − náklady → daň 21 % (výnosy > 100 000 €) → ČZ
+  { n: "Družstvo: zisk", h: `<span class="formula">Zisk = výnosy - náklady → daň 21 % (výnosy > 100 000 €) → ČZ
 NF: pri vzniku 10 % ZI; ročne aspoň 10 % ČZ, kým NF < 50 % ZI
-Zisk na rozdelenie = ČZ − NF − odmeny − fakultatívne fondy
+Zisk na rozdelenie = ČZ - NF - odmeny - fakultatívne fondy
 Podiel člena = zisk na rozdelenie × SČV / Σ SČV  (časť roka → vklad / 12 × mesiace)</span>` },
-  { n: "Družstvo – vyrovnací podiel", h: `<span class="formula">ČOI = VI = Σ vkladov + NF + nerozdelený zisk ± VH bežného obdobia (+ fondy)
-Základ = ČOI − NF − vklady členov s členstvom < 1 rok
+  { n: "Družstvo: vyrovnací podiel", h: `<span class="formula">ČOI = VI = Σ vkladov + NF + nerozdelený zisk ± VH bežného obdobia (+ fondy)
+Základ = ČOI - NF - vklady členov s členstvom < 1 rok
 VP = základ × (SČV × celé roky) / Σ (SČV × celé roky)</span>` },
-  { n: "a. s. – dividendy a kurz", h: `<span class="formula">Počet akcií = ZI / MH;  PA = počet × % PA;  KA = zvyšok
-ČZ = zisk − daň → RF (10 % ČZ, stanovy môžu viac) → tantiémy, investície, fondy = zisk na rozdelenie
+  { n: "a. s.: dividendy a kurz", h: `<span class="formula">Počet akcií = ZI / MH;  PA = počet × % PA;  KA = zvyšok
+ČZ = zisk - daň → RF (10 % ČZ, stanovy môžu viac) → tantiémy, investície, fondy = zisk na rozdelenie
 Dividenda PA = % × MH;  spolu × počet PA
-Dividenda KA = (zisk na rozdelenie − dividendy PA spolu) / počet KA
+Dividenda KA = (zisk na rozdelenie - dividendy PA spolu) / počet KA
 Kurz = dividenda na akciu / úroková miera  (= % dividendy × MH / i)
 RF: pri vzniku 10 % ZI, minimum 20 % ZI</span>` },
-  { n: "Analýza citlivosti", h: `<span class="formula">Z = Cj × Q − (FN + VNj × Q)
-Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]
+  { n: "Analýza citlivosti", h: `<span class="formula">Z = Cj × Q - (FN + VNj × Q)
+Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]
 Mení sa vždy len 1 veličina: Cj, Q ↓;  náklady ↑
-Absolútny pokles = Z₀ − Z₁;  relatívny = (Z₀ − Z₁) / Z₀ × 100 %</span>Najvýznamnejší faktor = najväčší pokles. V jednoduchom modeli je to takmer vždy cena (Cj).` },
-  { n: "s. r. o.", h: `<span class="formula">ČZ = zisk − daň (15 % / 21 %, hranica 100 000 € výnosov)
+Absolútny pokles = Z₀ - Z₁;  relatívny = (Z₀ - Z₁) / Z₀ × 100 %</span>Najvýznamnejší faktor = najväčší pokles. V jednoduchom modeli je to takmer vždy cena (Cj).` },
+  { n: "s. r. o.", h: `<span class="formula">ČZ = zisk - daň (15 % / 21 %, hranica 100 000 € výnosov)
 RF = 5 % ČZ, kým RF < 10 % ZI (v 1. ziskovom roku max. 10 % ZI)
-Zisk na rozdelenie = ČZ − RF − fondy − investície − odmeny
+Zisk na rozdelenie = ČZ - RF - fondy - investície - odmeny
 Podiel = zisk na rozdelenie × SKV / Σ SKV</span>` },
   { n: "v. o. s.", h: `<span class="formula">Úrok = SKV × úroková sadzba (aj pri strate)
-HV = výnosy − (náklady + úroky);  zisk sa za spoločnosť nezdaňuje
+HV = výnosy - (náklady + úroky);  zisk sa za spoločnosť nezdaňuje
 Podiel (OZ) = HV / počet spoločníkov
-LZ ≥ vklady: vklad + (LZ − Σ vkladov) / n;  LZ < vklady: LZ × vklad / Σ vkladov</span>` },
+LZ ≥ vklady: vklad + (LZ - Σ vkladov) / n;  LZ < vklady: LZ × vklad / Σ vkladov</span>` },
   { n: "k. s.", h: `<span class="formula">Zisk 50 : 50 medzi skupiny
 Komplementári: ½ zisku / počet (pred zdanením)
-Komanditisti: (½ zisku − daň PO) × SKV / Σ SKV komanditistov
+Komanditisti: (½ zisku - daň PO) × SKV / Σ SKV komanditistov
 LZ: (a) stačí na všetko → vklady + zvyšok ako zisk; (b) stačí len na komanditistov → komanditisti celé vklady, zvyšok komplementárom podľa vkladov; (c) nestačí ani komanditistom → ½ a ½ ako zisk</span>` },
   { n: "Rozhodovací strom", h: `<span class="formula">□ rozhodovací uzol,  ○ náhodný uzol;  konštrukcia zľava doprava
-Očakávaná hodnota = Σ p × hodnota (− náklady variantu)
+Očakávaná hodnota = Σ p × hodnota (- náklady variantu)
 Vyber variant s najvyššou očakávanou hodnotou</span>` },
 ];
 // =====================================================================
@@ -1846,7 +1845,7 @@ function predoslyPokus(r) {
   const all = vysledky().filter((x) => x.id !== r.id && x.rezim === r.rezim && (x.detail || "") === (r.detail || "") && x.ts < r.ts);
   return all.length ? all.sort((a, b) => b.ts - a.ts)[0] : null;
 }
-function deltaHtml(d) { if (d == null) return ""; if (Math.abs(d) < 0.05) return "±0"; return `<span class="${d > 0 ? "delta-up" : "delta-down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))} %</span>`; }
+function deltaHtml(d) { if (d == null) return ""; if (Math.abs(d) < 0.05) return "±0"; return `<span class="${d > 0 ? "delta-up" : "delta-down"}">${d > 0 ? "+" : "-"}${fmt(Math.abs(d))} %</span>`; }
 
 // ---------- navigácia ----------
 const CASOVACE = new Set();
@@ -1931,7 +1930,7 @@ function renderBlesk() {
   const box = $("blesk-tiles"); box.innerHTML = "";
   for (const b of BLESK) {
     const t = el("button", "tile");
-    t.appendChild(el("b", "", `${b.n} – ${b.s} s`));
+    t.appendChild(el("b", "", `${b.n}: ${b.s} s`));
     const naj = vysledky().filter((r) => r.rezim === "blesk" && r.detail === b.s + " s").sort((a, c) => c.pct - a.pct)[0];
     t.appendChild(el("span", "", naj ? `najlepšie: ${fmt(naj.pct)} %, séria ${naj.seria || 0}` : "zatiaľ bez pokusu"));
     t.addEventListener("click", () => startBlesk(b.s));
@@ -1988,7 +1987,7 @@ function zobrazOtazku() {
       box.appendChild(b);
     });
     const calc = it.q.kat === "mini";
-    if (calc && K.sek && !K.blesk) { $("q-note").textContent = "Výpočet – časovač sa nepoužíva, počítaj na papieri."; $("q-note").classList.remove("hidden"); }
+    if (calc && K.sek && !K.blesk) { $("q-note").textContent = "Výpočet: časovač sa nepoužíva, počítaj na papieri."; $("q-note").classList.remove("hidden"); }
     if (K.sek && !(calc && !K.blesk)) startTimer(K.sek);
   } else {
     box.classList.add("hidden");
@@ -2088,7 +2087,7 @@ function koniecKola() {
   for (const o of K.odp) { temy[o.tema] = temy[o.tema] || [0, 0]; temy[o.tema][0] += o.ok; temy[o.tema][1] += 1; }
   const rec = ulozVysledok({ rezim: K.rezim, nazov: K.nazov, detail: K.detail, body: Math.round(body * 100) / 100, max: n, casMs: Date.now() - K.start, temy, seria: K.blesk ? K.najSeria : undefined });
   const pred = predoslyPokus(rec);
-  $("r-title").textContent = K.nazov + (K.detail && K.rezim !== "tema" ? " · " + K.detail : "") + (K.i < K.inst.length ? " · ukončené predčasne" : "");
+  $("r-title").textContent = K.nazov + (K.detail && K.rezim !== "tema" ? ", " + K.detail : "") + (K.i < K.inst.length ? ", ukončené predčasne" : "");
   $("r-score").textContent = `${fmt(body)} / ${n} (${fmt(rec.pct)} %)`;
   $("r-time").textContent = "Čas: " + formatCas(rec.casMs);
   $("r-extra").innerHTML = (K.blesk ? `Najdlhšia séria: <b class="streak">${K.najSeria}</b>. ` : "") + (pred ? `Oproti minulému pokusu v tomto režime (${fmt(pred.pct)} %): ${deltaHtml(rec.pct - pred.pct)}. ` : "Prvý pokus v tomto režime. ") + "Uložené do „Moje výsledky“.";
@@ -2144,7 +2143,7 @@ function vykresliUlohu(task, box, readonly = false) {
     let x;
     if (p.sel) {
       x = el("select", "inp-sel");
-      x.appendChild(new Option("— vyber —", ""));
+      x.appendChild(new Option("vyber", ""));
       for (const o of p.sel) x.appendChild(new Option(o, o));
     } else {
       x = el("input", "inp" + (p.sm ? " sm" : "")); x.type = "text"; x.inputMode = "decimal"; x.autocomplete = "off"; x.spellcheck = false;
@@ -2188,7 +2187,7 @@ function renderTabTiles() {
     const b = el("button", "tile" + (g.star ? " hl" : ""));
     b.appendChild(el("b", "", (g.star ? "★ " : "") + g.nazov));
     const moje = res.filter((r) => r.detail === g.nazov);
-    b.appendChild(el("span", "", g.popis + (moje.length ? ` · pokusov ${moje.length}, posledný ${fmt(moje[moje.length - 1].pct)} %` : "")));
+    b.appendChild(el("span", "", g.popis + (moje.length ? `, pokusov ${moje.length}, posledný ${fmt(moje[moje.length - 1].pct)} %` : "")));
     b.addEventListener("click", () => startUloha(g));
     box.appendChild(b);
   }
@@ -2202,7 +2201,7 @@ function startUloha(g) {
   const tg = $("t-tags"); tg.innerHTML = "";
   if (g.star) tg.appendChild(el("span", "tag star", "★ bolo na písomke"));
   tg.appendChild(el("span", "tag", g.tema));
-  tg.appendChild(el("span", "tag calc", "bez časovača – počítaj na papieri"));
+  tg.appendChild(el("span", "tag calc", "bez časovača: počítaj na papieri"));
   vykresliUlohu(t, $("t-body"));
   $("t-score").classList.add("hidden");
   $("t-postup").classList.add("hidden");
@@ -2245,9 +2244,9 @@ function startSim() {
   SIM = { g1, g2, t1: g1.gen(), t2: g2.gen(), abc: vyb.map(instancia), sl: vyberVazene(SLOV, 2).map(instancia), start: Date.now(), limit: NAST.sim * 60000, odovzdane: false, rec: null };
   const b = $("sim-body"); b.innerHTML = "";
   const p1 = el("div", "panel sim-part");
-  p1.innerHTML = `<h3>1. príklad (10 b) – ${esc(g1.nazov)}</h3><div id="sim-t1" class="zadanie"></div><div id="sim-p1" class="postup hidden"></div>`;
+  p1.innerHTML = `<h3>1. príklad (10 b): ${esc(g1.nazov)}</h3><div id="sim-t1" class="zadanie"></div><div id="sim-p1" class="postup hidden"></div>`;
   const p2 = el("div", "panel sim-part");
-  p2.innerHTML = `<h3>2. príklad (10 b) – ${esc(g2.nazov)}</h3><div id="sim-t2" class="zadanie"></div><div id="sim-p2" class="postup hidden"></div>`;
+  p2.innerHTML = `<h3>2. príklad (10 b): ${esc(g2.nazov)}</h3><div id="sim-t2" class="zadanie"></div><div id="sim-p2" class="postup hidden"></div>`;
   const p3 = el("div", "panel sim-part"); p3.innerHTML = "<h3>Otázky (4 × 1 b)</h3>";
   SIM.abc.forEach((it, i) => {
     const d = el("div", "sim-abc");
@@ -2302,12 +2301,12 @@ function prepocitajSim() {
   S.rec = ulozVysledok({ id: S.rec ? S.rec.id : undefined, ts: S.rec ? S.rec.ts : undefined, rezim: "sim", nazov: "Simulácia písomky", detail: "", body: spolu, max: 30, casMs: S.casMs, temy, splnil: ok });
   const pred = predoslyPokus(S.rec);
   const box = $("sim-result");
-  box.innerHTML = `<div class="hint">Simulácia písomky · čas ${formatCas(S.casMs)}${S.auto ? " · čas vypršal, odovzdané automaticky" : ""}</div>
+  box.innerHTML = `<div class="hint">Simulácia písomky × čas ${formatCas(S.casMs)}${S.auto ? ", čas vypršal, odovzdané automaticky" : ""}</div>
 <div class="big">${fmt(spolu)} / 30 b</div>
 <div class="${ok ? "pass" : "fail"}">${ok ? "Zápočet by si splnil (≥ 15,3 b)." : "Zápočet by si nesplnil (treba 15,3 b)."}</div>
 ${pred ? `<div class="hint">Minulá simulácia: ${fmt(pred.body)} b → ${deltaHtml(S.rec.pct - pred.pct)}</div>` : ""}
 <table style="margin-top:10px"><tr><th>Časť</th><th class="num">Body</th><th class="num">Max</th></tr>${casti.map((c) => `<tr><td>${c[0]}</td><td class="num">${fmt(Math.round(c[1] * 100) / 100)}</td><td class="num">${c[2]}</td></tr>`).join("")}</table>
-<p class="hint">Slovné otázky: zaškrtni body, ktoré tvoja odpoveď obsahuje – výsledok sa prepočíta a uloží automaticky.</p>
+<p class="hint">Slovné otázky: zaškrtni body, ktoré tvoja odpoveď obsahuje: výsledok sa prepočíta a uloží automaticky.</p>
 <div class="row actions"><button class="primary" id="sim-again">Nová simulácia</button><button id="sim-hist">Moje výsledky</button><button id="sim-menu">Menu</button></div>`;
   $("sim-again").onclick = startSim;
   $("sim-hist").onclick = () => { renderHist(); ukaz("hist"); };
@@ -2361,7 +2360,7 @@ function renderChyby() {
   const qs = ids.filter((id) => PODLA_ID.has(id)).map((id) => ({ q: PODLA_ID.get(id), n: c[id].n })).sort((a, b) => b.n - a.n);
   const calc = GENY.filter((g) => c["C-" + g.typ]);
   const box = $("chyby-body"); box.innerHTML = "";
-  if (!qs.length && !calc.length) { box.appendChild(el("p", "", "Zatiaľ žiadne chyby. Zahraj si kolo – pokazené otázky sa sem uložia.")); return; }
+  if (!qs.length && !calc.length) { box.appendChild(el("p", "", "Zatiaľ žiadne chyby. Zahraj si kolo: pokazené otázky sa sem uložia.")); return; }
   if (qs.length) {
     box.appendChild(el("h3", "", `Otázky (${qs.length})`));
     const r = el("div", "row actions");
@@ -2369,7 +2368,7 @@ function renderChyby() {
     b1.addEventListener("click", () => spustiKolo({ rezim: "chyby", nazov: "Moje chyby", polozky: zamiesaj(qs.slice(0, 40).map((x) => x.q)), sek: sekNaOtazku(), builder: () => { renderChyby(); ukaz("chyby"); } }));
     r.appendChild(b1); box.appendChild(r);
     const ul = el("ul");
-    qs.slice(0, 15).forEach((x) => ul.appendChild(el("li", "", `${x.q.typ === "mini" ? "Výpočet: " + x.q.tema : x.q.q} — chyba ${x.n}×`)));
+    qs.slice(0, 15).forEach((x) => ul.appendChild(el("li", "", `${x.q.typ === "mini" ? "Výpočet: " + x.q.tema : x.q.q}, chyba ${x.n}×`)));
     if (qs.length > 15) ul.appendChild(el("li", "hint", `… a ďalších ${qs.length - 15}`));
     box.appendChild(ul);
   }
@@ -2408,7 +2407,7 @@ function renderDbList() {
     $("db-count").textContent = list.length + " položiek";
     for (const q of list) {
       const d = el("div", "db-item");
-      d.innerHTML = `<div class="q">${q.star ? '<span class="star-i">★</span> ' : ""}${esc(q.q)}</div><div class="a">✓ ${esc(q.o[q.s])}</div><div class="w">${esc(q.v)}</div><div class="src">${esc(q.tema)} · ${esc(q.z)} · nesprávne: ${q.o.filter((_, i) => i !== q.s).map(esc).join(" | ")}</div>`;
+      d.innerHTML = `<div class="q">${q.star ? '<span class="star-i">★</span> ' : ""}${esc(q.q)}</div><div class="a">✓ ${esc(q.o[q.s])}</div><div class="w">${esc(q.v)}</div><div class="src">${esc(q.tema)}, ${esc(q.z)}, nesprávne: ${q.o.filter((_, i) => i !== q.s).map(esc).join(" | ")}</div>`;
       box.appendChild(d);
     }
   } else if (dbTab === "slovne") {
@@ -2416,13 +2415,13 @@ function renderDbList() {
     $("db-count").textContent = list.length + " položiek";
     for (const q of list) {
       const d = el("div", "db-item");
-      d.innerHTML = `<div class="q">${q.star ? '<span class="star-i">★</span> ' : ""}${esc(q.q)}</div><ul>${q.b.map((x) => `<li>${esc(x[0])}</li>`).join("")}</ul><div class="src">${esc(q.tema)} · ${esc(q.z)}</div>`;
+      d.innerHTML = `<div class="q">${q.star ? '<span class="star-i">★</span> ' : ""}${esc(q.q)}</div><ul>${q.b.map((x) => `<li>${esc(x[0])}</li>`).join("")}</ul><div class="src">${esc(q.tema)}, ${esc(q.z)}</div>`;
       box.appendChild(d);
     }
   } else if (dbTab === "postupy") {
     for (const p of POSTUPY) { const d = el("div", "db-item"); d.innerHTML = `<div class="q">${esc(p.n)}</div>${p.h}`; box.appendChild(d); }
   } else {
-    const r = el("div", "row"); box.appendChild(el("p", "hint", "Vygeneruj vzorový príklad – uvidíš zadanie s vyplnenými výsledkami a celý postup."));
+    const r = el("div", "row"); box.appendChild(el("p", "hint", "Vygeneruj vzorový príklad: uvidíš zadanie s vyplnenými výsledkami a celý postup."));
     const out = el("div");
     for (const g of GENY) {
       const b = el("button", "small", (g.star ? "★ " : "") + g.nazov);
@@ -2457,8 +2456,8 @@ function renderHist() {
     [fmt(Math.round(avg(all) * 10) / 10) + " %", "priemerná úspešnosť"],
     [fmt(naj.pct) + " %", "najlepší: " + (REZIM_N[naj.rezim] || naj.rezim)],
     [fmt(all[all.length - 1].pct) + " %", "posledný pokus"],
-    [sims.length ? `${sims.filter((r) => r.body >= 15.3).length} / ${sims.length}` : "–", "simulácie so zápočtom"],
-    [pred5.length ? (avg(posl5) - avg(pred5) >= 0 ? "+" : "−") + fmt(Math.abs(Math.round((avg(posl5) - avg(pred5)) * 10) / 10)) + " %" : "–", "trend (5 posledných vs. 5 predtým)"],
+    [sims.length ? `${sims.filter((r) => r.body >= 15.3).length} / ${sims.length}` : "", "simulácie so zápočtom"],
+    [pred5.length ? (avg(posl5) - avg(pred5) >= 0 ? "+" : "-") + fmt(Math.abs(Math.round((avg(posl5) - avg(pred5)) * 10) / 10)) + " %" : "", "trend (5 posledných vs. 5 predtým)"],
   ];
   $("h-kpis").innerHTML = kpi.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
   const f = $("h-filter"), cur = f.value;
@@ -2476,7 +2475,7 @@ function renderHist() {
     const d = new Date(r.ts);
     tr.innerHTML = `<td><input type="checkbox" data-id="${esc(r.id)}" ${histVyber.includes(r.id) ? "checked" : ""} aria-label="vybrať na porovnanie"></td>
 <td>${d.toLocaleDateString("sk-SK")} ${d.toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" })}</td>
-<td>${esc(REZIM_N[r.rezim] || r.nazov || r.rezim)}${r.detail ? ` <span class="hint">· ${esc(r.detail)}</span>` : ""}${r.rezim === "sim" ? (r.body >= 15.3 ? ' <span class="pass">✓</span>' : ' <span class="fail">✗</span>') : ""}</td>
+<td>${esc(REZIM_N[r.rezim] || r.nazov || r.rezim)}${r.detail ? ` <span class="hint">${esc(r.detail)}</span>` : ""}${r.rezim === "sim" ? (r.body >= 15.3 ? ' <span class="pass">✓</span>' : ' <span class="fail">✗</span>') : ""}</td>
 <td class="num">${fmt(r.body)} / ${fmt(r.max)}</td><td class="num">${fmt(r.pct)}</td><td class="num">${formatCas(r.casMs || 0)}</td><td class="num">${pred ? deltaHtml(r.pct - pred.pct) : ""}</td>`;
     t.appendChild(tr);
   }
@@ -2516,7 +2515,7 @@ function grafSvg(zoznam, pozn = "") {
   for (const p of [0, 25, 50, 75, 100]) s += `<line class="ax" x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}"/><text x="${L - 6}" y="${y(p) + 4}" text-anchor="end">${p}</text>`;
   s += `<line class="pass" x1="${L}" x2="${W - R}" y1="${y(51)}" y2="${y(51)}"/>`;
   s += `<polyline class="ln" points="${data.map((r, i) => `${x(i).toFixed(1)},${y(r.pct).toFixed(1)}`).join(" ")}"/>`;
-  data.forEach((r, i) => { s += `<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(r.pct).toFixed(1)}" r="3.5"><title>${esc(new Date(r.ts).toLocaleString("sk-SK"))} · ${esc(REZIM_N[r.rezim] || r.rezim)} · ${fmt(r.pct)} %</title></circle>`; });
+  data.forEach((r, i) => { s += `<circle class="pt" cx="${x(i).toFixed(1)}" cy="${y(r.pct).toFixed(1)}" r="3.5"><title>${esc(new Date(r.ts).toLocaleString("sk-SK"))}, ${esc(REZIM_N[r.rezim] || r.rezim)}, ${fmt(r.pct)} %</title></circle>`; });
   s += `<text x="${L}" y="${H - 6}">najstarší</text><text x="${W - R}" y="${H - 6}" text-anchor="end">najnovší</text></svg>`;
   return s;
 }
@@ -2527,12 +2526,12 @@ $("h-compare").addEventListener("click", () => {
   if (!a || !b) return;
   const temy = [...new Set(Object.keys(a.temy || {}).concat(Object.keys(b.temy || {})))];
   const pp = (r, t) => (r.temy && r.temy[t] && r.temy[t][1] ? (r.temy[t][0] / r.temy[t][1]) * 100 : null);
-  const d = (r) => `${new Date(r.ts).toLocaleDateString("sk-SK")} · ${esc(REZIM_N[r.rezim] || r.rezim)}${r.detail ? " · " + esc(r.detail) : ""}`;
+  const d = (r) => `${new Date(r.ts).toLocaleDateString("sk-SK")}, ${esc(REZIM_N[r.rezim] || r.rezim)}${r.detail ? ", " + esc(r.detail) : ""}`;
   const box = $("h-cmp");
   box.innerHTML = `<b>Porovnanie</b><p class="hint">A = ${d(a)}<br>B = ${d(b)}</p>
 <table><tr><th>Téma</th><th class="num">A</th><th class="num">B</th><th class="num">Δ</th></tr>
 <tr><td><b>Celkovo</b></td><td class="num"><b>${fmt(a.pct)} %</b></td><td class="num"><b>${fmt(b.pct)} %</b></td><td class="num">${deltaHtml(b.pct - a.pct)}</td></tr>
-${temy.map((t) => { const x = pp(a, t), y = pp(b, t); return `<tr><td>${esc(t)}</td><td class="num">${x == null ? "–" : fmt(Math.round(x)) + " %"}</td><td class="num">${y == null ? "–" : fmt(Math.round(y)) + " %"}</td><td class="num">${x == null || y == null ? "" : deltaHtml(Math.round(y - x))}</td></tr>`; }).join("")}
+${temy.map((t) => { const x = pp(a, t), y = pp(b, t); return `<tr><td>${esc(t)}</td><td class="num">${x == null ? "" : fmt(Math.round(x)) + " %"}</td><td class="num">${y == null ? "" : fmt(Math.round(y)) + " %"}</td><td class="num">${x == null || y == null ? "" : deltaHtml(Math.round(y - x))}</td></tr>`; }).join("")}
 <tr><td>Čas</td><td class="num">${formatCas(a.casMs || 0)}</td><td class="num">${formatCas(b.casMs || 0)}</td><td></td></tr></table>`;
   box.classList.remove("hidden");
 });
@@ -2610,8 +2609,8 @@ function zRiadku(x) {
 }
 const CHYBY_DB = {
   ZLY_PIN: "Tento nickname už existuje a PIN nesedí.",
-  ZAMKNUTE: "Príliš veľa zlých PINov – nickname je na 15 minút zamknutý.",
-  FORMAT_PREZYVKA: "Nickname: 3 – 20 znakov (a–z, 0–9, _ . -).",
+  ZAMKNUTE: "Príliš veľa zlých PINov: nickname je na 15 minút zamknutý.",
+  FORMAT_PREZYVKA: "Nickname: 3 - 20 znakov (a-z, 0-9, _ . -).",
   FORMAT_PIN: "PIN musí mať presne 4 číslice.",
   NEEXISTUJE: "Nickname neexistuje.",
   LIMIT: "Dosiahnutý limit 5 000 výsledkov.",
@@ -2647,13 +2646,13 @@ function renderUserbar() {
   if (!JA || SELFTEST) { b.classList.add("hidden"); return; }
   b.classList.remove("hidden");
   $("ub-nick").textContent = JA.p;
-  if (!DB_ON) stavSync("· spoločná databáza zatiaľ nie je pripojená – výsledky sa ukladajú len v tomto prehliadači");
+  if (!DB_ON) stavSync("spoločná databáza zatiaľ nie je pripojená: výsledky sa ukladajú len v tomto prehliadači");
 }
 function stavSync(t, zle) { const s = $("ub-sync"); s.textContent = t; s.classList.toggle("fail", !!zle); }
 function ukazLogin() {
   zastavVsetko();
   if (!PAMATOVY) { location.replace("./"); return; }
-  $("lg-db").textContent = DB_ON ? "spoločná databáza: pripojená" : "spoločná databáza zatiaľ nie je nastavená – výsledky ostanú len v tomto prehliadači";
+  $("lg-db").textContent = DB_ON ? "spoločná databáza: pripojená" : "spoločná databáza zatiaľ nie je nastavená: výsledky ostanú len v tomto prehliadači";
   $("lg-err").classList.add("hidden");
   ukaz("login");
   setTimeout(() => $("lg-nick").focus(), 0);
@@ -2707,15 +2706,15 @@ async function spracujFrontu() {
       const f = LS.get("fronta", []).filter((x) => !x.prezyvka || x.prezyvka === JA.p);
       if (!f.length) break;
       const r = f[0];
-      stavSync(`· odosielam (${f.length})…`);
+      stavSync("");
       try {
         const res = await dbRpc("uloz_vysledok", { p_prezyvka: JA.p, p_pin: JA.pin, p: { id: r.id, ts: r.ts, rezim: r.rezim, nazov: r.nazov || "", detail: r.detail || "", body: r.body, max: r.max, casMs: r.casMs || 0, temy: r.temy || {}, seria: r.seria == null ? null : r.seria } });
-        if (res && !res.ok && (res.chyba === "ZLY_PIN" || res.chyba === "ZAMKNUTE" || res.chyba === "NEEXISTUJE")) { stavSync("· " + (CHYBY_DB[res.chyba] || res.chyba) + " Odhlás sa a prihlás znova.", true); return; }
+        if (res && !res.ok && (res.chyba === "ZLY_PIN" || res.chyba === "ZAMKNUTE" || res.chyba === "NEEXISTUJE")) { stavSync(" " + (CHYBY_DB[res.chyba] || res.chyba) + " Odhlás sa a prihlás znova.", true); return; }
       } catch (e) { if (!(e.status >= 400 && e.status < 500)) throw e; }
       LS.set("fronta", LS.get("fronta", []).filter((x) => !(x.id === r.id && x._v === r._v)));
     }
-    stavSync("· uložené v spoločnej databáze ✓");
-  } catch (e) { stavSync("· offline – výsledky sa odošlú neskôr", true); }
+    stavSync("");
+  } catch (e) { stavSync(" offline: výsledky sa odošlú neskôr", true); }
   finally { FRONTA_BEZI = false; }
 }
 async function stiahniMoje() {
@@ -2725,7 +2724,7 @@ async function stiahniMoje() {
     const all = vsetkyLokalne(); let zmena = false;
     for (const x of rows) if (!all.some((y) => y.id === x.id)) { all.push(zRiadku(x)); zmena = true; }
     if (zmena) LS.set("vysledky", all);
-  } catch (e) { stavSync("· offline – zobrazujem len výsledky z tohto prehliadača", true); }
+  } catch (e) { stavSync(" offline: zobrazujem len výsledky z tohto prehliadača", true); }
 }
 
 // ---------- rebríček triedy ----------
@@ -2750,7 +2749,7 @@ async function nacitajTriedu() {
       dbVsetko("hraci?select=prezyvka,vytvorene&order=vytvorene.asc"),
     ]);
     TRIEDA.data = data.map(zRiadku); TRIEDA.hraci = hraci;
-    $("tr-info").textContent = `${hraci.length} hráčov · ${data.length} pokusov · načítané o ${new Date().toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" })}`;
+    $("tr-info").textContent = `${hraci.length} hráčov, ${data.length} pokusov × načítané o ${new Date().toLocaleTimeString("sk-SK", { hour: "2-digit", minute: "2-digit" })}`;
   } catch (e) { $("tr-info").textContent = "Nepodarilo sa načítať výsledky: " + e.message; TRIEDA.data = null; }
   renderTrieda();
 }
@@ -2791,15 +2790,15 @@ function renderTrieda() {
       return { p, n: a.length, avg: a.length ? a.reduce((s, x) => s + x.pct, 0) / a.length : null, sim: sims.length ? Math.max(...sims.map((x) => x.body)) : null, posl: a.length ? Math.max(...a.map((x) => x.ts)) : null };
     }).sort((a, b) => (b.posl || 0) - (a.posl || 0));
     const w = el("div", "panel tbl-wrap"); w.style.padding = "0";
-    w.innerHTML = `<table><tr><th>Nickname</th><th class="num">Pokusov</th><th class="num">Priemer %</th><th class="num">Najlepšia simulácia</th><th>Posledná aktivita</th></tr>${riadky.map((x) => `<tr class="${x.p === ja ? "me" : ""}"><td>${meno(x.p)}</td><td class="num">${x.n}</td><td class="num">${x.avg == null ? "–" : fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.sim == null ? "–" : fmt(x.sim) + " / 30"}</td><td>${x.posl ? datum(x.posl) : "–"}</td></tr>`).join("")}</table>`;
+    w.innerHTML = `<table><tr><th>Nickname</th><th class="num">Pokusov</th><th class="num">Priemer %</th><th class="num">Najlepšia simulácia</th><th>Posledná aktivita</th></tr>${riadky.map((x) => `<tr class="${x.p === ja ? "me" : ""}"><td>${meno(x.p)}</td><td class="num">${x.n}</td><td class="num">${x.avg == null ? "" : fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.sim == null ? "" : fmt(x.sim) + " / 30"}</td><td>${x.posl ? datum(x.posl) : ""}</td></tr>`).join("")}</table>`;
     box.appendChild(w);
   } else if (TRIEDA.tab === "detail" && TRIEDA.hrac) {
     const p = TRIEDA.hrac, a = TRIEDA.data.filter((x) => x.prezyvka === p).sort((x, y) => y.ts - x.ts);
     const sims = a.filter((x) => x.rezim === "sim");
     const avg = a.length ? a.reduce((s, x) => s + x.pct, 0) / a.length : 0;
-    box.innerHTML = `<div class="kpis"><div class="kpi"><div class="v">${a.length}</div><div class="l">pokusov</div></div><div class="kpi"><div class="v">${fmt(Math.round(avg * 10) / 10)} %</div><div class="l">priemerná úspešnosť</div></div><div class="kpi"><div class="v">${sims.length ? fmt(Math.max(...sims.map((x) => x.body))) + " b" : "–"}</div><div class="l">najlepšia simulácia</div></div><div class="kpi"><div class="v">${sims.length ? sims.filter((x) => x.body >= 15.3).length + " / " + sims.length : "–"}</div><div class="l">simulácie so zápočtom</div></div></div>
-<h3>Vývoj úspešnosti – ${esc(p)}</h3><div class="panel">${grafSvg(a)}</div>
-<h3>Pokusy</h3><div class="panel tbl-wrap" style="padding:0"><table><tr><th>Dátum</th><th>Režim</th><th class="num">Body</th><th class="num">%</th><th class="num">Čas</th></tr>${a.map((r) => `<tr><td>${datum(r.ts)}</td><td>${esc(REZIM_N[r.rezim] || r.rezim)}${r.detail ? ` <span class="hint">· ${esc(r.detail)}</span>` : ""}</td><td class="num">${fmt(r.body)} / ${fmt(r.max)}</td><td class="num">${fmt(r.pct)}</td><td class="num">${formatCas(r.casMs)}</td></tr>`).join("")}</table></div>`;
+    box.innerHTML = `<div class="kpis"><div class="kpi"><div class="v">${a.length}</div><div class="l">pokusov</div></div><div class="kpi"><div class="v">${fmt(Math.round(avg * 10) / 10)} %</div><div class="l">priemerná úspešnosť</div></div><div class="kpi"><div class="v">${sims.length ? fmt(Math.max(...sims.map((x) => x.body))) + " b" : ""}</div><div class="l">najlepšia simulácia</div></div><div class="kpi"><div class="v">${sims.length ? sims.filter((x) => x.body >= 15.3).length + " / " + sims.length : ""}</div><div class="l">simulácie so zápočtom</div></div></div>
+<h3>Vývoj úspešnosti: ${esc(p)}</h3><div class="panel">${grafSvg(a)}</div>
+<h3>Pokusy</h3><div class="panel tbl-wrap" style="padding:0"><table><tr><th>Dátum</th><th>Režim</th><th class="num">Body</th><th class="num">%</th><th class="num">Čas</th></tr>${a.map((r) => `<tr><td>${datum(r.ts)}</td><td>${esc(REZIM_N[r.rezim] || r.rezim)}${r.detail ? ` <span class="hint">${esc(r.detail)}</span>` : ""}</td><td class="num">${fmt(r.body)} / ${fmt(r.max)}</td><td class="num">${fmt(r.pct)}</td><td class="num">${formatCas(r.casMs)}</td></tr>`).join("")}</table></div>`;
   }
   box.querySelectorAll("[data-hrac]").forEach((b) => b.addEventListener("click", () => { TRIEDA.hrac = b.dataset.hrac; TRIEDA.tab = "detail"; renderTrieda(); window.scrollTo(0, 0); }));
 }
@@ -2812,7 +2811,7 @@ else { ukaz("menu"); if (DB_ON && !DBTEST) stiahniMoje().then(spracujFrontu); }
 window.addEventListener("online", () => spracujFrontu());
 
 
-// ---------- demo náhľady (#demo-…) – len na kontrolu vzhľadu, dáta iba v pamäti ----------
+// ---------- demo náhľady (#demo-…): len na kontrolu vzhľadu, dáta iba v pamäti ----------
 if (DEMO) {
   if (DEMO === "quiz") { startIstota(); }
   else if (DEMO === "answered") { startTeoria(); odpovedz((KOLO.inst[0].spravna + 1) % 3); }
@@ -2882,15 +2881,15 @@ if (SELFTEST) {
     // kvíz: zodpovedať všetko správne
     startTeoria(); let guard = 0;
     while (KOLO && !KOLO.koniec && guard++ < 500) { const it = KOLO.inst[KOLO.i]; if (it.typ === "abc") { odpovedz(it.spravna); dalsia(); } else { $("btn-show-model").click(); dalsia(); } }
-    ok(KOLO && KOLO.koniec && KOLO.body === KOLO.odp.length, "kolo Celá teória – všetko správne = plné skóre");
+    ok(KOLO && KOLO.koniec && KOLO.body === KOLO.odp.length, "kolo Celá teória: všetko správne = plné skóre");
     // slovné
     startSlovne(); guard = 0;
     while (KOLO && !KOLO.koniec && guard++ < 50) { $("q-answer").value = "akcie valné zhromaždenie predstavenstvo dozorná rada dividenda zisk riadenie"; $("btn-show-model").click(); [...$("q-checklist").querySelectorAll("input")].forEach((c) => (c.checked = true)); dalsia(); }
-    ok(KOLO && KOLO.koniec && Math.abs(KOLO.body - KOLO.odp.length) < 1e-9, "kolo Slovné – všetko zaškrtnuté = plné skóre");
-    // vzorce (mini) – všetko správne
+    ok(KOLO && KOLO.koniec && Math.abs(KOLO.body - KOLO.odp.length) < 1e-9, "kolo Slovné: všetko zaškrtnuté = plné skóre");
+    // vzorce (mini): všetko správne
     startVzorce(); guard = 0;
     while (KOLO && !KOLO.koniec && guard++ < 500) { const it = KOLO.inst[KOLO.i]; odpovedz(it.spravna); dalsia(); }
-    ok(KOLO && KOLO.koniec && KOLO.body === KOLO.odp.length, "kolo Vzorce – všetko správne = plné skóre");
+    ok(KOLO && KOLO.koniec && KOLO.body === KOLO.odp.length, "kolo Vzorce: všetko správne = plné skóre");
     // príklady: vyplniť správne hodnoty → 100 %
     for (const g of GENY) {
       let vsetkoOk = true;
@@ -2910,7 +2909,7 @@ if (SELFTEST) {
       ok(vsetkoOk, `generátor ${g.typ} (25×)`);
     }
     startUloha(GENY[0]); $("t-body").querySelectorAll("[data-f]").forEach((x) => { const p = ULOHA.t.polia[x.dataset.f]; x.value = p.sel ? p.v : fmt(p.v); }); $("t-check").click();
-    ok(vysledky().some((r) => r.rezim === "tabulky" && r.body === 10), "príklad – uloženie 10/10 do databázy");
+    ok(vysledky().some((r) => r.rezim === "tabulky" && r.body === 10), "príklad: uloženie 10/10 do databázy");
     // simulácia
     startSim();
     [SIM.t1, SIM.t2].forEach((t, i) => $("sim-t" + (i + 1)).querySelectorAll("[data-f]").forEach((x) => { const p = t.polia[x.dataset.f]; x.value = p.sel ? p.v : fmt(p.v); }));
@@ -2918,7 +2917,7 @@ if (SELFTEST) {
     odovzdajSim(false);
     SIM.sl.forEach((_, i) => $("sc" + i).querySelectorAll("input").forEach((c) => (c.checked = true)));
     prepocitajSim();
-    ok(SIM.rec && Math.abs(SIM.rec.body - 30) < 1e-6, `simulácia – všetko správne = 30 b (má ${SIM.rec && SIM.rec.body})`);
+    ok(SIM.rec && Math.abs(SIM.rec.body - 30) < 1e-6, `simulácia: všetko správne = 30 b (má ${SIM.rec && SIM.rec.body})`);
     // databáza a história
     renderDb(); ok($("db-list").children.length > 100, "databáza odpovedí sa vykreslila");
     for (const tb of ["vzorce", "slovne", "postupy", "priklady"]) { dbTab = tb; renderDb(); }
@@ -2926,7 +2925,7 @@ if (SELFTEST) {
     histVyber = vysledky().slice(0, 2).map((r) => r.id); renderHist(); $("h-compare").click();
     ok(!$("h-cmp").classList.contains("hidden"), "porovnanie 2 pokusov");
     renderChyby(); ok(true, "moje chyby sa vykreslili");
-    ok(parseNum("1 234,56") === 1234.56 && parseNum("−9 000") === -9000 && parseNum("12.5 %") === 12.5 && isNaN(parseNum("abc")), "parsovanie čísel");
+    ok(parseNum("1 234,56") === 1234.56 && parseNum("-9 000") === -9000 && parseNum("12.5 %") === 12.5 && isNaN(parseNum("abc")), "parsovanie čísel");
     log.push(`INFO otázok: ${TEORIA.length} teória, ${VZORCE.length} vzorce, ${SLOVNE.length} slovné, ${MINI.length} mini-výpočty, ${GENY.length} typov príkladov`);
     log.push(`INFO ★ teória: ${OTAZKY.filter((q) => q.star && q.kat === "teoria").length}, témy: ${TEMY.length}`);
   } catch (e) { log.push("FAIL výnimka: " + e.message + " " + (e.stack || "").split("\n")[1]); }

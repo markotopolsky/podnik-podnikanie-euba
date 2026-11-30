@@ -77,11 +77,10 @@
   <div class="row" style="margin-bottom:10px">
     <div class="row" id="rb-tabs"></div>
     <span class="spacer"></span>
-    <span class="hint" id="rb-info"></span>
+    <span class="hint fail" id="rb-info"></span>
     <button class="small" id="rb-refresh">Obnoviť</button>
   </div>
   <div class="panel tbl-wrap" id="rb-body"></div>
-  <p class="hint">Ø = priemerná úspešnosť všetkých pokusov. Spolu = (Podnik + Makro) / 2.</p>
 </main>
 
 <script>
@@ -93,8 +92,8 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const NICK_RE = /^[A-Za-z0-9_.-]{3,20}$/;
 const CHYBY = {
   ZLY_PIN: "Tento nickname už existuje a PIN nesedí.",
-  ZAMKNUTE: "Príliš veľa zlých PINov – nickname je na 15 minút zamknutý.",
-  FORMAT_PREZYVKA: "Nickname: 3 – 20 znakov (a–z, 0–9, _ . -).",
+  ZAMKNUTE: "Príliš veľa zlých PINov: nickname je na 15 minút zamknutý.",
+  FORMAT_PREZYVKA: "Nickname: 3 - 20 znakov (a-z, 0-9, _ . -).",
   FORMAT_PIN: "PIN musí mať presne 4 číslice.",
   NEPLATNY_PIN: "Neplatný alebo už použitý PIN.",
   IP_LIMIT: "Z tejto siete je dnes vyčerpaný limit registrácií. Skús zajtra.",
@@ -163,7 +162,7 @@ $("ub-logout").addEventListener("click", () => { if (confirm("Odhlásiť sa?")) 
 const RB = { hraci: null, tab: "spolu" };
 const TABY = [["spolu", "Spolu"], ["podnik", "Podnik"], ["makro", "Makro"]];
 async function nacitaj() {
-  $("rb-info").textContent = "Načítavam…";
+  $("rb-info").textContent = "";
   try {
     const [hraci, vys] = await Promise.all([
       dbVsetko("hraci?select=prezyvka&order=vytvorene.asc"),
@@ -176,7 +175,6 @@ async function nacitaj() {
       const po = avg(h.podnik), ma = avg(h.makro);
       return { p: h.p, podnik: po, makro: ma, spolu: po == null && ma == null ? null : ((po || 0) + (ma || 0)) / 2, n: h.podnik.length + h.makro.length };
     });
-    $("rb-info").textContent = `${hraci.length} hráčov`;
   } catch (e) { $("rb-info").textContent = "Nepodarilo sa načítať (" + e.message + ")"; }
   renderRebricek();
 }
@@ -189,10 +187,10 @@ function renderRebricek() {
     tabs.appendChild(b);
   }
   const box = $("rb-body");
-  if (!RB.hraci) { box.innerHTML = '<p class="hint" style="padding:14px;margin:0">–</p>'; return; }
+  if (!RB.hraci) { box.innerHTML = '<p class="hint" style="padding:14px;margin:0">-</p>'; return; }
   const k = RB.tab;
   const r = RB.hraci.slice().sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1) || b.n - a.n || a.p.localeCompare(b.p));
-  const f = (v) => v == null ? "–" : (Math.round(v * 10) / 10).toLocaleString("sk-SK") + " %";
+  const f = (v) => v == null ? "" : (Math.round(v * 10) / 10).toLocaleString("sk-SK") + " %";
   const th = (key, n) => `<th class="num${key === k ? " sort" : ""}">${n}</th>`;
   const med = ["🥇", "🥈", "🥉"];
   const ja = JA ? JA.p : "";
