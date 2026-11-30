@@ -7,20 +7,21 @@
 <style>
   :root {
     --bg: #f6f7f9; --panel: #ffffff; --text: #1d2329; --muted: #5d6873; --line: #d9dee3;
-    --accent: #2457c5; --accent-text: #ffffff; --bad: #b3261e; --me: #eef3fd;
+    --accent: #2457c5; --accent-text: #ffffff; --bad: #b3261e; --ok: #1f7a3a; --me: #eef3fd;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #15181c; --panel: #1e2227; --text: #e6e9ec; --muted: #9aa5b1; --line: #343a41;
-      --accent: #6f9bff; --accent-text: #0e1420; --bad: #ff8a80; --me: #1f2a3d;
+      --accent: #6f9bff; --accent-text: #0e1420; --bad: #ff8a80; --ok: #6fd38f; --me: #1f2a3d;
     }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 60px; }
   h1 { font-size: 1.5rem; margin: 0 0 12px; }
   h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+  h3 { font-size: 1rem; margin: 22px 0 8px; }
   .hidden { display: none !important; }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
   button { font: inherit; cursor: pointer; border-radius: 10px; border: 1px solid var(--line);
@@ -31,10 +32,12 @@
   button.small { padding: 5px 10px; font-size: .88rem; }
   button.on { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   button:disabled { opacity: .6; cursor: default; }
+  button.link { border: 0; background: none; padding: 0; color: inherit; font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
   .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .spacer { flex: 1; }
   .hint { color: var(--muted); font-size: .88rem; }
   .fail { color: var(--bad); }
+  .ok { color: var(--ok); }
   label.col { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
   input { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); }
   .predmety { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
@@ -45,11 +48,18 @@
   .tbl-wrap { overflow-x: auto; padding: 0; }
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td.wrap { white-space: normal; min-width: 220px; }
   tr:last-child td { border-bottom: 0; }
   th { color: var(--muted); font-weight: 600; font-size: .85rem; }
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   th.sort { color: var(--text); }
+  th button { border: 0; background: none; padding: 0; font: inherit; color: inherit; }
   tr.me td { background: var(--me); font-weight: 700; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .kpi .v { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kpi .l { color: var(--muted); font-size: .85rem; }
+  .more { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -71,6 +81,8 @@
       <a class="predmet" href="podnik.html">Podnik a podnikanie<span>★ = bude na písomke</span></a>
       <a class="predmet" href="makro.html">Makroekonómia<span>úrovne, krivky, výpočty, kartičky</span></a>
     </div>
+    <h2>Moje body</h2>
+    <div class="panel tbl-wrap" id="moje"></div>
   </section>
 
   <h2>Rebríček</h2>
@@ -81,6 +93,32 @@
     <button class="small" id="rb-refresh">Obnoviť</button>
   </div>
   <div class="panel tbl-wrap" id="rb-body"></div>
+
+  <h2>Pokusy</h2>
+  <div class="row" style="margin-bottom:10px" id="pk-filtre"></div>
+  <div class="panel tbl-wrap" id="pk-body"></div>
+  <div class="row more"><button class="small hidden" id="pk-viac">Ďalšie</button></div>
+
+  <section id="admin" class="hidden">
+    <h2>Prehľad (admin)</h2>
+    <div class="row" style="margin-bottom:10px">
+      <span class="hint" id="ad-info"></span>
+      <span class="spacer"></span>
+      <button class="small" id="ad-csv">CSV odpovedí</button>
+      <button class="small" id="ad-json">JSON všetko</button>
+      <button class="small" id="ad-refresh">Obnoviť</button>
+    </div>
+    <div class="kpis" id="ad-kpis"></div>
+    <h3>Hráči</h3>
+    <div class="panel tbl-wrap" id="ad-hraci"></div>
+    <div id="ad-detail"></div>
+    <h3>Najťažšie otázky</h3>
+    <div class="panel tbl-wrap" id="ad-otazky"></div>
+    <h3>Podľa dní</h3>
+    <div class="panel tbl-wrap" id="ad-dni"></div>
+    <h3>Aktivita</h3>
+    <div class="panel tbl-wrap" id="ad-aktivita"></div>
+  </section>
 </main>
 
 <script>
@@ -98,13 +136,17 @@ const CHYBY = {
   NEPLATNY_PIN: "Neplatný alebo už použitý PIN.",
   IP_LIMIT: "Z tejto siete je dnes vyčerpaný limit registrácií. Skús zajtra.",
 };
+const REZIM_N = { istota: "★ Istota", vzorce: "Vzorce", teoria: "Celá teória", slovne: "Slovné otázky", tema: "Téma", blesk: "⚡ Bleskovka",
+                  chyby: "Moje chyby", tabulky: "Príklad", sim: "Simulácia písomky" };
+const PREDMET_N = { podnik: "Podnik", makro: "Makro", hub: "Úvod" };
 
 async function dbFetch(path, opt = {}) {
   const res = await fetch(DB_URL + "/rest/v1/" + path, Object.assign({ cache: "no-store", headers: { apikey: DB_KEY, "Content-Type": "application/json" } }, opt));
   const txt = await res.text();
-  if (!res.ok) throw new Error("HTTP " + res.status);
+  if (!res.ok) { const e = new Error("HTTP " + res.status); e.status = res.status; throw e; }
   return txt ? JSON.parse(txt) : null;
 }
+const dbRpc = (fn, body) => dbFetch("rpc/" + fn, { method: "POST", body: JSON.stringify(body) });
 async function dbVsetko(path) {
   let out = [];
   for (let off = 0; off < 100000; off += 1000) {
@@ -113,6 +155,17 @@ async function dbVsetko(path) {
     if (r.length < 1000) break;
   }
   return out;
+}
+const noveId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
+const num = (v, d = 1) => (v == null || isNaN(v) ? "" : (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toLocaleString("sk-SK"));
+const percento = (b, m) => (m ? num((b / m) * 100) + " %" : "");
+function cas(ms) {
+  const s = Math.max(0, Math.round((ms || 0) / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  return h ? h + ":" + String(m).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") : m + ":" + String(s % 60).padStart(2, "0");
+}
+function kedy(ts) {
+  const d = new Date(ts);
+  return d.getDate() + ". " + (d.getMonth() + 1) + ". " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
 }
 
 // ---------- identita (zdieľaná s podnik.html a makro.html) ----------
@@ -128,12 +181,46 @@ function ulozJa(v) {
 }
 let JA = nacitajJa();
 
+// ---------- sledovanie (návštevy, prihlásenia) ----------
+const SLED = (() => {
+  const KLUC = "kviz.sled", relacia = noveId();
+  let bezi = false;
+  const citaj = () => { try { const f = JSON.parse(localStorage.getItem(KLUC) || "[]"); return Array.isArray(f) ? f : []; } catch (e) { return []; } };
+  const zapis = (f) => { try { localStorage.setItem(KLUC, JSON.stringify(f.slice(-4000))); } catch (e) {} };
+  function udalost(typ, data) {
+    if (!JA) return;
+    const f = citaj(); f.push({ druh: "u", p: JA.p, id: noveId(), ts: Date.now(), predmet: "hub", typ, relacia, data: data || {} }); zapis(f);
+    setTimeout(odosli, 800);
+  }
+  const bez = (x) => { const y = Object.assign({}, x); delete y.druh; delete y.p; return y; };
+  async function odosli(keepalive) {
+    if (!JA || bezi) return;
+    bezi = true;
+    try {
+      for (let g = 0; g < 40; g++) {
+        const davka = citaj().filter((x) => x.p === JA.p).slice(0, keepalive === true ? 80 : 300);
+        if (!davka.length) break;
+        const res = await fetch(DB_URL + "/rest/v1/rpc/uloz_sled", { method: "POST", cache: "no-store", keepalive: keepalive === true,
+          headers: { apikey: DB_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_prezyvka: JA.p, p_pin: JA.pin, p: { odpovede: davka.filter((x) => x.druh === "o").map(bez), udalosti: davka.filter((x) => x.druh === "u").map(bez) } }) });
+        if ([401, 403, 404].includes(res.status) || res.status >= 500) return;
+        const j = res.ok ? await res.json() : null;
+        if (j && !j.ok && ["ZLY_PIN", "ZAMKNUTE", "NEEXISTUJE"].includes(j.chyba)) return;
+        const ids = new Set(davka.map((x) => x.id));
+        zapis(citaj().filter((x) => !ids.has(x.id)));
+      }
+    } catch (e) {} finally { bezi = false; }
+  }
+  window.addEventListener("pagehide", () => odosli(true));
+  return { udalost, odosli };
+})();
+
 function render() {
   $("login").classList.toggle("hidden", !!JA);
   $("home").classList.toggle("hidden", !JA);
   $("userbar").classList.toggle("hidden", !JA);
   if (JA) $("ub-nick").textContent = JA.p; else setTimeout(() => $("lg-nick").focus(), 0);
-  renderRebricek();
+  renderVsetko();
 }
 async function prihlas() {
   const p = $("lg-nick").value.trim(), pin = $("lg-pin").value.trim(), err = $("lg-err");
@@ -143,11 +230,12 @@ async function prihlas() {
   if (!/^\d{4}$/.test(pin)) return chyba(CHYBY.FORMAT_PIN);
   $("lg-go").disabled = true;
   try {
-    const r = await dbFetch("rpc/registracia", { method: "POST", body: JSON.stringify({ p_prezyvka: p, p_pin: pin }) });
+    const r = await dbRpc("registracia", { p_prezyvka: p, p_pin: pin });
     if (!r || !r.ok) return chyba(CHYBY[r && r.chyba] || "Neznáma chyba databázy.");
     ulozJa({ p: r.prezyvka, pin });
     $("lg-pin").value = "";
-    render(); nacitaj();
+    SLED.udalost(r.nova ? "registracia" : "prihlasenie", zariadenie());
+    render(); nacitaj(); nacitajAdmin();
   } catch (e) { chyba("Spojenie s databázou zlyhalo (" + e.message + ")."); }
   finally { $("lg-go").disabled = false; }
 }
@@ -156,52 +244,246 @@ $("lg-go").addEventListener("click", prihlas);
   if (e.key !== "Enter") return;
   e.preventDefault(); if (id === "lg-nick") $("lg-pin").focus(); else prihlas();
 }));
-$("ub-logout").addEventListener("click", () => { if (confirm("Odhlásiť sa?")) { ulozJa(null); render(); } });
+$("ub-logout").addEventListener("click", () => {
+  if (!confirm("Odhlásiť sa?")) return;
+  SLED.udalost("odhlasenie", {}); SLED.odosli().finally(() => { ulozJa(null); AD.data = null; $("admin").classList.add("hidden"); render(); });
+});
+function zariadenie() {
+  return { ua: navigator.userAgent.slice(0, 200), jazyk: navigator.language, obrazovka: screen.width + "x" + screen.height,
+           okno: innerWidth + "x" + innerHeight, dotyk: "ontouchstart" in window, odkial: document.referrer.slice(0, 120) };
+}
 
-// ---------- rebríček ----------
-const RB = { hraci: null, tab: "spolu" };
+// ---------- rebríček a pokusy (každý dokončený pokus z oboch predmetov) ----------
+const RB = { hraci: null, vys: [], tab: "spolu", sort: "pct", filter: "vsetci", hrac: null, strana: 1 };
 const TABY = [["spolu", "Spolu"], ["podnik", "Podnik"], ["makro", "Makro"]];
+const predmetVysledku = (x) => (x.rezim === "makro" ? "makro" : "podnik");
+const vTabe = (x) => RB.tab === "spolu" || predmetVysledku(x) === RB.tab;
+const nazovTestu = (x) => (x.rezim === "makro" ? x.nazov || "Makro" : (REZIM_N[x.rezim] || x.nazov || x.rezim) + (x.detail ? ": " + x.detail : ""));
 async function nacitaj() {
   $("rb-info").textContent = "";
   try {
     const [hraci, vys] = await Promise.all([
       dbVsetko("hraci?select=prezyvka&order=vytvorene.asc"),
-      dbVsetko("vysledky?select=prezyvka,rezim,pct&order=id.asc"),
+      dbVsetko("vysledky?select=id,prezyvka,ts,rezim,nazov,detail,body,max,cas_ms&order=ts.desc"),
     ]);
-    const m = new Map(hraci.map((h) => [h.prezyvka, { p: h.prezyvka, podnik: [], makro: [] }]));
-    for (const x of vys) { const h = m.get(x.prezyvka); if (h) h[x.rezim === "makro" ? "makro" : "podnik"].push(Number(x.pct)); }
-    const avg = (a) => a.length ? a.reduce((s, v) => s + v, 0) / a.length : null;
-    RB.hraci = [...m.values()].map((h) => {
-      const po = avg(h.podnik), ma = avg(h.makro);
-      return { p: h.p, podnik: po, makro: ma, spolu: po == null && ma == null ? null : ((po || 0) + (ma || 0)) / 2, n: h.podnik.length + h.makro.length };
-    });
+    RB.hraci = hraci.map((h) => h.prezyvka);
+    RB.vys = vys.map((x) => ({ id: x.id, p: x.prezyvka, ts: Date.parse(x.ts), rezim: x.rezim, nazov: x.nazov || "", detail: x.detail || "",
+                               body: Number(x.body) || 0, max: Number(x.max) || 0, cas: Number(x.cas_ms) || 0 }));
   } catch (e) { $("rb-info").textContent = "Nepodarilo sa načítať (" + e.message + ")"; }
-  renderRebricek();
+  renderVsetko();
+}
+function suhrn(zoznam) {
+  const s = { body: 0, max: 0, n: 0, cas: 0 };
+  for (const x of zoznam) { s.body += x.body; s.max += x.max; s.n++; s.cas += x.cas; }
+  s.pct = s.max ? s.body / s.max : null;
+  return s;
+}
+function renderVsetko() { renderMoje(); renderRebricek(); renderPokusy(); }
+function renderMoje() {
+  if (!JA) return;
+  const moje = RB.vys.filter((x) => x.p === JA.p);
+  const riadky = [["Spolu", moje], ["Podnik", moje.filter((x) => predmetVysledku(x) === "podnik")], ["Makro", moje.filter((x) => predmetVysledku(x) === "makro")]];
+  $("moje").innerHTML = `<table><tr><th></th><th class="num">Body</th><th class="num">Úspešnosť</th><th class="num">Pokusov</th><th class="num">Čas</th></tr>` +
+    riadky.map(([n, z]) => { const s = suhrn(z); return `<tr${n === "Spolu" ? ' class="me"' : ""}><td>${n}</td><td class="num">${num(s.body)} / ${num(s.max)}</td><td class="num">${percento(s.body, s.max)}</td><td class="num">${s.n}</td><td class="num">${cas(s.cas)}</td></tr>`; }).join("") + "</table>";
 }
 function renderRebricek() {
   const tabs = $("rb-tabs"); tabs.innerHTML = "";
   for (const [k, n] of TABY) {
     const b = document.createElement("button");
     b.className = "small" + (k === RB.tab ? " on" : ""); b.textContent = n;
-    b.addEventListener("click", () => { RB.tab = k; renderRebricek(); });
+    b.addEventListener("click", () => { RB.tab = k; RB.strana = 1; renderVsetko(); });
     tabs.appendChild(b);
   }
   const box = $("rb-body");
   if (!RB.hraci) { box.innerHTML = '<p class="hint" style="padding:14px;margin:0">-</p>'; return; }
-  const k = RB.tab;
-  const r = RB.hraci.slice().sort((a, b) => (b[k] ?? -1) - (a[k] ?? -1) || b.n - a.n || a.p.localeCompare(b.p));
-  const f = (v) => v == null ? "" : (Math.round(v * 10) / 10).toLocaleString("sk-SK") + " %";
-  const th = (key, n) => `<th class="num${key === k ? " sort" : ""}">${n}</th>`;
+  const podla = new Map(RB.hraci.map((p) => [p, []]));
+  for (const x of RB.vys) if (vTabe(x)) (podla.get(x.p) || podla.set(x.p, []).get(x.p)).push(x);
+  const r = [...podla.entries()].map(([p, z]) => Object.assign({ p }, suhrn(z)));
+  const k = RB.sort;
+  const kluc = (x) => (k === "pct" ? (x.pct == null ? -1 : x.pct) : x[k]);
+  r.sort((a, b) => kluc(b) - kluc(a) || (b.pct ?? -1) - (a.pct ?? -1) || b.body - a.body || a.p.localeCompare(b.p));
+  const th = (key, n) => `<th class="num${key === k ? " sort" : ""}"><button data-sort="${key}">${n}${key === k ? " ▾" : ""}</button></th>`;
   const med = ["🥇", "🥈", "🥉"];
   const ja = JA ? JA.p : "";
-  box.innerHTML = `<table><tr><th class="num">#</th><th>Nickname</th>${th("podnik", "Podnik Ø")}${th("makro", "Makro Ø")}${th("spolu", "Spolu")}<th class="num">Pokusov</th></tr>` +
-    r.map((x, i) => `<tr class="${x.p === ja ? "me" : ""}"><td class="num">${x[k] == null ? "" : med[i] || i + 1}</td><td>${esc(x.p)}</td><td class="num">${f(x.podnik)}</td><td class="num">${f(x.makro)}</td><td class="num">${f(x.spolu)}</td><td class="num">${x.n}</td></tr>`).join("") +
+  box.innerHTML = `<table><tr><th class="num">#</th><th>Nickname</th>${th("body", "Body")}${th("pct", "Úspešnosť")}${th("n", "Pokusov")}${th("cas", "Čas")}</tr>` +
+    r.map((x, i) => `<tr class="${x.p === ja ? "me" : ""}"><td class="num">${x.n ? med[i] || i + 1 : ""}</td><td><button class="link" data-hrac="${esc(x.p)}">${esc(x.p)}</button></td><td class="num">${x.n ? num(x.body) + " / " + num(x.max) : ""}</td><td class="num">${x.n ? percento(x.body, x.max) : ""}</td><td class="num">${x.n}</td><td class="num">${x.n ? cas(x.cas) : ""}</td></tr>`).join("") +
     "</table>";
+  box.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => { RB.sort = b.dataset.sort; renderRebricek(); }));
+  box.querySelectorAll("[data-hrac]").forEach((b) => b.addEventListener("click", () => {
+    RB.filter = "hrac"; RB.hrac = b.dataset.hrac; RB.strana = 1; renderPokusy();
+    $("pk-filtre").scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
 }
-$("rb-refresh").addEventListener("click", nacitaj);
+function renderPokusy() {
+  const f = $("pk-filtre"); f.innerHTML = "";
+  const filtre = [["vsetci", "Všetci"]].concat(JA ? [["ja", "Ja"]] : []).concat(RB.hrac && (!JA || RB.hrac !== JA.p) ? [["hrac", RB.hrac]] : []);
+  for (const [k, n] of filtre) {
+    const b = document.createElement("button");
+    b.className = "small" + (k === RB.filter ? " on" : ""); b.textContent = n;
+    b.addEventListener("click", () => { RB.filter = k; RB.strana = 1; renderPokusy(); });
+    f.appendChild(b);
+  }
+  if (RB.filter === "hrac" && JA && RB.hrac === JA.p) RB.filter = "ja";
+  const kto = RB.filter === "ja" ? (JA ? JA.p : "") : RB.filter === "hrac" ? RB.hrac : null;
+  const z = RB.vys.filter((x) => vTabe(x) && (!kto || x.p === kto));
+  const ukaz = z.slice(0, RB.strana * 30);
+  const ja = JA ? JA.p : "";
+  $("pk-body").innerHTML = !z.length ? '<p class="hint" style="padding:14px;margin:0">-</p>' :
+    `<table><tr><th>Kedy</th><th>Nickname</th><th>Predmet</th><th>Test</th><th class="num">Body</th><th class="num">%</th><th class="num">Čas</th></tr>` +
+    ukaz.map((x) => `<tr class="${x.p === ja && !kto ? "me" : ""}"><td>${kedy(x.ts)}</td><td>${esc(x.p)}</td><td>${PREDMET_N[predmetVysledku(x)]}</td><td>${esc(nazovTestu(x))}</td><td class="num">${num(x.body, 2)} / ${num(x.max, 2)}</td><td class="num">${percento(x.body, x.max)}</td><td class="num">${cas(x.cas)}</td></tr>`).join("") +
+    "</table>";
+  $("pk-viac").classList.toggle("hidden", ukaz.length >= z.length);
+  $("pk-viac").textContent = "Ďalšie (" + (z.length - ukaz.length) + ")";
+}
+$("pk-viac").addEventListener("click", () => { RB.strana++; renderPokusy(); });
+$("rb-refresh").addEventListener("click", () => { nacitaj(); if (AD.data) nacitajAdmin(); });
+
+// ---------- prehľad pre správcu: každá odpoveď, udalosť a konto ----------
+const AD = { data: null, hrac: null };
+const UDALOST_N = {
+  otvorenie: "otvoril stránku", odchod: "zatvoril stránku", prihlasenie: "prihlásil sa", registracia: "zaregistroval sa", odhlasenie: "odhlásil sa",
+  kolo_start: "začal test", kolo_koniec: "dokončil test", kolo_opustene: "opustil test", kolo_obnovene: "pokračoval v teste",
+  uloha_start: "začal príklad", uloha_obnovena: "pokračoval v príklade", uloha_opustena: "opustil príklad", uloha_postup: "pozrel postup",
+  sim_start: "začal simuláciu", sim_obnovena: "pokračoval v simulácii", sim_odovzdana: "odovzdal simuláciu", sim_zrusena: "zrušil simuláciu", sim_prepocet: "prepočítal simuláciu",
+  karticky: "kartičky", analyza: "otvoril analýzu", nastavenia: "zmenil nastavenia",
+};
+function zariadenieKratko(ua) {
+  if (!ua) return "";
+  const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) ? "iPad" : /Android/.test(ua) ? "Android" : /Mac OS X/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : /Linux/.test(ua) ? "Linux" : "";
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  return [os, br].filter(Boolean).join(", ");
+}
+async function adminStiahni(co) {
+  let out = [], po = 0;
+  for (let g = 0; g < 200; g++) {
+    const r = await dbRpc("admin_data", { p_prezyvka: JA.p, p_pin: JA.pin, p_co: co, p_po: po });
+    if (!r || !r.ok) { const e = new Error(r && r.chyba || "chyba"); e.chyba = r && r.chyba; throw e; }
+    out = out.concat(r.riadky);
+    if (co === "hraci" || r.riadky.length < 5000) break;
+    po = r.riadky[r.riadky.length - 1].n;
+  }
+  return out;
+}
+async function nacitajAdmin() {
+  if (!JA) return;
+  try {
+    const hraci = await adminStiahni("hraci");
+    $("admin").classList.remove("hidden");
+    $("ad-info").textContent = "Načítavam…";
+    const [udalosti, odpovede] = await Promise.all([adminStiahni("udalosti"), adminStiahni("odpovede")]);
+    AD.data = { hraci, udalosti: udalosti.map((u) => Object.assign(u, { t: Date.parse(u.ts) })), odpovede: odpovede.map((o) => Object.assign(o, { t: Date.parse(o.ts) })) };
+    $("ad-info").textContent = "načítané " + kedy(Date.now());
+    renderAdmin();
+  } catch (e) {
+    if (e.chyba === "NIE_ADMIN" || e.status === 404) { $("admin").classList.add("hidden"); return; }
+    $("ad-info").textContent = "Nepodarilo sa načítať (" + (e.chyba || e.message) + ")";
+  }
+}
+$("ad-refresh").addEventListener("click", nacitajAdmin);
+function renderAdmin() {
+  const D = AD.data; if (!D) return;
+  const teraz = Date.now(), den = 86400000;
+  const hraci = new Map(D.hraci.map((h) => [h.prezyvka, { p: h.prezyvka, vytvorene: Date.parse(h.vytvorene), posl: 0, navstev: 0, opustene: 0, odp: 0, ok: 0, body: 0, max: 0, casOdp: 0, nCas: 0, skryte: 0, naStranke: 0, ua: "", pokusov: 0 }]));
+  const h = (p) => hraci.get(p) || hraci.set(p, { p, posl: 0, navstev: 0, opustene: 0, odp: 0, ok: 0, body: 0, max: 0, casOdp: 0, nCas: 0, skryte: 0, naStranke: 0, ua: "", pokusov: 0 }).get(p);
+  for (const u of D.udalosti) {
+    const x = h(u.prezyvka); x.posl = Math.max(x.posl, u.t);
+    if (u.typ === "otvorenie") { x.navstev++; if (u.data && u.data.ua) x.ua = u.data.ua; }
+    if (["kolo_opustene", "uloha_opustena", "sim_zrusena"].includes(u.typ)) x.opustene++;
+    if (u.typ === "odchod" && u.data) x.naStranke += Number(u.data.casMs) || 0;
+  }
+  for (const o of D.odpovede) {
+    const x = h(o.prezyvka); x.posl = Math.max(x.posl, o.t);
+    x.odp++; if (o.spravne) x.ok++;
+    x.body += Number(o.body) || 0; x.max += Number(o.max) || 0;
+    if (o.cas_ms > 0) { x.casOdp += o.cas_ms; x.nCas++; }
+    x.skryte += Number(o.skryte_ms) || 0;
+  }
+  for (const v of RB.vys) { const x = h(v.p); x.pokusov++; x.posl = Math.max(x.posl, v.ts); }
+  const zoznam = [...hraci.values()].sort((a, b) => b.posl - a.posl);
+  const aktivni = (od) => zoznam.filter((x) => x.posl >= od).length;
+  const vsetkyBody = D.odpovede.reduce((s, o) => s + (Number(o.body) || 0), 0), vsetkyMax = D.odpovede.reduce((s, o) => s + (Number(o.max) || 0), 0);
+  const kpi = [[zoznam.length, "hráčov"], [aktivni(teraz - den), "aktívnych za 24 h"], [aktivni(teraz - 7 * den), "aktívnych za 7 dní"],
+               [RB.vys.length, "pokusov"], [D.odpovede.length, "odpovedí"], [percento(vsetkyBody, vsetkyMax), "úspešnosť odpovedí"],
+               [D.udalosti.filter((u) => ["kolo_opustene", "uloha_opustena", "sim_zrusena"].includes(u.typ)).length, "opustených"],
+               [cas(zoznam.reduce((s, x) => s + x.naStranke, 0)), "čas na stránkach"]];
+  $("ad-kpis").innerHTML = kpi.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  $("ad-hraci").innerHTML = `<table><tr><th>Nickname</th><th>Posledná aktivita</th><th class="num">Návštev</th><th class="num">Pokusov</th><th class="num">Opustené</th><th class="num">Odpovedí</th><th class="num">Úspešnosť</th><th class="num">Ø na odpoveď</th><th class="num">Mimo okna</th><th class="num">Na stránke</th><th>Zariadenie</th></tr>` +
+    zoznam.map((x) => `<tr class="${AD.hrac === x.p ? "me" : ""}"><td><button class="link" data-ad-hrac="${esc(x.p)}">${esc(x.p)}</button></td><td>${x.posl ? kedy(x.posl) : ""}</td><td class="num">${x.navstev}</td><td class="num">${x.pokusov}</td><td class="num">${x.opustene}</td><td class="num">${x.odp}</td><td class="num">${percento(x.body, x.max)}</td><td class="num">${x.nCas ? num(x.casOdp / x.nCas / 1000) + " s" : ""}</td><td class="num">${x.skryte ? cas(x.skryte) : ""}</td><td class="num">${x.naStranke ? cas(x.naStranke) : ""}</td><td>${esc(zariadenieKratko(x.ua))}</td></tr>`).join("") + "</table>";
+  $("ad-hraci").querySelectorAll("[data-ad-hrac]").forEach((b) => b.addEventListener("click", () => { AD.hrac = AD.hrac === b.dataset.adHrac ? null : b.dataset.adHrac; renderAdmin(); }));
+  // detail hráča: všetky jeho odpovede
+  const det = $("ad-detail");
+  if (AD.hrac) {
+    const o = D.odpovede.filter((x) => x.prezyvka === AD.hrac).sort((a, b) => b.t - a.t).slice(0, 400);
+    det.innerHTML = `<h3>Odpovede: ${esc(AD.hrac)}</h3><div class="panel tbl-wrap"><table><tr><th>Kedy</th><th>Predmet</th><th>Test</th><th>Otázka</th><th>Odpoveď</th><th></th><th class="num">Čas</th><th class="num">Mimo okna</th></tr>` +
+      o.map((x) => `<tr><td>${kedy(x.t)}</td><td>${PREDMET_N[x.predmet] || esc(x.predmet)}</td><td>${esc(x.rezim || "")}</td><td class="wrap">${esc((x.otazka || x.otazka_id || "").slice(0, 160))}</td><td class="wrap">${esc(x.vyprsalo ? "(čas vypršal)" : (x.odpoved || "").slice(0, 120))}</td><td class="${x.spravne ? "ok" : "fail"}">${x.max > 1 ? num(x.body, 2) + " / " + num(x.max) : x.spravne ? "✓" : "✗"}</td><td class="num">${x.cas_ms ? num(x.cas_ms / 1000) + " s" : ""}</td><td class="num">${x.skryte_ms ? num(x.skryte_ms / 1000) + " s" : ""}</td></tr>`).join("") + "</table></div>";
+  } else det.innerHTML = "";
+  // najťažšie otázky (aspoň 3 odpovede)
+  const ot = new Map();
+  for (const o of D.odpovede) {
+    if (!o.otazka_id || Number(o.max) !== 1) continue;
+    const k = o.predmet + "|" + o.otazka_id;
+    const x = ot.get(k) || ot.set(k, { predmet: o.predmet, id: o.otazka_id, text: o.otazka || o.otazka_id, n: 0, ok: 0, cas: 0, nCas: 0 }).get(k);
+    x.n++; x.ok += Number(o.body) || 0; if (o.cas_ms > 0) { x.cas += o.cas_ms; x.nCas++; }
+  }
+  const tazke = [...ot.values()].filter((x) => x.n >= 3).sort((a, b) => a.ok / a.n - b.ok / b.n || b.n - a.n).slice(0, 20);
+  $("ad-otazky").innerHTML = !tazke.length ? '<p class="hint" style="padding:14px;margin:0">-</p>' :
+    `<table><tr><th>Predmet</th><th>Otázka</th><th class="num">Odpovedí</th><th class="num">Úspešnosť</th><th class="num">Ø čas</th></tr>` +
+    tazke.map((x) => `<tr><td>${PREDMET_N[x.predmet] || esc(x.predmet)}</td><td class="wrap">${esc(x.text.slice(0, 180))} <span class="hint">${esc(x.id)}</span></td><td class="num">${x.n}</td><td class="num">${percento(x.ok, x.n)}</td><td class="num">${x.nCas ? num(x.cas / x.nCas / 1000) + " s" : ""}</td></tr>`).join("") + "</table>";
+  // podľa dní (posledných 14)
+  const dni = [];
+  for (let i = 0; i < 14; i++) {
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); d0.setDate(d0.getDate() - i);
+    const od = d0.getTime(), do_ = od + den;
+    const vDni = (t) => t >= od && t < do_;
+    const ludia = new Set(D.odpovede.filter((o) => vDni(o.t)).map((o) => o.prezyvka).concat(D.udalosti.filter((u) => vDni(u.t)).map((u) => u.prezyvka)));
+    dni.push([d0, ludia.size, D.odpovede.filter((o) => vDni(o.t)).length, RB.vys.filter((v) => vDni(v.ts)).length, D.udalosti.filter((u) => vDni(u.t) && u.typ === "otvorenie").length]);
+  }
+  $("ad-dni").innerHTML = `<table><tr><th>Deň</th><th class="num">Hráčov</th><th class="num">Odpovedí</th><th class="num">Pokusov</th><th class="num">Návštev</th></tr>` +
+    dni.map(([d, l, o, p, n]) => `<tr><td>${d.getDate()}. ${d.getMonth() + 1}.</td><td class="num">${l}</td><td class="num">${o}</td><td class="num">${p}</td><td class="num">${n}</td></tr>`).join("") + "</table>";
+  // aktivita: posledných 150 udalostí a odpovedí
+  const akt = D.udalosti.map((u) => ({ t: u.t, p: u.prezyvka, predmet: u.predmet, co: popisUdalosti(u) }))
+    .concat(D.odpovede.map((o) => ({ t: o.t, p: o.prezyvka, predmet: o.predmet,
+      co: (o.max > 1 ? num(o.body, 2) + " / " + num(o.max) + " b " : o.spravne ? "✓ " : "✗ ") + (o.otazka || o.otazka_id || "").slice(0, 90) + (o.cas_ms ? " (" + num(o.cas_ms / 1000) + " s)" : "") })))
+    .sort((a, b) => b.t - a.t).slice(0, 150);
+  $("ad-aktivita").innerHTML = !akt.length ? '<p class="hint" style="padding:14px;margin:0">-</p>' :
+    `<table><tr><th>Kedy</th><th>Nickname</th><th>Predmet</th><th>Čo</th></tr>` +
+    akt.map((a) => `<tr><td>${kedy(a.t)}</td><td>${esc(a.p)}</td><td>${PREDMET_N[a.predmet] || esc(a.predmet)}</td><td class="wrap">${esc(a.co)}</td></tr>`).join("") + "</table>";
+}
+function popisUdalosti(u) {
+  const d = u.data || {};
+  let s = UDALOST_N[u.typ] || u.typ;
+  const popis = d.popis || d.rezim || d.nazov || "";
+  if (popis) s += ": " + popis;
+  if (u.typ === "kolo_koniec") s += " " + num(d.body, 2) + " / " + num(d.max);
+  if (u.typ === "kolo_opustene") s += " (" + (d.zodpovedane || 0) + " / " + (d.pocet || 0) + " otázok)";
+  if (u.typ === "otvorenie" && d.ua) s += " (" + zariadenieKratko(d.ua) + (d.obnovene ? ", pokračoval v rozohranom" : "") + ")";
+  if (u.typ === "karticky") s += " (" + (d.videne || 0) + " videných, " + cas(d.casMs) + ")";
+  if (u.typ === "sim_odovzdana") s += " " + num(d.body, 2) + " / 30 b";
+  return s;
+}
+function stiahni(nazov, typ, obsah) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([obsah], { type: typ }));
+  a.download = nazov;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+$("ad-csv").addEventListener("click", () => {
+  if (!AD.data) return;
+  const stl = ["ts", "prezyvka", "predmet", "kolo", "rezim", "otazka_id", "otazka", "tema", "typ", "uroven", "poradie", "odpoved", "spravna", "spravne", "body", "max", "cas_ms", "vyprsalo", "casovac_s", "skryte_ms"];
+  const bunka = (v) => { const s = v == null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v); return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = "﻿" + stl.join(";") + "\r\n" + AD.data.odpovede.map((o) => stl.map((k) => bunka(o[k])).join(";")).join("\r\n");
+  stiahni("odpovede-" + new Date().toISOString().slice(0, 10) + ".csv", "text/csv;charset=utf-8", csv);
+});
+$("ad-json").addEventListener("click", () => {
+  if (!AD.data) return;
+  stiahni("kviz-data-" + new Date().toISOString().slice(0, 10) + ".json", "application/json",
+    JSON.stringify({ exportovane: new Date().toISOString(), hraci: AD.data.hraci, vysledky: RB.vys, odpovede: AD.data.odpovede, udalosti: AD.data.udalosti }));
+});
 
 render();
-nacitaj();
+nacitaj().then(() => { if (AD.data) renderAdmin(); });
+if (JA) { SLED.udalost("otvorenie", Object.assign({ stranka: "hub" }, zariadenie())); nacitajAdmin(); }
 </script>
 </body>
 </html>

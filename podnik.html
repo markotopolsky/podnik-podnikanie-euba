@@ -180,7 +180,7 @@
 <body>
 <main>
   <header>
-    <h1><a href="./" class="back" title="Výber predmetu">←</a> Podnik a podnikanie</h1>
+    <h1><a href="./" class="back" id="spat" title="Výber predmetu">←</a> Podnik a podnikanie</h1>
     <div class="row hint hidden" id="userbar" style="margin:0 0 6px">👤 <b id="ub-nick"></b><span id="ub-sync"></span><span class="spacer"></span><button class="small" id="ub-logout">Odhlásiť</button></div>
     <p class="sub"><span class="star-i">★</span> = bude na písomke</p>
   </header>
@@ -242,11 +242,11 @@
   <section id="quiz" class="hidden">
     <div class="topbar">
       <span id="q-progress"></span>
-      <span>Skóre: <b id="q-score">0</b></span>
+      <span>Body: <b id="q-score">0 / 0</b></span>
       <span id="q-streak-wrap" class="hidden">Séria: <b class="streak" id="q-streak">0</b></span>
       <span>Čas: <b id="q-clock">0:00</b></span>
       <span class="spacer"></span>
-      <button id="btn-quit" class="small">Ukončiť kolo</button>
+      <button id="btn-quit" class="small">Vyhodnotiť</button>
     </div>
     <div class="panel">
       <div class="tags" id="q-tags"></div>
@@ -508,10 +508,10 @@ const TEORIA = [
 ["Súvaha a imanie",1,1,"Pasíva súvahy predstavujú:",["zdroje krytia majetku: vlastné imanie a záväzky","neobežný a obežný majetok","iba bankové úvery"],0,"Pravá strana = kapitálová štruktúra (vlastné a cudzie zdroje).","s. 11"],
 ["Súvaha a imanie",1,1,"Bilančná rovnosť v súvahe znamená:",["aktíva = pasíva","aktíva = záväzky","vlastné imanie = základné imanie"],0,"Vďaka nej sa dá chýbajúca položka dopočítať.","s. 12"],
 ["Súvaha a imanie",1,1,"Obchodný majetok je ___ pojem, aktíva sú ___ pojem.",["právny; účtovný","účtovný; právny","daňový; štatistický"],0,"Obchodný majetok: Obchodný zákonník; aktíva: účtovníctvo.","s. 10"],
-["Súvaha a imanie",1,1,"Čisté obchodné imanie je:",["obchodný majetok po odpočítaní záväzkov","obchodný majetok plus záväzky","základné imanie plus rezervný fond"],0,"ČOI = OM - Z; hodnotovo sa rovná vlastnému imaniu.","s. 10, 17"],
+["Súvaha a imanie",1,1,"Čisté obchodné imanie je:",["obchodný majetok po odpočítaní záväzkov","obchodný majetok plus záväzky","základné imanie plus rezervný fond"],0,"ČOI = OM − Z; hodnotovo sa rovná vlastnému imaniu.","s. 10, 17"],
 ["Súvaha a imanie",1,2,"Obchodné imanie (podľa praktika) tvorí:",["obchodný majetok a záväzky (OI = OM + Z)","len vlastné imanie","obchodný majetok mínus záväzky"],0,"Je to širší pojem ako obchodný majetok. Príklad GREGOR: OI = 390 600 + 245 500 = 636 100 €.","s. 10, 17"],
 ["Súvaha a imanie",1,1,"Hodnotovo sa čisté obchodné imanie rovná:",["vlastnému imaniu","základnému imaniu","obchodnému majetku"],0,"Rozdiel je len v terminológii: ČOI = právny pojem, VI = účtovný pojem.","s. 17"],
-["Súvaha a imanie",0,2,"Ktorý pojem je najširší?",["obchodné imanie","obchodný majetok","čisté obchodné imanie"],0,"OI (majetok + záväzky) > obchodný majetok > ČOI (majetok - záväzky).","s. 10"],
+["Súvaha a imanie",0,2,"Ktorý pojem je najširší?",["obchodné imanie","obchodný majetok","čisté obchodné imanie"],0,"OI (majetok + záväzky) > obchodný majetok > ČOI (majetok − záväzky).","s. 10"],
 ["Súvaha a imanie",0,1,"Softvér a oceniteľné práva (patenty, ochranné známky) patria do:",["dlhodobého nehmotného majetku","dlhodobého hmotného majetku","zásob"],0,"Neobežný majetok → DNM.","s. 13"],
 ["Súvaha a imanie",0,1,"Pozemky, stavby a stroje patria do:",["dlhodobého hmotného majetku","dlhodobého finančného majetku","obežného majetku"],0,"Neobežný majetok → DHM.","s. 13"],
 ["Súvaha a imanie",0,2,"Podielové cenné papiere a podiely v ovládanej osobe patria do:",["dlhodobého finančného majetku","finančných účtov","kapitálových fondov"],0,"Neobežný majetok → DFM.","s. 13"],
@@ -702,7 +702,7 @@ const TEORIA = [
 ["v.o.s. a k.s.",0,2,"Minimálny vklad komanditistu je:",["250 €","750 €","5 000 €"],0,"Prednáška 5.","prednáška 5"],
 ["v.o.s. a k.s.",1,1,"Zisk k. s. sa podľa OZ delí medzi komplementárov a komanditistov v pomere:",["50 : 50","podľa vkladov","70 : 30"],0,"Ak spoločenská zmluva neurčí inak.","s. 140"],
 ["v.o.s. a k.s.",1,1,"Komplementári si svoju časť zisku k. s. delia:",["rovným dielom, pred zdanením (zdaní ho každý sám)","podľa SKV po zdanení 21 %","podľa súkromného majetku"],0,"Príklad NALEX: 16 191 / 3 = 5 397 € každému.","s. 140-141"],
-["v.o.s. a k.s.",1,1,"Komanditisti dostávajú podiel na zisku k. s.:",["po zdanení daňou z príjmov PO (21 %), podľa splatených vkladov","pred zdanením, rovným dielom","len pri likvidácii"],0,"Príklad NALEX: 16 191 - 21 % = 12 790,89 € delených podľa SKV.","s. 140-141"],
+["v.o.s. a k.s.",1,1,"Komanditisti dostávajú podiel na zisku k. s.:",["po zdanení daňou z príjmov PO (21 %), podľa splatených vkladov","pred zdanením, rovným dielom","len pri likvidácii"],0,"Príklad NALEX: 16 191 − 21 % = 12 790,89 € delených podľa SKV.","s. 140-141"],
 ["v.o.s. a k.s.",0,2,"Obchodné vedenie k. s. vykonávajú:",["komplementári","komanditisti","valné zhromaždenie"],0,"Prednáška 5.","prednáška 5"],
 ["v.o.s. a k.s.",1,2,"Pri likvidácii k. s., ak LZ nestačí na vrátenie všetkých vkladov, prednostné právo na vrátenie vkladov majú:",["komanditisti","komplementári","všetci rovnako"],0,"Zvyšok sa použije na vklady komplementárov pomerne podľa SKV.","s. 147-148"],
 ["v.o.s. a k.s.",0,3,"Nevýhodou k. s. je:",["zložité delenie zisku a vyššie daňové zaťaženie komanditistov","povinné ZI 25 000 €","zákaz komanditistov podieľať sa na zisku"],0,"Výhoda: spojenie prvkov kapitálovej a personálnej spoločnosti.","prednáška 5"],
@@ -753,7 +753,7 @@ const TEORIA = [
 ["Družstvo",1,1,"Nedeliteľný fond družstva:",["sa nesmie počas trvania družstva rozdeliť medzi členov","sa vypláca členom pri odchode","je súčasťou záväzkov"],0,"Použitie: hospodárske účely podľa stanov, prekonanie nepriaznivého hospodárenia, krytie strát.","s. 167"],
 ["Družstvo",1,1,"Zisk na rozdelenie medzi členov družstva sa (ak stanovy neurčia inak) delí:",["pomerom splatených členských vkladov","rovným dielom","podľa rokov členstva"],0,"U členov, ktorí boli členmi len časť roka, sa podiel pomerne kráti.","s. 167"],
 ["Družstvo",1,1,"Vyrovnací podiel vzniká:",["pri zániku členstva (odchode člena) za trvania družstva","pri každoročnom delení zisku","pri zániku družstva likvidáciou"],0,"Rozhodujúci je stav čistého obchodného imania.","s. 167"],
-["Družstvo",1,1,"Pri výpočte vyrovnacieho podielu sa NEPRIHLIADA na:",["nedeliteľný fond a vklady členov s členstvom kratším ako 1 rok","základné imanie","zisk bežného obdobia"],0,"Základ = ČOI - NF - vklady členov < 1 rok.","s. 167"],
+["Družstvo",1,1,"Pri výpočte vyrovnacieho podielu sa NEPRIHLIADA na:",["nedeliteľný fond a vklady členov s členstvom kratším ako 1 rok","základné imanie","zisk bežného obdobia"],0,"Základ = ČOI − NF − vklady členov < 1 rok.","s. 167"],
 ["Družstvo",1,1,"Vyrovnací podiel člena sa určí pomerom:",["(jeho splatený vklad × ukončené roky členstva) / Σ(vklad × roky) všetkých oprávnených členov","jeho vklad / ZI","1 / počet členov"],0,"Tento pomer (koeficient) sa vynásobí základom pre VP.","s. 167"],
 ["Družstvo",1,1,"Najvyšší orgán družstva je ___, štatutárny ___, kontrolný ___.",["členská schôdza; predstavenstvo; kontrolná komisia","valné zhromaždenie; konatelia; dozorná rada","predstavenstvo; členská schôdza; audítor"],0,"Prednáška 5.","prednáška 5"],
 ["Družstvo",1,1,"Družstvo je:",["spoločenstvo neuzavretého počtu osôb založené na podnikanie alebo zabezpečovanie potrieb svojich členov","kapitálová spoločnosť s akciami","podnik jednotlivca"],0,"Hospodárske, sociálne alebo iné potreby členov.","s. 167"],
@@ -777,44 +777,44 @@ const TEORIA = [
 // VZORCE (statické ABC: idú aj do bleskovky)
 // ---------------------------------------------------------------------
 const VZORCE = [
-["Súvaha a imanie",1,1,"Vlastné imanie =",["aktíva - záväzky","aktíva + záväzky","základné imanie + záväzky"],0,"Bilančná rovnica: A = VI + Z.","s. 12"],
-["Súvaha a imanie",1,1,"Záväzky (cudzie zdroje) =",["pasíva - vlastné imanie","aktíva + vlastné imanie","ZI - VI"],0,"Pasíva = aktíva.","s. 12"],
-["Súvaha a imanie",1,1,"Obchodné imanie (praktikum) =",["obchodný majetok + záväzky","obchodný majetok - záväzky","aktíva - vlastné imanie"],0,"GREGOR: 390 600 + 245 500 = 636 100 €.","s. 17"],
-["Súvaha a imanie",1,1,"Čisté obchodné imanie =",["obchodný majetok - záväzky","obchodný majetok + záväzky","ZI + RF"],0,"= vlastné imanie.","s. 17"],
-["Súvaha a imanie",1,1,"Obchodný majetok (v číslach zo súvahy) =",["súčet všetkých aktív","súčet vlastného imania","aktíva - záväzky"],0,"Obchodný majetok = súčet všetkých zložiek majetku.","s. 17"],
-["Súvaha a imanie",1,1,"VH bežného obdobia (dopočet zo súvahy) =",["VI - ZI - kapitálové fondy - fondy zo zisku - VH minulých rokov","aktíva - pasíva","ZI - VI"],0,"Ak vyjde záporné číslo, firma skončila so stratou.","s. 17"],
+["Súvaha a imanie",1,1,"Vlastné imanie =",["aktíva − záväzky","aktíva + záväzky","základné imanie + záväzky"],0,"Bilančná rovnica: A = VI + Z.","s. 12"],
+["Súvaha a imanie",1,1,"Záväzky (cudzie zdroje) =",["pasíva − vlastné imanie","aktíva + vlastné imanie","ZI − VI"],0,"Pasíva = aktíva.","s. 12"],
+["Súvaha a imanie",1,1,"Obchodné imanie (praktikum) =",["obchodný majetok + záväzky","obchodný majetok − záväzky","aktíva − vlastné imanie"],0,"GREGOR: 390 600 + 245 500 = 636 100 €.","s. 17"],
+["Súvaha a imanie",1,1,"Čisté obchodné imanie =",["obchodný majetok − záväzky","obchodný majetok + záväzky","ZI + RF"],0,"= vlastné imanie.","s. 17"],
+["Súvaha a imanie",1,1,"Obchodný majetok (v číslach zo súvahy) =",["súčet všetkých aktív","súčet vlastného imania","aktíva − záväzky"],0,"Obchodný majetok = súčet všetkých zložiek majetku.","s. 17"],
+["Súvaha a imanie",1,1,"VH bežného obdobia (dopočet zo súvahy) =",["VI − ZI − kapitálové fondy − fondy zo zisku − VH minulých rokov","aktíva − pasíva","ZI − VI"],0,"Ak vyjde záporné číslo, firma skončila so stratou.","s. 17"],
 ["Súvaha a imanie",1,2,"Výška obchodného podielu po kapitalizácii pohľadávky =",["kapitalizovaná pohľadávka / nové ZI × 100 %","pohľadávka / aktíva × 100 %","pohľadávka / pôvodné ZI × 100 %"],0,"Nové ZI = pôvodné ZI + pohľadávka.","s. 132"],
 ["Súvaha a imanie",1,2,"Účtovná hodnota obchodného podielu =",["výška podielu (%) × vlastné imanie (ČOI)","výška podielu × ZI","vklad × 2"],0,"KALIA: 56,89 % × 131 000 = 74 525,90 €.","s. 132"],
-["Základné pojmy",1,1,"Hospodársky výsledok (zisk pred zdanením) =",["výnosy - náklady","príjmy + výdavky","tržby × cena"],0,"Kladný = zisk, záporný = strata.","s. 10"],
-["Základné pojmy",1,1,"Čistý zisk =",["zisk pred zdanením - daň z príjmov","výnosy - daň","zisk + daň"],0,"Daň 21 % pri výnosoch nad 100 000 €.","s. 151"],
-["Citlivosť a stromy",1,1,"Z = Cj × Q - (FN + VNj × Q) vyjadruje:",["zisk (analýza citlivosti)","celkové náklady","tržby"],0,"Detailne: Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia].","s. 63"],
-["Citlivosť a stromy",0,1,"Celkové náklady CN =",["FN + VNj × Q","Cj × Q","FN - VNj"],0,"Fixné + variabilné náklady.","s. 63"],
-["Citlivosť a stromy",1,1,"Relatívny pokles zisku v analýze citlivosti =",["(Z₀ - Z₁) / Z₀ × 100 %","Z₁ / Z₀","(Z₁ - Z₀) × 10"],0,"DAMELA: 70 000 / 149 000 = 46,98 %.","s. 64"],
-["Citlivosť a stromy",1,1,"Očakávaná hodnota variantu v rozhodovacom strome =",["Σ(pravdepodobnosť × tržby) - náklady variantu","max(tržby) - náklady","tržby / pravdepodobnosť"],0,"TAMI: 0,5 × 450 000 + 0,5 × 240 000 - 120 000 = 225 000 €.","s. 69"],
+["Základné pojmy",1,1,"Hospodársky výsledok (zisk pred zdanením) =",["výnosy − náklady","príjmy + výdavky","tržby × cena"],0,"Kladný = zisk, záporný = strata.","s. 10"],
+["Základné pojmy",1,1,"Čistý zisk =",["zisk pred zdanením − daň z príjmov","výnosy − daň","zisk + daň"],0,"Daň 21 % pri výnosoch nad 100 000 €.","s. 151"],
+["Citlivosť a stromy",1,1,"Z = Cj × Q − (FN + VNj × Q) vyjadruje:",["zisk (analýza citlivosti)","celkové náklady","tržby"],0,"Detailne: Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia].","s. 63"],
+["Citlivosť a stromy",0,1,"Celkové náklady CN =",["FN + VNj × Q","Cj × Q","FN − VNj"],0,"Fixné + variabilné náklady.","s. 63"],
+["Citlivosť a stromy",1,1,"Relatívny pokles zisku v analýze citlivosti =",["(Z₀ − Z₁) / Z₀ × 100 %","Z₁ / Z₀","(Z₁ − Z₀) × 10"],0,"DAMELA: 70 000 / 149 000 = 46,98 %.","s. 64"],
+["Citlivosť a stromy",1,1,"Očakávaná hodnota variantu v rozhodovacom strome =",["Σ(pravdepodobnosť × tržby) − náklady variantu","max(tržby) − náklady","tržby / pravdepodobnosť"],0,"TAMI: 0,5 × 450 000 + 0,5 × 240 000 − 120 000 = 225 000 €.","s. 69"],
 ["Citlivosť a stromy",0,2,"Vážený priemer X =",["Σ(xᵢ × vᵢ) / Σvᵢ","Σxᵢ / n","max(x)"],0,"Váhy = pravdepodobnosti.","s. 69"],
 ["a.s.",1,1,"Menovitá hodnota akcie =",["ZI / počet akcií","ČZ / počet akcií","kurz / úroková miera"],0,"TRADE: 422 400 / 12 800 = 33 €.","s. 159"],
 ["a.s.",1,1,"Počet prioritných akcií =",["počet akcií spolu × % podiel PA","ZI / % PA","počet KA × 2"],0,"TRADE: 12 800 × 0,2 = 2 560 ks.","s. 160"],
 ["a.s.",1,1,"Dividenda na 1 prioritnú akciu =",["% dividendy PA × menovitá hodnota","ČZ / počet PA","MH / % dividendy"],0,"TRADE: 33 × 0,07 = 2,31 €.","s. 161"],
-["a.s.",1,1,"Dividenda na 1 kmeňovú akciu =",["(zisk na rozdelenie - dividendy PA spolu) / počet KA","ZI / počet KA","ČZ / počet všetkých akcií"],0,"TRADE: 101 836,40 / 10 240 = 9,94 €.","s. 161"],
+["a.s.",1,1,"Dividenda na 1 kmeňovú akciu =",["(zisk na rozdelenie − dividendy PA spolu) / počet KA","ZI / počet KA","ČZ / počet všetkých akcií"],0,"TRADE: 101 836,40 / 10 240 = 9,94 €.","s. 161"],
 ["a.s.",1,1,"Kurzová hodnota akcie =",["(% dividendy × menovitá hodnota) / úroková miera","menovitá hodnota × úroková miera","dividenda × počet akcií"],0,"= dividenda na 1 akciu / úroková miera. TRADE PA: 2,31 / 0,03 = 77 €.","s. 159, 161"],
 ["a.s.",1,1,"Prídel do RF v a. s. (podľa OZ) =",["10 % ČZ (až do 20 % ZI); pri vzniku 10 % ZI","5 % ČZ (do 10 % ZI)","10 % ZI každý rok"],0,"Stanovy môžu určiť viac.","s. 160"],
 ["s.r.o.",1,1,"Prídel do RF v s. r. o. =",["5 % ČZ (až do 10 % ZI)","10 % ČZ (do 20 % ZI)","21 % zo zisku"],0,"V prvom ziskovom roku najviac 10 % ZI.","s. 152"],
 ["s.r.o.",1,1,"Podiel spoločníka s. r. o. na zisku =",["zisk na rozdelenie × jeho SKV / Σ SKV","zisk / počet spoločníkov","ČZ × vklad"],0,"AXA: Jonáš 3 150 / 25 250 = 12,48 %.","s. 153"],
 ["Družstvo",1,1,"Prídel do nedeliteľného fondu družstva =",["aspoň 10 % ČZ (až do 50 % ZI); pri vzniku 10 % ZI","5 % ČZ","20 % ZI"],0,"POPCORN: 10 % z 57 591 = 5 759,10 €.","s. 169"],
 ["Družstvo",1,1,"Podiel člena družstva na zisku =",["zisk na rozdelenie × jeho SČV / Σ SČV","zisk / počet členov","ČZ × roky členstva"],0,"SČV = splatený členský vklad.","s. 167"],
-["Družstvo",1,1,"Základ pre vyrovnací podiel =",["ČOI - nedeliteľný fond - vklady členov s členstvom < 1 rok","ZI - NF","ČZ - NF"],0,"ČOI = VI = Σ vkladov + NF + nerozdelený zisk + VH bežného obdobia (+ fondy).","s. 169, 179"],
+["Družstvo",1,1,"Základ pre vyrovnací podiel =",["ČOI − nedeliteľný fond − vklady členov s členstvom < 1 rok","ZI − NF","ČZ − NF"],0,"ČOI = VI = Σ vkladov + NF + nerozdelený zisk + VH bežného obdobia (+ fondy).","s. 169, 179"],
 ["Družstvo",1,1,"Vyrovnací podiel člena =",["základ × (SČV × roky) / Σ(SČV × roky)","základ / počet členov","SČV × roky"],0,"Len celé roky, len členovia s členstvom aspoň 1 rok.","s. 170"],
-["v.o.s. a k.s.",1,1,"Podiel komanditistu na zisku =",["(½ zisku - daň PO) × jeho SKV / Σ SKV komanditistov","½ zisku / počet komanditistov","zisk × 21 %"],0,"NALEX: (16 191 - 3 400,11) × 38,40 % = 4 911,70 €.","s. 141"],
+["v.o.s. a k.s.",1,1,"Podiel komanditistu na zisku =",["(½ zisku − daň PO) × jeho SKV / Σ SKV komanditistov","½ zisku / počet komanditistov","zisk × 21 %"],0,"NALEX: (16 191 − 3 400,11) × 38,40 % = 4 911,70 €.","s. 141"],
 ["v.o.s. a k.s.",1,1,"Podiel komplementára na zisku (OZ) =",["½ zisku / počet komplementárov (pred zdanením)","zisk × SKV","½ zisku po zdanení × SKV"],0,"NALEX: 16 191 / 3 = 5 397 €.","s. 140"],
 ["v.o.s. a k.s.",1,1,"Úrok zo splateného vkladu (v. o. s.) =",["splatený vklad × úroková sadzba","vklad × zisk","zisk × sadzba"],0,"MARINA: 8 800 × 0,06 = 528 €.","s. 133"],
-["v.o.s. a k.s.",1,1,"HV (zisk) v. o. s. =",["výnosy - (náklady + úroky zo SKV)","výnosy - náklady - daň 21 %","výnosy + úroky"],0,"MARINA: 115 060 - (78 820 + 2 116,80) = 34 123,20 €.","s. 134"],
-["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ stačí na vklady) =",["splatený vklad + (LZ - Σ vkladov) / počet spoločníkov","LZ / počet spoločníkov","LZ × vklad"],0,"Najprv vklady, zvyšok rovným dielom.","s. 135"],
-["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ nestačí na vklady) =",["LZ × vklad / Σ vkladov","LZ / počet spoločníkov","vklad - LZ"],0,"Pomer splatených vkladov.","s. 136"],
+["v.o.s. a k.s.",1,1,"HV (zisk) v. o. s. =",["výnosy − (náklady + úroky zo SKV)","výnosy − náklady − daň 21 %","výnosy + úroky"],0,"MARINA: 115 060 − (78 820 + 2 116,80) = 34 123,20 €.","s. 134"],
+["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ stačí na vklady) =",["splatený vklad + (LZ − Σ vkladov) / počet spoločníkov","LZ / počet spoločníkov","LZ × vklad"],0,"Najprv vklady, zvyšok rovným dielom.","s. 135"],
+["v.o.s. a k.s.",0,2,"Podiel na LZ v. o. s. (LZ nestačí na vklady) =",["LZ × vklad / Σ vkladov","LZ / počet spoločníkov","vklad − LZ"],0,"Pomer splatených vkladov.","s. 136"],
 ["Riziko",0,2,"Významnosť rizika pri kvantitatívnom expertnom hodnotení =",["pravdepodobnosť × intenzita dopadu","pravdepodobnosť + dopad","dopad / pravdepodobnosť"],0,"Maximum 5 × 5 = 25.","s. 60-61"],
 ["Citlivosť a stromy",0,2,"ROE (rentabilita vlastného kapitálu) =",["čistý zisk / vlastný kapitál × 100 %","čistý zisk / aktíva × 100 %","tržby / náklady"],0,"ROA = čistý zisk / aktíva × 100 %.","s. 63"],
 ["Citlivosť a stromy",0,2,"ROA (rentabilita aktív) =",["čistý zisk / aktíva × 100 %","čistý zisk / vlastný kapitál × 100 %","aktíva / pasíva"],0,"Miera zhodnotenia aktív.","s. 63"],
 ["Základné pojmy",0,3,"Nákladovosť =",["náklady / výnosy (má byť menšia ako 1)","výnosy / náklady","zisk / náklady"],0,"Prednáška 1: hospodárnosť.","prednáška 1"],
-["Základné pojmy",0,2,"Cash flow (peňažný tok) =",["príjmy - výdavky","výnosy - náklady","aktíva - pasíva"],0,"Prednáška 1: finančná rovnováha.","prednáška 1"],
+["Základné pojmy",0,2,"Cash flow (peňažný tok) =",["príjmy − výdavky","výnosy − náklady","aktíva − pasíva"],0,"Prednáška 1: finančná rovnováha.","prednáška 1"],
 ["a.s.",1,1,"Minimálna výška RF v a. s. =",["20 % ZI","10 % ZI","50 % ZI"],0,"s. r. o.: 10 % ZI; družstvo (NF): 50 % ZI.","s. 160"],
 ["Družstvo",1,1,"Minimálna výška nedeliteľného fondu družstva =",["50 % ZI","20 % ZI","10 % ZI"],0,"a. s.: 20 % ZI; s. r. o.: 10 % ZI.","s. 169"],
 ["s.r.o.",1,1,"Povinná výška RF v s. r. o. (strop povinných prídelov) =",["10 % ZI","20 % ZI","50 % ZI"],0,"Prídel 5 % ČZ ročne.","s. 152"],
@@ -849,7 +849,7 @@ const SLOVNE = [
  ["Orgány: členská schôdza (najvyšší), predstavenstvo (štatutárny), kontrolná komisia",["clensk","schodz","kontroln"]],
  ["Nedeliteľný fond: pri vzniku 10 % ZI, ročne 10 % ČZ až do 50 % ZI; nesmie sa rozdeliť medzi členov",["nedelitel","50 %","50%"]],
  ["Zisk sa delí podľa splatených členských vkladov",["splaten","vklad"]],
- ["Vyrovnací podiel pri zániku členstva (ČOI - NF - vklady < 1 rok; vklad × roky)",["vyrovnac"]]]},
+ ["Vyrovnací podiel pri zániku členstva (ČOI − NF − vklady < 1 rok; vklad × roky)",["vyrovnac"]]]},
 {t:"Ciele podniku",s:1,q:"Charakterizujte ciele podľa vecnej náplne (obsahu): uveďte aj príklady.",z:"s. 105-106; prednáška 4; písomka",b:[
  ["Ekonomické: výkonové (v naturálnych jednotkách), napr. zvýšiť výrobu o 5 000 ks",["vykonov","naturaln","ks"]],
  ["Ekonomické: finančné (štruktúra zdrojov, likvidita), napr. likvidita na úrovni 2",["financn","likvid"]],
@@ -880,7 +880,7 @@ const SLOVNE = [
 {t:"Súvaha a imanie",s:1,q:"Vysvetlite pojmy obchodný majetok, obchodné imanie, čisté obchodné imanie a vlastné imanie.",z:"s. 10, 16-17",b:[
  ["Obchodný majetok: súhrn majetkových hodnôt podnikateľa určených na podnikanie (právny pojem; = aktíva)",["obchodny majetok","aktiv","pravn"]],
  ["Obchodné imanie: obchodný majetok + záväzky (širší pojem)",["obchodne imanie","+ zavaz","sirs"]],
- ["Čisté obchodné imanie: obchodný majetok - záväzky",["ciste","- zavaz","odpocit"]],
+ ["Čisté obchodné imanie: obchodný majetok − záväzky",["ciste","- zavaz","odpocit"]],
  ["Vlastné imanie: vlastné zdroje krytia majetku (účtovný pojem), hodnotovo = ČOI",["vlastne imanie","uctovn","rovn"]],
  ["Zložky VI: ZI, kapitálové fondy, fondy zo zisku, VH minulých rokov, VH bežného obdobia",["fond","zakladne imanie"]]]},
 {t:"Riziko",s:1,q:"Charakterizujte riziká podľa vecnej náplne a uveďte príklady.",z:"s. 55, 57-59",b:[
@@ -948,7 +948,7 @@ const SLOVNE = [
  ["Zisk na rozdelenie podľa splatených vkladov (SKV)",["splaten","skv"]]]},
 {t:"Citlivosť a stromy",s:0,q:"Vysvetlite postup analýzy citlivosti.",z:"s. 63-64",b:[
  ["1. Stanovenie hodnotiaceho kritéria (zisk) a veličín, ktoré ho ovplyvňujú",["kriteri","velicin"]],
- ["2. Matematické vyjadrenie závislosti: Z = Cj × Q - (FN + VNj × Q)",["cj","vnj","fn"]],
+ ["2. Matematické vyjadrenie závislosti: Z = Cj × Q − (FN + VNj × Q)",["cj","vnj","fn"]],
  ["3. Výpočet kritéria pri pôvodných (najpravdepodobnejších) hodnotách",["povodn","pravdepodob"]],
  ["4. Zmena vždy len jednej veličiny o rovnaké % v nepriaznivom smere a nový výpočet zisku",["jednej","%"]],
  ["5. Vyhodnotenie: zoradenie faktorov podľa poklesu zisku, najvýznamnejšie rizikové faktory",["poradi","zorad","najvyznam","pokles"]]]},
@@ -956,7 +956,7 @@ const SLOVNE = [
  ["Grafické znázornenie rozhodovacieho problému: rozhodnutia a náhodné udalosti chronologicky (zľava doprava)",["grafick","chronolog","zlava"]],
  ["Štvorec = rozhodovací uzol, krúžok = náhodný uzol",["stvorec","kruzok","uzol"]],
  ["Pravdepodobnosti budúcich situácií (súčet = 1)",["pravdepodob"]],
- ["Očakávaná hodnota = vážený priemer (Σ p × hodnota) - náklady variantu",["vazen","priemer","ocakavan"]],
+ ["Očakávaná hodnota = vážený priemer (Σ p × hodnota) − náklady variantu",["vazen","priemer","ocakavan"]],
  ["Vyberie sa variant s najvyššou očakávanou hodnotou kritéria",["najvyss","vyber"]]]},
 {t:"Podnikateľ, manažér, líder",s:0,q:"Porovnajte manažéra a lídra.",z:"s. 37-42",b:[
  ["Manažér preberá zodpovednosť za riadenie a výsledky; líder ju prenecháva iným",["zodpovednost"]],
@@ -997,7 +997,7 @@ function zamiesaj(pole) {
 }
 function naStovky(x, krok = 100) { return Math.round(x / krok) * krok; }
 const NUMF = new Intl.NumberFormat("sk-SK", { maximumFractionDigits: 2 });
-function fmt(x) { if (Object.is(x, -0) || Math.abs(x) < 0.005) x = 0; return NUMF.format(x).replace(/-/g, "-").replace(/^-/, "-"); }
+function fmt(x) { if (Object.is(x, -0) || Math.abs(x) < 0.005) x = 0; return NUMF.format(x).replace(/−/g, "−").replace(/^-/, "−"); }
 const eur = (x) => fmt(x) + " €";
 const pc = (x) => fmt(x) + " %";
 function parseNum(s) {
@@ -1108,13 +1108,13 @@ function genSuvaha() {
 <li>Obežný majetok = zásoby + DP + KP + finančné účty = ${fmt(zas)} + ${fmt(dpo)} + ${fmt(kpo)} + ${fmt(fu)} = <b>${eur(OM)}</b></li>
 <li>Spolu aktíva = ${fmt(NM)} + ${fmt(OM)} = <b>${eur(A)}</b>; bilančná rovnosť → spolu pasíva = <b>${eur(A)}</b></li>
 ${variantF
-  ? `<li>VH bežného obdobia = VI - ZI - kapitálové fondy - fondy zo zisku - VH minulých rokov = ${fmt(VI)} - ${fmt(zi)} - ${fmt(kf)} - ${fmt(fz)} - ${fmt(vhm)} = <b>${eur(vhb)}</b> ${vhb < 0 ? "(strata: preto záporné)" : "(zisk)"}</li>`
+  ? `<li>VH bežného obdobia = VI − ZI − kapitálové fondy − fondy zo zisku − VH minulých rokov = ${fmt(VI)} − ${fmt(zi)} − ${fmt(kf)} − ${fmt(fz)} − ${fmt(vhm)} = <b>${eur(vhb)}</b> ${vhb < 0 ? "(strata: preto záporné)" : "(zisk)"}</li>`
   : `<li>Vlastné imanie = ZI + KF + fondy zo zisku + VH min. rokov + VH bežného obdobia = ${fmt(zi)} + ${fmt(kf)} + ${fmt(fz)} + ${fmt(vhm)} + (${fmt(vhb)}) = <b>${eur(VI)}</b></li>`}
-<li>Záväzky = pasíva - vlastné imanie = ${fmt(A)} - ${fmt(VI)} = <b>${eur(Z)}</b></li>
-<li>Bankové úvery = záväzky - krátkodobé - dlhodobé = ${fmt(Z)} - ${fmt(kz)} - ${fmt(dz)} = <b>${eur(bu)}</b></li>
+<li>Záväzky = pasíva − vlastné imanie = ${fmt(A)} − ${fmt(VI)} = <b>${eur(Z)}</b></li>
+<li>Bankové úvery = záväzky − krátkodobé − dlhodobé = ${fmt(Z)} − ${fmt(kz)} − ${fmt(dz)} = <b>${eur(bu)}</b></li>
 <li>Obchodný majetok = súčet všetkých aktív = <b>${eur(A)}</b></li>
 <li>Obchodné imanie = obchodný majetok + záväzky = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b></li>
-<li>Čisté obchodné imanie = obchodný majetok - záväzky = ${fmt(A)} - ${fmt(Z)} = <b>${eur(A - Z)}</b> (= vlastné imanie)</li></ol>`;
+<li>Čisté obchodné imanie = obchodný majetok − záväzky = ${fmt(A)} − ${fmt(Z)} = <b>${eur(A - Z)}</b> (= vlastné imanie)</li></ol>`;
     t.zdroj = "praktikum s. 16-19 (GREGOR, HANYCH, JARMILA); písomka ZS2025 C, F";
     return t;
   }
@@ -1176,12 +1176,12 @@ function genKapitalizacia() {
       ulohy([["Obchodné imanie (€)", "OI"], ["Čisté obchodné imanie (€)", "COI"], ["Základné imanie po kapitalizácii (€)", "ZIPO"], ["Vlastné imanie po kapitalizácii (€)", "VIPO"], ["Záväzky po kapitalizácii (€)", "ZPO"], [`Výška obchodného podielu ${veritel} (%)`, "POD"], [`Účtovná hodnota obchodného podielu ${veritel} (€)`, "HOD"]]);
     t.postup = `<ol>
 <li>Neobežný majetok = ${fmt(stavby)} + ${fmt(stroje)} + ${fmt(sw)} = <b>${eur(NM)}</b></li>
-<li>Finančné účty = obežný majetok - zásoby${pohl ? " - pohľadávky" : ""} = ${fmt(OM)} - ${fmt(zas)}${pohl ? " - " + fmt(pohl) : ""} = <b>${eur(fu)}</b></li>
+<li>Finančné účty = obežný majetok − zásoby${pohl ? " − pohľadávky" : ""} = ${fmt(OM)} − ${fmt(zas)}${pohl ? " − " + fmt(pohl) : ""} = <b>${eur(fu)}</b></li>
 <li>Spolu aktíva = ${fmt(NM)} + ${fmt(OM)} = <b>${eur(A)}</b> = spolu pasíva</li>
-<li>VH bežného obdobia = VI - ZI - RF = ${fmt(VI)} - ${fmt(zi)} - ${fmt(rf)} = <b>${eur(vhb)}</b></li>
-<li>Záväzky = pasíva - VI = ${fmt(A)} - ${fmt(VI)} = <b>${eur(Z)}</b>; ostatné zložky záväzkov = ${fmt(Z)} - ${fmt(L)} (pôžička) = <b>${eur(ost)}</b></li>
-<li>Obchodné imanie = OM + Z = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b>; čisté obchodné imanie = ${fmt(A)} - ${fmt(Z)} = <b>${eur(A - Z)}</b></li>
-<li>Kapitalizácia: pohľadávka sa stane nepeňažným vkladom do ZI. ZI = ${fmt(zi)} + ${fmt(L)} = <b>${eur(ZIpo)}</b>; VI = ${fmt(VI)} + ${fmt(L)} = <b>${eur(VIpo)}</b>; záväzky klesnú na ${fmt(Z)} - ${fmt(L)} = <b>${eur(Zpo)}</b> (štruktúra záväzkov sa zmení: pôžička zanikne).</li>
+<li>VH bežného obdobia = VI − ZI − RF = ${fmt(VI)} − ${fmt(zi)} − ${fmt(rf)} = <b>${eur(vhb)}</b></li>
+<li>Záväzky = pasíva − VI = ${fmt(A)} − ${fmt(VI)} = <b>${eur(Z)}</b>; ostatné zložky záväzkov = ${fmt(Z)} − ${fmt(L)} (pôžička) = <b>${eur(ost)}</b></li>
+<li>Obchodné imanie = OM + Z = ${fmt(A)} + ${fmt(Z)} = <b>${eur(A + Z)}</b>; čisté obchodné imanie = ${fmt(A)} − ${fmt(Z)} = <b>${eur(A - Z)}</b></li>
+<li>Kapitalizácia: pohľadávka sa stane nepeňažným vkladom do ZI. ZI = ${fmt(zi)} + ${fmt(L)} = <b>${eur(ZIpo)}</b>; VI = ${fmt(VI)} + ${fmt(L)} = <b>${eur(VIpo)}</b>; záväzky klesnú na ${fmt(Z)} − ${fmt(L)} = <b>${eur(Zpo)}</b> (štruktúra záväzkov sa zmení: pôžička zanikne).</li>
 <li>Výška obchodného podielu = vklad / nové ZI × 100 = ${fmt(L)} / ${fmt(ZIpo)} × 100 = <b>${pc(podiel)}</b></li>
 <li>Účtovná hodnota podielu = výška podielu × VI po kapitalizácii = ${pc(podiel)} × ${fmt(VIpo)} = <b>${eur(hodnota)}</b> (výška podielu je %, hodnota je €)</li></ol>`;
     t.zdroj = "praktikum s. 131-132 (KALIA/ALESKO, FRIXA); písomka ZS2025 G (KATA/NANI)";
@@ -1242,13 +1242,13 @@ function genDruzstvo() {
       ulohy([["Vlastné imanie = čisté obchodné imanie v roku XY (€)", "VI"], ["Základ pre výpočet vyrovnacieho podielu (€)", "ZAK"], ["Σ (splatený vklad × ukončené roky členstva)", "SUM"]]) +
       tabulka(["Člen", "Podiel na zisku 2025 (€)", "Vyrovnací podiel v roku XY (€)"], kto.map((k, i) => [k, { f: "P" + i }, { f: "V" + i }]));
     t.postup = `<ol>
-<li>Zisk pred zdanením = výnosy - náklady = ${fmt(V)} - ${fmt(N)} = <b>${eur(zisk)}</b></li>
+<li>Zisk pred zdanením = výnosy − náklady = ${fmt(V)} − ${fmt(N)} = <b>${eur(zisk)}</b></li>
 <li>Daň = ${fmt(zisk)} × ${fmt(t21 * 100)} % = <b>${eur(dan)}</b> (výnosy ${V > 100000 ? "nad" : "do"} 100 000 €) → čistý zisk = <b>${eur(CZ)}</b></li>
 <li>Nedeliteľný fond (pri družstve namiesto rezervného fondu) = 10 % ČZ = <b>${eur(NF)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(NF)} - ${fmt(odm)} (odmeny) - ${fmt(fond)} (fondy) = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(NF)} − ${fmt(odm)} (odmeny) − ${fmt(fond)} (fondy) = <b>${eur(ZnR)}</b></li>
 <li>Delí sa podľa splatených členských vkladov (Σ = ${eur(sv)}): ${kto.map((k, i) => `${k}: ${fmt(ZnR)} × ${fmt(vk[i])} / ${fmt(sv)} = <b>${eur(podiely[i])}</b>`).join("; ")}</li>
-<li>VI = Σ vkladov + NF + nerozdelený zisk ${vhb2 < 0 ? "- strata" : "+ zisk"} = ${fmt(sv)} + ${fmt(nf2)} + ${fmt(nz)} ${vhb2 < 0 ? "- " + fmt(-vhb2) : "+ " + fmt(vhb2)} = <b>${eur(VI)}</b> (= ČOI)</li>
-<li>Základ = ČOI - NF - vklady členov s členstvom < 1 rok = ${fmt(VI)} - ${fmt(nf2)} - ${fmt(vk[kratky])} (${kto[kratky]}) = <b>${eur(zaklad)}</b></li>
+<li>VI = Σ vkladov + NF + nerozdelený zisk ${vhb2 < 0 ? "− strata" : "+ zisk"} = ${fmt(sv)} + ${fmt(nf2)} + ${fmt(nz)} ${vhb2 < 0 ? "− " + fmt(-vhb2) : "+ " + fmt(vhb2)} = <b>${eur(VI)}</b> (= ČOI)</li>
+<li>Základ = ČOI − NF − vklady členov s členstvom < 1 rok = ${fmt(VI)} − ${fmt(nf2)} − ${fmt(vk[kratky])} (${kto[kratky]}) = <b>${eur(zaklad)}</b></li>
 <li>Σ(vklad × ukončené roky) = ${kto.map((k, i) => (i === kratky ? null : `${fmt(vk[i])} × ${clen[i].r}`)).filter(Boolean).join(" + ")} = <b>${fmt(SUM)}</b> (rátajú sa len celé roky)</li>
 <li>VP = základ × (vklad × roky) / Σ: ${kto.map((k, i) => (i === kratky ? `${k}: <b>0</b> (členstvo < 1 rok: nemá nárok)` : `${k}: ${fmt(zaklad)} × ${fmt(vk[i] * clen[i].r)} / ${fmt(SUM)} = <b>${eur(vp[i])}</b>`)).join("; ")}</li></ol>`;
     t.zdroj = "praktikum s. 167-179 (POPCORN, PŠENO); písomka ZS2025 C, F (MONDEO)";
@@ -1323,14 +1323,14 @@ function genAkciova() {
       ]);
     t.postup = `<ol>
 <li>${danePocet ? `Počet akcií = ZI / MH = ${fmt(ZI)} / ${fmt(MH)} = <b>${fmt(N)} ks</b>` : `ZI = počet akcií × MH = ${fmt(N)} × ${fmt(MH)} = <b>${eur(ZI)}</b>`}; prioritné = ${fmt(N)} × ${pPA} % = <b>${fmt(nPA)} ks</b>; kmeňové = <b>${fmt(nKA)} ks</b></li>
-<li>Zisk pred zdanením = ${fmt(V)} - ${fmt(Nk)} = ${eur(HZ)}; daň ${fmt(tx * 100)} % = ${eur(dan)}; čistý zisk = <b>${eur(CZ)}</b></li>
+<li>Zisk pred zdanením = ${fmt(V)} − ${fmt(Nk)} = ${eur(HZ)}; daň ${fmt(tx * 100)} % = ${eur(dan)}; čistý zisk = <b>${eur(CZ)}</b></li>
 <li>Prídel do RF = ${q} % × ${fmt(CZ)} = <b>${eur(RFp)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(RFp)} - ${fmt(tant)} - ${fmt(inv)}${fond ? " - " + fmt(fond) : ""} = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(RFp)} − ${fmt(tant)} − ${fmt(inv)}${fond ? " − " + fmt(fond) : ""} = <b>${eur(ZnR)}</b></li>
 <li>Dividenda PA = ${fmt(MH)} × ${dPAp} % = <b>${eur(dPA1)}</b>/akcia; spolu × ${fmt(nPA)} ks = <b>${eur(dPAs)}</b></li>
-<li>Na kmeňové akcie = ${fmt(ZnR)} - ${fmt(dPAs)} = <b>${eur(dKAs)}</b>; na 1 KA = ${fmt(dKAs)} / ${fmt(nKA)} = <b>${eur(dKA1)}</b> (${pc(r2((dKA1 / MH) * 100))} z MH)</li>
+<li>Na kmeňové akcie = ${fmt(ZnR)} − ${fmt(dPAs)} = <b>${eur(dKAs)}</b>; na 1 KA = ${fmt(dKAs)} / ${fmt(nKA)} = <b>${eur(dKA1)}</b> (${pc(r2((dKA1 / MH) * 100))} z MH)</li>
 <li>Kurz = dividenda na akciu / úroková miera: PA = ${fmt(dPA1)} / ${fmt(ir / 100)} = <b>${eur(kPA)}</b>; KA = ${fmt(dKA1)} / ${fmt(ir / 100)} = <b>${eur(kKA)}</b></li>
 <li>RF pri vzniku = 10 % ZI = ${eur(RFv)}; po roku 2025 = ${fmt(RFv)} + ${fmt(RFp)} = <b>${eur(RF1)}</b></li>
-<li>Minimum podľa OZ = 20 % ZI = <b>${eur(RFmin)}</b>; chýba ešte ${fmt(RFmin)} - ${fmt(RF1)} = <b>${eur(dopl)}</b></li></ol>`;
+<li>Minimum podľa OZ = 20 % ZI = <b>${eur(RFmin)}</b>; chýba ešte ${fmt(RFmin)} − ${fmt(RF1)} = <b>${eur(dopl)}</b></li></ol>`;
     t.zdroj = "praktikum s. 159-166 (TRADE, INVEST, JANEKO); písomka (ALICA, a. s.)";
     return t;
   }
@@ -1355,8 +1355,8 @@ function genCitlivost() {
       Z0 = Cj * Q - (FN + VNj * Q);
       const zisk = (q, c, v, f) => c * q - (f + v * q);
       faktory = [
-        { n: "Q (ks)", j: "ks", v: Q, nv: r2(Q * (1 - k)), z: zisk(Q * (1 - k), Cj, VNj, FN), smer: "-" },
-        { n: "Cj (€/ks)", j: "€", v: Cj, nv: r2(Cj * (1 - k)), z: zisk(Q, Cj * (1 - k), VNj, FN), smer: "-" },
+        { n: "Q (ks)", j: "ks", v: Q, nv: r2(Q * (1 - k)), z: zisk(Q * (1 - k), Cj, VNj, FN), smer: "−" },
+        { n: "Cj (€/ks)", j: "€", v: Cj, nv: r2(Cj * (1 - k)), z: zisk(Q, Cj * (1 - k), VNj, FN), smer: "−" },
         { n: "VNj (€/ks)", j: "€", v: VNj, nv: r2(VNj * (1 + k)), z: zisk(Q, Cj, VNj * (1 + k), FN), smer: "+" },
         { n: "FN (€)", j: "€", v: FN, nv: r2(FN * (1 + k)), z: zisk(Q, Cj, VNj, FN * (1 + k)), smer: "+" },
       ];
@@ -1369,8 +1369,8 @@ function genCitlivost() {
       if (Z0 <= 0) continue;
       const z = (o) => { const x = Object.assign({ Q, Cj, mat, mz, ost, VR, SR }, o); return x.Cj * x.Q - ((x.mat + x.mz + x.ost) * x.Q + x.VR + x.SR); };
       faktory = [
-        { n: "Cj (€/ks)", v: Cj, nv: r2(Cj * (1 - k)), z: z({ Cj: Cj * (1 - k) }), smer: "-" },
-        { n: "Q (ks)", v: Q, nv: r2(Q * (1 - k)), z: z({ Q: Q * (1 - k) }), smer: "-" },
+        { n: "Cj (€/ks)", v: Cj, nv: r2(Cj * (1 - k)), z: z({ Cj: Cj * (1 - k) }), smer: "−" },
+        { n: "Q (ks)", v: Q, nv: r2(Q * (1 - k)), z: z({ Q: Q * (1 - k) }), smer: "−" },
         { n: "MatNj (€/ks)", v: mat, nv: r2(mat * (1 + k)), z: z({ mat: mat * (1 + k) }), smer: "+" },
         { n: "MzNj (€/ks)", v: mz, nv: r2(mz * (1 + k)), z: z({ mz: mz * (1 + k) }), smer: "+" },
         { n: "OstNj (€/ks)", v: ost, nv: r2(ost * (1 + k)), z: z({ ost: ost * (1 + k) }), smer: "+" },
@@ -1397,7 +1397,7 @@ function genCitlivost() {
       pole(t, "R" + i, f.rel, "pct", "Relatívny pokles %: " + f.n);
       pole(t, "O" + i, f.por, "presne", "Poradie: " + f.n);
     });
-    const vzorec = detail ? "Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]" : "Z = Cj × Q - (FN + VNj × Q)";
+    const vzorec = detail ? "Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]" : "Z = Cj × Q − (FN + VNj × Q)";
     t.html = `<p>Spoločnosť <b>${firma}</b> chce zistiť, aký dopad na výsledok hospodárenia (zisk) by mali zmeny uvedených faktorov o <b>±${p} %</b> a zmena ktorého faktora by ho ovplyvnila najviac. Každý faktor meň v nepriaznivom smere (cena a množstvo klesajú, náklady rastú), vždy len jeden.</p>
 <p class="hint">${vzorec}</p>` +
       tabulka(["Faktor rizika", "Pravdepodobná hodnota", `±${p} %`, "Zisk po zmene (€)", "Absolútna zmena (€)", "Zmena v %", "Poradie"],
@@ -1405,7 +1405,7 @@ function genCitlivost() {
       `<p class="hint">Absolútna zmena = pokles zisku (kladné číslo). Poradie: 1 = najvýznamnejší faktor.</p>`;
     t.postup = `<ol>
 <li>Pôvodný zisk: ${vzorec} = <b>${eur(Z0)}</b></li>
-${faktory.map((f) => `<li>${f.n}: ${fmt(f.v)} ${f.smer} ${p} % = ${fmt(f.nv)} → zisk = ${eur(f.z)}; pokles = ${fmt(Z0)} - ${fmt(f.z)} = <b>${eur(f.abs)}</b>; relatívne ${fmt(f.abs)} / ${fmt(Z0)} × 100 = <b>${pc(f.rel)}</b></li>`).join("\n")}
+${faktory.map((f) => `<li>${f.n}: ${fmt(f.v)} ${f.smer} ${p} % = ${fmt(f.nv)} → zisk = ${eur(f.z)}; pokles = ${fmt(Z0)} − ${fmt(f.z)} = <b>${eur(f.abs)}</b>; relatívne ${fmt(f.abs)} / ${fmt(Z0)} × 100 = <b>${pc(f.rel)}</b></li>`).join("\n")}
 <li>Poradie (od najväčšieho poklesu): ${zor.map((f, i) => `${i + 1}. ${f.n}`).join(", ")} → najvýznamnejší rizikový faktor je <b>${zor[0].n}</b>.</li></ol>`;
     t.zdroj = "praktikum s. 63-67 (DAMELA, POMA, RUMINA); písomka ZS2025 G";
     return t;
@@ -1457,9 +1457,9 @@ function genSro() {
       ulohy([["Zisk pred zdanením (€)", "HZ"], ["Daň z príjmov (€)", "DAN"], ["Čistý zisk (€)", "CZ"], ["Prídel do rezervného fondu (€)", "RF"], ["Zisk na rozdelenie (€)", "ZNR"], ["Súčet splatených vkladov Σ SKV (€)", "SSKV"]]) +
       tabulka(["Spoločník", "Podiel na zisku (€)"], kto.map((k, i) => [k, { f: "P" + i }]));
     t.postup = `<ol>
-<li>Zisk pred zdanením = ${fmt(V)} - ${fmt(Nk)} = <b>${eur(HZ)}</b>; výnosy ${V > 100000 ? "nad" : "do"} 100 000 € → daň ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; ČZ = <b>${eur(CZ)}</b></li>
+<li>Zisk pred zdanením = ${fmt(V)} − ${fmt(Nk)} = <b>${eur(HZ)}</b>; výnosy ${V > 100000 ? "nad" : "do"} 100 000 € → daň ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; ČZ = <b>${eur(CZ)}</b></li>
 <li>RF: 5 % ČZ = ${eur(r2(CZ * 0.05))}, ale RF smie dosiahnuť najviac 10 % ZI = ${eur(r2(ZI * 0.1))}${RF0 ? ` (už je v ňom ${eur(RF0)}, ostáva ${eur(strop)})` : " (v prvom ziskovom roku max. 10 % ZI)"} → prídel = <b>${eur(RF)}</b></li>
-<li>Zisk na rozdelenie = ${fmt(CZ)} - ${fmt(RF)}${fak ? " - " + fmt(fak) : ""}${inv ? " - " + fmt(inv) : ""}${odm ? " - " + fmt(odm) : ""} = <b>${eur(ZnR)}</b></li>
+<li>Zisk na rozdelenie = ${fmt(CZ)} − ${fmt(RF)}${fak ? " − " + fmt(fak) : ""}${inv ? " − " + fmt(inv) : ""}${odm ? " − " + fmt(odm) : ""} = <b>${eur(ZnR)}</b></li>
 <li>SKV ${kto[ciastocny]} = ${fmt(vk[ciastocny])} × ${pctS} % = ${eur(skv[ciastocny])}; Σ SKV = <b>${eur(sskv)}</b></li>
 <li>Podiely podľa SKV: ${kto.map((k, i) => `${k}: ${fmt(ZnR)} × ${fmt(skv[i])} / ${fmt(sskv)} = <b>${eur(pz[i])}</b>`).join("; ")}</li></ol>`;
     t.zdroj = "praktikum s. 151-158 (AXA, ANITA, PRIMA)";
@@ -1507,7 +1507,7 @@ function genVos() {
       tabulka(["Spoločník", "Úrok zo SKV (€)", "Podiel na zisku (€)", "Podiel na LZ (€)"], kto.map((k, i) => [k, { f: "U" + i }, { f: "P" + i }, { f: "L" + i }]));
     t.postup = `<ol>
 <li>SKV: ${kto.map((k, i) => `${k} ${fmt(skv[i])}`).join(", ")}; úrok = SKV × ${u} %: ${kto.map((k, i) => `${fmt(ur[i])}`).join(" + ")} = <b>${eur(U)}</b></li>
-<li>HV = výnosy - (náklady + úroky) = ${fmt(V)} - (${fmt(Nb)} + ${fmt(U)}) = <b>${eur(HV)}</b> (v. o. s. zisk nezdaňuje: zdaňujú ho spoločníci)</li>
+<li>HV = výnosy − (náklady + úroky) = ${fmt(V)} − (${fmt(Nb)} + ${fmt(U)}) = <b>${eur(HV)}</b> (v. o. s. zisk nezdaňuje: zdaňujú ho spoločníci)</li>
 <li>${podlaSKV ? `Podiel podľa SKV (Σ ${eur(sskv)}): ${kto.map((k, i) => `${k} = ${fmt(HV)} × ${fmt(skv[i])} / ${fmt(sskv)} = <b>${eur(pz[i])}</b>`).join("; ")}` : `Podľa OZ rovným dielom: ${fmt(HV)} / ${n} = <b>${eur(pz[0])}</b> každý`}</li>
 <li>${stacie ? `LZ ${eur(LZ)} ≥ vklady ${eur(sv)} → najprv vrátenie vkladov, zvyšok ${fmt(LZ - sv)} / ${n} = ${eur(r2((LZ - sv) / n))} každému: ${kto.map((k, i) => `${k} ${fmt(vk[i])} + ${fmt(r2((LZ - sv) / n))} = <b>${eur(plz[i])}</b>`).join("; ")}` : `LZ ${eur(LZ)} nestačí na vrátenie vkladov (${eur(sv)}) → delí sa v pomere vkladov: ${kto.map((k, i) => `${k} = ${fmt(LZ)} × ${fmt(vk[i])} / ${fmt(sv)} = <b>${eur(plz[i])}</b>`).join("; ")}`}</li></ol>`;
     t.zdroj = "praktikum s. 132-138 (MARINA, OLYMPIA, KONZULT)";
@@ -1564,7 +1564,7 @@ function genKs() {
       ulohy([["Zisk spoločnosti (€)", "HZ"], ["Časť zisku pre každú skupinu (€)", "POL"], ["Daň z časti komanditistov (€)", "DAN"], ["Časť komanditistov po zdanení (€)", "POZD"]]) +
       tabulka(["Spoločník", "Podiel na zisku (€)", "Podiel na LZ (€)"], kom.map((k, i) => [k + " (kompl.)", { f: "K" + i }, { f: "KL" + i }]).concat(kmd.map((k, i) => [k + " (komand.)", { f: "M" + i }, { f: "ML" + i }])));
     t.postup = `<ol>
-<li>Zisk = ${fmt(V)} - ${fmt(Nk)} = <b>${eur(HZ)}</b>; podľa OZ 50 : 50 → každá skupina <b>${eur(pol)}</b></li>
+<li>Zisk = ${fmt(V)} − ${fmt(Nk)} = <b>${eur(HZ)}</b>; podľa OZ 50 : 50 → každá skupina <b>${eur(pol)}</b></li>
 <li>Komplementári: pred zdanením, rovným dielom: ${fmt(pol)} / ${nk} = <b>${eur(kPZ)}</b> (zdaní každý sám)</li>
 <li>Komanditisti: daň PO ${fmt(tx * 100)} % = <b>${eur(dan)}</b>; po zdanení <b>${eur(poZd)}</b>; podľa SKV (Σ ${eur(svm)}): ${kmd.map((k, i) => `${k} = ${fmt(poZd)} × ${fmt(vm[i])} / ${fmt(svm)} = <b>${eur(mPZ[i])}</b>`).join("; ")}</li>
 ${pctK < 100 ? `<li>Pozn.: SKV komplementárov (${pctK} %) pri delení podľa OZ nehrá rolu: delia sa rovným dielom.</li>` : ""}
@@ -1598,12 +1598,12 @@ function genStrom() {
       vyber(t, "BEST", best, alt, "Najlepší variant");
       t.html = `<p>Spoločnosť <b>${firma}, a. s.</b> sa rozhoduje, či zmodernizuje súčasnú obalovú linku, alebo kúpi novú od dodávateľa ALFA alebo BETA. Náklady sú prepočítané na mesačnú prevádzku.</p>` +
         tabulka(["Variant", "Náklady (€)", "P(vysoký dopyt)", "P(nízky dopyt)", "Tržby: vysoký dopyt (€)", "Tržby: nízky dopyt (€)"], alt.map((a, i) => [a, c[i], fmt(p[i]), fmt(r2(1 - p[i])), tr[i][0], tr[i][1]])) +
-        `<p><b>Úloha:</b> Pomocou rozhodovacieho stromu určte, pre ktorý variant sa má podnik rozhodnúť. Kritérium = očakávané tržby (vážený priemer) - náklady.</p>` +
-        tabulka(["Variant", "Očakávané tržby (€)", "Očakávaný efekt = tržby - náklady (€)"], alt.map((a, i) => [a, { f: "T" + i }, { f: "E" + i }])) +
+        `<p><b>Úloha:</b> Pomocou rozhodovacieho stromu určte, pre ktorý variant sa má podnik rozhodnúť. Kritérium = očakávané tržby (vážený priemer) − náklady.</p>` +
+        tabulka(["Variant", "Očakávané tržby (€)", "Očakávaný efekt = tržby − náklady (€)"], alt.map((a, i) => [a, { f: "T" + i }, { f: "E" + i }])) +
         ulohy([["Najlepší variant", "BEST"]]);
       t.postup = `<ol>
 <li>Rozhodovací uzol (štvorec) = voľba variantu; z každého variantu vedie náhodný uzol (krúžok) s vysokým a nízkym dopytom.</li>
-${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p[i]))} × ${fmt(tr[i][1])} = ${eur(ocT[i])}; - ${fmt(c[i])} = <b>${eur(ev[i])}</b></li>`).join("\n")}
+${alt.map((a, i) => `<li>${a}: ${fmt(p[i])} × ${fmt(tr[i][0])} + ${fmt(r2(1 - p[i]))} × ${fmt(tr[i][1])} = ${eur(ocT[i])}; − ${fmt(c[i])} = <b>${eur(ev[i])}</b></li>`).join("\n")}
 <li>Najvyšší očakávaný efekt má <b>${best}</b>.</li></ol>`;
     } else {
       const ps = pick([[0.2, 0.5, 0.3], [0.3, 0.5, 0.2], [0.25, 0.5, 0.25], [0.3, 0.4, 0.3], [0.2, 0.6, 0.2], [0.1, 0.6, 0.3]]);
@@ -1660,18 +1660,18 @@ function abcMoznosti(spravna, zle, f = eur) {
 const MINI = [
   { id: "M-vi", tema: "Súvaha a imanie", gen() {
     const A = ri(80, 400) * 1000, Z = ri(20, Math.floor(A / 1000) - 10) * 1000;
-    return { q: `Aktíva = ${eur(A)}, záväzky = ${eur(Z)}. Vlastné imanie = ?`, ...abcMoznosti(A - Z, [A + Z, Z]), v: `VI = A - Z = ${fmt(A)} - ${fmt(Z)} = ${eur(A - Z)}.`, z: "s. 12" }; } },
+    return { q: `Aktíva = ${eur(A)}, záväzky = ${eur(Z)}. Vlastné imanie = ?`, ...abcMoznosti(A - Z, [A + Z, Z]), v: `VI = A − Z = ${fmt(A)} − ${fmt(Z)} = ${eur(A - Z)}.`, z: "s. 12" }; } },
   { id: "M-oi", tema: "Súvaha a imanie", gen() {
     const OM = ri(80, 400) * 1000, Z = ri(20, Math.floor(OM / 1000) - 10) * 1000;
     return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Obchodné imanie = ?`, ...abcMoznosti(OM + Z, [OM - Z, OM]), v: `OI = OM + Z = ${eur(OM + Z)} (ČOI by bolo ${eur(OM - Z)}).`, z: "s. 17" }; } },
   { id: "M-coi", tema: "Súvaha a imanie", gen() {
     const OM = ri(80, 400) * 1000, Z = ri(20, Math.floor(OM / 1000) - 10) * 1000;
-    return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Čisté obchodné imanie = ?`, ...abcMoznosti(OM - Z, [OM + Z, Z]), v: `ČOI = OM - Z = ${eur(OM - Z)} (= vlastné imanie).`, z: "s. 17" }; } },
+    return { q: `Obchodný majetok = ${eur(OM)}, záväzky = ${eur(Z)}. Čisté obchodné imanie = ?`, ...abcMoznosti(OM - Z, [OM + Z, Z]), v: `ČOI = OM − Z = ${eur(OM - Z)} (= vlastné imanie).`, z: "s. 17" }; } },
   { id: "M-vhb", tema: "Súvaha a imanie", gen() {
     const zi = ri(5, 60, 5) * 1000, kf = ri(0, 8) * 500, fz = ri(1, 8) * 500, vhm = ri(0, 25) * 1000, vhb = (Math.random() < 0.6 ? -1 : 1) * ri(2, 15) * 1000;
     const VI = zi + kf + fz + vhm + vhb;
     if (VI <= 0) return MINI[3].gen();
-    return { q: `VI = ${eur(VI)}, ZI = ${eur(zi)}, kapitálové fondy = ${eur(kf)}, fondy zo zisku = ${eur(fz)}, VH minulých rokov = ${eur(vhm)}. VH bežného obdobia = ?`, ...abcMoznosti(vhb, [-vhb, VI - zi]), v: `VH bežného = VI - ZI - KF - FZ - VH min. rokov = ${eur(vhb)}${vhb < 0 ? " (strata)" : ""}.`, z: "s. 17" }; } },
+    return { q: `VI = ${eur(VI)}, ZI = ${eur(zi)}, kapitálové fondy = ${eur(kf)}, fondy zo zisku = ${eur(fz)}, VH minulých rokov = ${eur(vhm)}. VH bežného obdobia = ?`, ...abcMoznosti(vhb, [-vhb, VI - zi]), v: `VH bežného = VI − ZI − KF − FZ − VH min. rokov = ${eur(vhb)}${vhb < 0 ? " (strata)" : ""}.`, z: "s. 17" }; } },
   { id: "M-cz", tema: "s.r.o.", gen() {
     const V = pick([ri(60, 100) * 1000, ri(120, 500) * 1000]), HZ = ri(10, Math.min(90, Math.floor(V / 1000) - 5)) * 1000, tx = sadzbaPO(V);
     const CZ = r2(HZ * (1 - tx)), ina = tx === 0.21 ? danovaSadzbaMala() : 0.21;
@@ -1689,11 +1689,11 @@ const MINI = [
   { id: "M-zisk", tema: "Citlivosť a stromy", gen() {
     const Q = ri(5, 50) * 1000, Cj = pick([8, 10, 12, 15, 20]), VNj = Math.round(Cj * rnd(0.4, 0.6)), FN = Math.round(((Cj - VNj) * Q * rnd(0.3, 0.6)) / 1000) * 1000;
     const Z = Cj * Q - (FN + VNj * Q);
-    return { q: `Q = ${fmt(Q)} ks, Cj = ${eur(Cj)}, VNj = ${eur(VNj)}, FN = ${eur(FN)}. Zisk = ?`, ...abcMoznosti(Z, [Cj * Q - FN, (Cj - VNj) * Q]), v: `Z = Cj × Q - (FN + VNj × Q) = ${fmt(Cj * Q)} - (${fmt(FN)} + ${fmt(VNj * Q)}) = ${eur(Z)}.`, z: "s. 63" }; } },
+    return { q: `Q = ${fmt(Q)} ks, Cj = ${eur(Cj)}, VNj = ${eur(VNj)}, FN = ${eur(FN)}. Zisk = ?`, ...abcMoznosti(Z, [Cj * Q - FN, (Cj - VNj) * Q]), v: `Z = Cj × Q − (FN + VNj × Q) = ${fmt(Cj * Q)} − (${fmt(FN)} + ${fmt(VNj * Q)}) = ${eur(Z)}.`, z: "s. 63" }; } },
   { id: "M-ev", tema: "Citlivosť a stromy", gen() {
     const p = pick([0.3, 0.4, 0.5, 0.6, 0.7, 0.8]), Th = ri(30, 60) * 10000, Tl = ri(10, 25) * 10000, c = ri(5, 20) * 10000;
     const ev = r2(p * Th + (1 - p) * Tl - c);
-    return { q: `P(vysoký dopyt) = ${fmt(p)}, tržby: vysoký ${eur(Th)}, nízky ${eur(Tl)}; náklady variantu ${eur(c)}. Očakávaný efekt = ?`, ...abcMoznosti(ev, [r2(p * Th + (1 - p) * Tl), r2((1 - p) * Th + p * Tl - c)]), v: `${fmt(p)} × ${fmt(Th)} + ${fmt(r2(1 - p))} × ${fmt(Tl)} - ${fmt(c)} = ${eur(ev)}.`, z: "s. 69" }; } },
+    return { q: `P(vysoký dopyt) = ${fmt(p)}, tržby: vysoký ${eur(Th)}, nízky ${eur(Tl)}; náklady variantu ${eur(c)}. Očakávaný efekt = ?`, ...abcMoznosti(ev, [r2(p * Th + (1 - p) * Tl), r2((1 - p) * Th + p * Tl - c)]), v: `${fmt(p)} × ${fmt(Th)} + ${fmt(r2(1 - p))} × ${fmt(Tl)} − ${fmt(c)} = ${eur(ev)}.`, z: "s. 69" }; } },
   { id: "M-podiel", tema: "Súvaha a imanie", gen() {
     const ZI = ri(10, 80) * 1000, L = ri(10, 80) * 1000, pod = r2((L / (ZI + L)) * 100);
     return { q: `ZI dlžníka = ${eur(ZI)}. Veriteľ kapitalizuje pohľadávku ${eur(L)}. Výška jeho obchodného podielu = ?`, ...abcMoznosti(pod, [r2((L / ZI) * 100), r2((ZI / (ZI + L)) * 100)], pc), v: `${fmt(L)} / (${fmt(ZI)} + ${fmt(L)}) × 100 = ${pc(pod)}.`, z: "s. 132" }; } },
@@ -1702,7 +1702,7 @@ const MINI = [
     return { q: `Zisk k. s. je ${eur(HZ)} (výnosy nad 100 000 €). Koľko si spolu rozdelia komanditisti (podľa OZ)?`, ...abcMoznosti(x, [HZ / 2, r2(HZ * 0.79)]), v: `½ zisku = ${eur(HZ / 2)}; po dani 21 % = ${eur(x)}.`, z: "s. 140-141" }; } },
   { id: "M-vp", tema: "Družstvo", gen() {
     const VI = ri(30, 120) * 1000, NF = ri(2, 15) * 1000, kr = ri(1, 6) * 500, b = VI - NF - kr;
-    return { q: `Družstvo: ČOI = ${eur(VI)}, nedeliteľný fond = ${eur(NF)}, vklad člena s členstvom 8 mesiacov = ${eur(kr)}. Základ pre vyrovnací podiel = ?`, ...abcMoznosti(b, [VI - NF, VI - kr]), v: `Základ = ČOI - NF - vklady členov < 1 rok = ${eur(b)}.`, z: "s. 169" }; } },
+    return { q: `Družstvo: ČOI = ${eur(VI)}, nedeliteľný fond = ${eur(NF)}, vklad člena s členstvom 8 mesiacov = ${eur(kr)}. Základ pre vyrovnací podiel = ?`, ...abcMoznosti(b, [VI - NF, VI - kr]), v: `Základ = ČOI − NF − vklady členov < 1 rok = ${eur(b)}.`, z: "s. 169" }; } },
   { id: "M-urok", tema: "v.o.s. a k.s.", gen() {
     const vk = ri(6, 30) * 500, p = pick([70, 80]), u = pick([5, 6, 7, 8]), skv = (vk * p) / 100, x = r2((skv * u) / 100);
     return { q: `Spoločník v. o. s. má vklad ${eur(vk)}, splatený na ${p} %, úrok ${u} %. Úrok zo SKV = ?`, ...abcMoznosti(x, [r2((vk * u) / 100), r2((vk * (100 - p) * u) / 10000)]), v: `SKV = ${fmt(skv)}; × ${u} % = ${eur(x)}.`, z: "s. 133" }; } },
@@ -1715,42 +1715,42 @@ const POSTUPY = [
   { n: "Súvaha: dopočítanie", h: `<span class="formula">Aktíva = neobežný majetok (DNM + DHM + DFM) + obežný majetok (zásoby + pohľadávky + finančné účty)
 Pasíva = vlastné imanie + záväzky;   aktíva = pasíva
 VI = ZI + kapitálové fondy + fondy zo zisku + VH minulých rokov + VH bežného obdobia
-Záväzky = pasíva - VI  (rezervy + dlhodobé + krátkodobé + bankové úvery)
-Obchodný majetok = aktíva;  OI = OM + Z;  ČOI = OM - Z = VI</span>Postup: najprv aktíva, potom pasíva = aktíva, dopočítaj VI alebo VH bežného obdobia (strata = záporné), potom záväzky a chýbajúcu položku záväzkov.` },
-  { n: "Kapitalizácia pohľadávky", h: `<span class="formula">ZI po = ZI + pohľadávka;  VI po = VI + pohľadávka;  záväzky po = Z - pohľadávka
+Záväzky = pasíva − VI  (rezervy + dlhodobé + krátkodobé + bankové úvery)
+Obchodný majetok = aktíva;  OI = OM + Z;  ČOI = OM − Z = VI</span>Postup: najprv aktíva, potom pasíva = aktíva, dopočítaj VI alebo VH bežného obdobia (strata = záporné), potom záväzky a chýbajúcu položku záväzkov.` },
+  { n: "Kapitalizácia pohľadávky", h: `<span class="formula">ZI po = ZI + pohľadávka;  VI po = VI + pohľadávka;  záväzky po = Z − pohľadávka
 Výška obchodného podielu = pohľadávka / ZI po × 100 %
 Účtovná hodnota podielu = výška podielu × VI po</span>` },
-  { n: "Družstvo: zisk", h: `<span class="formula">Zisk = výnosy - náklady → daň 21 % (výnosy > 100 000 €) → ČZ
+  { n: "Družstvo: zisk", h: `<span class="formula">Zisk = výnosy − náklady → daň 21 % (výnosy > 100 000 €) → ČZ
 NF: pri vzniku 10 % ZI; ročne aspoň 10 % ČZ, kým NF < 50 % ZI
-Zisk na rozdelenie = ČZ - NF - odmeny - fakultatívne fondy
+Zisk na rozdelenie = ČZ − NF − odmeny − fakultatívne fondy
 Podiel člena = zisk na rozdelenie × SČV / Σ SČV  (časť roka → vklad / 12 × mesiace)</span>` },
   { n: "Družstvo: vyrovnací podiel", h: `<span class="formula">ČOI = VI = Σ vkladov + NF + nerozdelený zisk ± VH bežného obdobia (+ fondy)
-Základ = ČOI - NF - vklady členov s členstvom < 1 rok
+Základ = ČOI − NF − vklady členov s členstvom < 1 rok
 VP = základ × (SČV × celé roky) / Σ (SČV × celé roky)</span>` },
   { n: "a. s.: dividendy a kurz", h: `<span class="formula">Počet akcií = ZI / MH;  PA = počet × % PA;  KA = zvyšok
-ČZ = zisk - daň → RF (10 % ČZ, stanovy môžu viac) → tantiémy, investície, fondy = zisk na rozdelenie
+ČZ = zisk − daň → RF (10 % ČZ, stanovy môžu viac) → tantiémy, investície, fondy = zisk na rozdelenie
 Dividenda PA = % × MH;  spolu × počet PA
-Dividenda KA = (zisk na rozdelenie - dividendy PA spolu) / počet KA
+Dividenda KA = (zisk na rozdelenie − dividendy PA spolu) / počet KA
 Kurz = dividenda na akciu / úroková miera  (= % dividendy × MH / i)
 RF: pri vzniku 10 % ZI, minimum 20 % ZI</span>` },
-  { n: "Analýza citlivosti", h: `<span class="formula">Z = Cj × Q - (FN + VNj × Q)
-Z = Cj × Q - [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]
+  { n: "Analýza citlivosti", h: `<span class="formula">Z = Cj × Q − (FN + VNj × Q)
+Z = Cj × Q − [(MatNj + MzNj + OstNj) × Q + výrobná réžia + správna réžia]
 Mení sa vždy len 1 veličina: Cj, Q ↓;  náklady ↑
-Absolútny pokles = Z₀ - Z₁;  relatívny = (Z₀ - Z₁) / Z₀ × 100 %</span>Najvýznamnejší faktor = najväčší pokles. V jednoduchom modeli je to takmer vždy cena (Cj).` },
-  { n: "s. r. o.", h: `<span class="formula">ČZ = zisk - daň (15 % / 21 %, hranica 100 000 € výnosov)
+Absolútny pokles = Z₀ − Z₁;  relatívny = (Z₀ − Z₁) / Z₀ × 100 %</span>Najvýznamnejší faktor = najväčší pokles. V jednoduchom modeli je to takmer vždy cena (Cj).` },
+  { n: "s. r. o.", h: `<span class="formula">ČZ = zisk − daň (15 % / 21 %, hranica 100 000 € výnosov)
 RF = 5 % ČZ, kým RF < 10 % ZI (v 1. ziskovom roku max. 10 % ZI)
-Zisk na rozdelenie = ČZ - RF - fondy - investície - odmeny
+Zisk na rozdelenie = ČZ − RF − fondy − investície − odmeny
 Podiel = zisk na rozdelenie × SKV / Σ SKV</span>` },
   { n: "v. o. s.", h: `<span class="formula">Úrok = SKV × úroková sadzba (aj pri strate)
-HV = výnosy - (náklady + úroky);  zisk sa za spoločnosť nezdaňuje
+HV = výnosy − (náklady + úroky);  zisk sa za spoločnosť nezdaňuje
 Podiel (OZ) = HV / počet spoločníkov
-LZ ≥ vklady: vklad + (LZ - Σ vkladov) / n;  LZ < vklady: LZ × vklad / Σ vkladov</span>` },
+LZ ≥ vklady: vklad + (LZ − Σ vkladov) / n;  LZ < vklady: LZ × vklad / Σ vkladov</span>` },
   { n: "k. s.", h: `<span class="formula">Zisk 50 : 50 medzi skupiny
 Komplementári: ½ zisku / počet (pred zdanením)
-Komanditisti: (½ zisku - daň PO) × SKV / Σ SKV komanditistov
+Komanditisti: (½ zisku − daň PO) × SKV / Σ SKV komanditistov
 LZ: (a) stačí na všetko → vklady + zvyšok ako zisk; (b) stačí len na komanditistov → komanditisti celé vklady, zvyšok komplementárom podľa vkladov; (c) nestačí ani komanditistom → ½ a ½ ako zisk</span>` },
   { n: "Rozhodovací strom", h: `<span class="formula">□ rozhodovací uzol,  ○ náhodný uzol;  konštrukcia zľava doprava
-Očakávaná hodnota = Σ p × hodnota (- náklady variantu)
+Očakávaná hodnota = Σ p × hodnota (− náklady variantu)
 Vyber variant s najvyššou očakávanou hodnotou</span>` },
 ];
 // =====================================================================
@@ -1845,14 +1845,19 @@ function predoslyPokus(r) {
   const all = vysledky().filter((x) => x.id !== r.id && x.rezim === r.rezim && (x.detail || "") === (r.detail || "") && x.ts < r.ts);
   return all.length ? all.sort((a, b) => b.ts - a.ts)[0] : null;
 }
-function deltaHtml(d) { if (d == null) return ""; if (Math.abs(d) < 0.05) return "±0"; return `<span class="${d > 0 ? "delta-up" : "delta-down"}">${d > 0 ? "+" : "-"}${fmt(Math.abs(d))} %</span>`; }
+function deltaHtml(d) { if (d == null) return ""; if (Math.abs(d) < 0.05) return "±0"; return `<span class="${d > 0 ? "delta-up" : "delta-down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))} %</span>`; }
 
 // ---------- navigácia ----------
 const CASOVACE = new Set();
 function interval(fn, ms) { const id = setInterval(fn, ms); CASOVACE.add(id); return id; }
 function zastavVsetko() { for (const id of CASOVACE) { clearInterval(id); clearTimeout(id); } CASOVACE.clear(); }
-function ukaz(sekcia) { for (const id of SEKCIE) $(id).classList.toggle("hidden", id !== sekcia); document.querySelector("header p.sub").classList.toggle("hidden", sekcia === "login"); window.scrollTo(0, 0); }
-function doMenu() { zastavVsetko(); KOLO = null; ULOHA = null; SIM = null; if (!JA) { ukazLogin(); return; } renderMenu(); ukaz("menu"); }
+function ukaz(sekcia) {
+  for (const id of SEKCIE) $(id).classList.toggle("hidden", id !== sekcia);
+  document.querySelector("header p.sub").classList.toggle("hidden", sekcia === "login");
+  $("spat").title = sekcia === "menu" || sekcia === "login" ? "Výber predmetu" : "Menu";
+  window.scrollTo(0, 0);
+}
+function doMenu() { zahodRozohrane(); zastavVsetko(); KOLO = null; ULOHA = null; SIM = null; if (!JA) { ukazLogin(); return; } renderMenu(); ukaz("menu"); }
 document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", doMenu));
 
 // ---------- menu ----------
@@ -1945,16 +1950,54 @@ function startBlesk(s) {
 
 // ---------- kvíz (ABC + slovné) ----------
 let KOLO = null;
+const casKola = (K) => K.ubehnute + (Date.now() - K.behStart);
+const casOtazkyK = (K) => K.otazkaUbehnute + (Date.now() - K.otazkaStart);
+const zostavaKola = (K) => (K.timerEnd && !K.zodp ? Math.max(0, K.timerEnd - Date.now()) : null);
+const skryteTeraz = (K) => (K.skryte || 0) + (K.skrytyOd && !K.zodp ? Date.now() - K.skrytyOd : 0);
+const casovacAktivny = (K, it) => !!K.sek && it.typ === "abc" && !(it.q.kat === "mini" && !K.blesk);
+const rezimKola = (K) => (K.rezim + (K.detail ? ": " + K.detail : "")).slice(0, 80);
+const infoKola = (K) => ({ kolo: K.id, rezim: rezimKola(K), zodpovedane: K.odp.length, body: Math.round(K.body * 100) / 100, pocet: K.inst.length, index: K.i, casMs: casKola(K) });
+function builderPre(rezim, detail) {
+  return ({ istota: startIstota, vzorce: startVzorce, teoria: startTeoria, slovne: startSlovne, tema: () => startTema(detail),
+            blesk: () => startBlesk(parseInt(detail, 10) || 8), chyby: () => { renderChyby(); ukaz("chyby"); } })[rezim] || null;
+}
 function spustiKolo(cfg) {
   zastavVsetko();
   if (!cfg.polozky.length) { alert("V tejto kategórii nie sú žiadne otázky."); return; }
-  KOLO = Object.assign({ detail: "", blesk: false }, cfg, { inst: cfg.polozky.map(instancia), i: 0, body: 0, odp: [], start: Date.now(), seria: 0, najSeria: 0, zodp: false, tid: null, next: null });
+  const teraz = Date.now();
+  KOLO = Object.assign({ detail: "", blesk: false }, cfg, { id: noveId(), inst: cfg.polozky.map(instancia), i: 0, body: 0, odp: [], start: teraz, seria: 0, najSeria: 0, zodp: false, volba: null, tid: null, next: null,
+    ubehnute: 0, behStart: teraz, otazkaUbehnute: 0, otazkaStart: teraz, timerEnd: 0, skryte: 0, skrytyOd: null });
+  SLED.udalost("kolo_start", { kolo: KOLO.id, rezim: rezimKola(KOLO), pocet: KOLO.inst.length, casovacS: KOLO.sek || 0 });
+  zobrazKolo();
+}
+function zobrazKolo() {
   $("q-streak-wrap").classList.toggle("hidden", !KOLO.blesk);
-  $("q-streak").textContent = "0";
-  $("q-clock").textContent = "0:00";
-  interval(() => { if (KOLO) $("q-clock").textContent = formatCas(Date.now() - KOLO.start); }, 500);
+  $("q-streak").textContent = String(KOLO.seria);
+  $("q-clock").textContent = formatCas(casKola(KOLO));
+  let tik = 0;
+  interval(() => { if (KOLO && !KOLO.koniec) { $("q-clock").textContent = formatCas(casKola(KOLO)); if (++tik % 4 === 0) ulozRozohrane(); } }, 500);
   ukaz("quiz");
   zobrazOtazku();
+  ulozRozohrane();
+}
+function obnovKolo(r) {
+  const inst = [];
+  for (const x of r.inst || []) {
+    const q = PODLA_ID.get(x.id);
+    if (!q) return false;
+    inst.push(x.slovna ? { q, typ: "slovna", text: q.q } : { q, typ: "abc", text: x.t, opts: x.o, spravna: x.s, v: x.v, z: x.z });
+  }
+  if (!inst.length) return false;
+  const teraz = Date.now();
+  zastavVsetko();
+  KOLO = { rezim: r.rezim, nazov: r.nazov, detail: r.detail || "", sek: r.sek || null, blesk: !!r.blesk, polozky: (r.polozky || []).map((id) => PODLA_ID.get(id)).filter(Boolean),
+    builder: builderPre(r.rezim, r.detail), id: r.id, inst, i: Math.max(0, Math.min(r.i || 0, inst.length - 1)), body: r.body || 0, odp: r.odp || [], start: r.start || teraz,
+    seria: r.seria || 0, najSeria: r.najSeria || 0, zodp: !!r.zodp, volba: r.volba == null ? null : r.volba, tid: null, next: null,
+    ubehnute: r.ubehnute || 0, behStart: teraz, otazkaUbehnute: r.otazkaUbehnute || 0, otazkaStart: teraz, timerEnd: 0, zostava: r.zostava == null ? null : r.zostava,
+    skryte: r.skryte || 0, skrytyOd: null, slovna: r.slovna || null, obnova: true };
+  SLED.udalost("kolo_obnovene", Object.assign(infoKola(KOLO), { pauzaMs: teraz - (r.ulozene || teraz) }));
+  zobrazKolo();
+  return true;
 }
 function tagy(box, q, extra) {
   box.innerHTML = "";
@@ -1964,11 +2007,14 @@ function tagy(box, q, extra) {
   if (q.ur) box.appendChild(el("span", "tag", UROVNE[q.ur]));
   if (extra) box.appendChild(el("span", "tag calc", extra));
 }
+function vykresliBody() { const K = KOLO; $("q-score").textContent = fmt(Math.round(K.body * 100) / 100) + " / " + K.odp.length; }
 function zobrazOtazku() {
   const K = KOLO, it = K.inst[K.i];
-  K.zodp = false;
+  const obnova = !!K.obnova;
+  K.obnova = false;
+  if (!obnova) { K.zodp = false; K.volba = null; K.otazkaUbehnute = 0; K.otazkaStart = Date.now(); K.zostava = null; K.timerEnd = 0; K.skryte = 0; K.skrytyOd = null; K.slovna = null; }
   $("q-progress").textContent = `Otázka ${K.i + 1} / ${K.inst.length}`;
-  $("q-score").textContent = fmt(K.body);
+  vykresliBody();
   tagy($("q-tags"), it.q);
   $("q-text").textContent = it.text;
   $("q-feedback").classList.add("hidden");
@@ -1986,20 +2032,23 @@ function zobrazOtazku() {
       b.addEventListener("click", () => odpovedz(i));
       box.appendChild(b);
     });
+    if (obnova && K.zodp) { vykresliAbc(it, K.volba); return; }
     const calc = it.q.kat === "mini";
     if (calc && K.sek && !K.blesk) { $("q-note").textContent = "Výpočet: časovač sa nepoužíva, počítaj na papieri."; $("q-note").classList.remove("hidden"); }
-    if (K.sek && !(calc && !K.blesk)) startTimer(K.sek);
+    if (casovacAktivny(K, it)) startTimer(K.sek, obnova ? K.zostava : null);
   } else {
     box.classList.add("hidden");
     $("q-open").classList.remove("hidden");
-    $("q-answer").value = "";
+    $("q-answer").value = obnova && K.slovna ? K.slovna.text || "" : "";
     $("q-model").classList.add("hidden");
     $("btn-show-model").classList.remove("hidden");
+    if (obnova && K.slovna && K.slovna.model) ukazVzor(K.slovna.cbs);
     $("q-answer").focus();
   }
 }
-function startTimer(sek) {
-  const K = KOLO, end = Date.now() + sek * 1000;
+function startTimer(sek, zostava) {
+  const K = KOLO, end = Date.now() + (zostava != null ? Math.min(zostava, sek * 1000) : sek * 1000);
+  K.timerEnd = end;
   $("q-timer").classList.remove("hidden");
   const tick = () => {
     if (!KOLO || KOLO !== K || K.zodp) return;
@@ -2009,27 +2058,36 @@ function startTimer(sek) {
     $("q-timer-txt").textContent = Math.max(0, left / 1000).toFixed(1) + " s";
     if (left <= 0) { clearInterval(K.tid); odpovedz(-1); }
   };
-  tick();
   K.tid = interval(tick, 100);
+  tick();
 }
 function odpovedz(idx) {
   const K = KOLO;
-  if (!K || K.zodp) return;
+  if (!K || K.zodp || K.koniec) return;
   const it = K.inst[K.i];
   if (it.typ !== "abc") return;
-  K.zodp = true;
+  const zostava = zostavaKola(K), skryte = skryteTeraz(K), casMs = casOtazkyK(K);
+  K.zodp = true; K.volba = idx;
   if (K.tid) clearInterval(K.tid);
   const ok = idx === it.spravna;
+  K.body += ok ? 1 : 0;
+  K.odp.push({ id: it.q.id, tema: it.q.tema, ok: ok ? 1 : 0, text: it.text, tvoja: idx >= 0 ? it.opts[idx] : "(čas vypršal)", spravna: it.opts[it.spravna], v: it.v, z: it.z, casMs });
+  zapisChybu(it.q.id, ok);
+  if (K.blesk) { K.seria = ok ? K.seria + 1 : 0; K.najSeria = Math.max(K.najSeria, K.seria); $("q-streak").textContent = String(K.seria); }
+  SLED.odpoved({ kolo: K.id, rezim: rezimKola(K), otazkaId: it.q.id, otazka: it.text, tema: it.q.tema, typ: it.q.kat, uroven: it.q.ur, poradie: K.i + 1,
+    odpoved: idx >= 0 ? it.opts[idx] : "", spravna: it.opts[it.spravna], spravne: ok, body: ok ? 1 : 0, max: 1, casMs, vyprsalo: idx < 0,
+    casovacS: casovacAktivny(K, it) ? K.sek : null, skryteMs: skryte, meta: { star: it.q.star, blesk: K.blesk, volba: idx, zostavaMs: zostava } });
+  vykresliAbc(it, idx);
+  ulozRozohrane();
+}
+function vykresliAbc(it, idx) {
+  const K = KOLO, ok = idx === it.spravna;
   [...$("q-options").children].forEach((b, i) => {
     b.disabled = true;
     if (i === it.spravna) b.classList.add("spravna");
     else if (i === idx) b.classList.add("nespravna");
   });
-  K.body += ok ? 1 : 0;
-  K.odp.push({ id: it.q.id, tema: it.q.tema, ok: ok ? 1 : 0, text: it.text, tvoja: idx >= 0 ? it.opts[idx] : "(čas vypršal)", spravna: it.opts[it.spravna], v: it.v, z: it.z });
-  zapisChybu(it.q.id, ok);
-  if (K.blesk) { K.seria = ok ? K.seria + 1 : 0; K.najSeria = Math.max(K.najSeria, K.seria); $("q-streak").textContent = String(K.seria); }
-  $("q-score").textContent = fmt(K.body);
+  vykresliBody();
   const fb = $("q-feedback");
   fb.className = "feedback " + (ok ? "ok" : "bad");
   fb.innerHTML = "";
@@ -2041,7 +2099,7 @@ function odpovedz(idx) {
   if (K.blesk) K.next = setTimeout(dalsia, ok ? 650 : 1900), CASOVACE.add(K.next);
   else { $("btn-next").classList.remove("hidden"); $("btn-next").focus(); }
 }
-$("btn-show-model").addEventListener("click", () => {
+function ukazVzor(stavCb) {
   const K = KOLO; if (!K) return;
   const it = K.inst[K.i]; if (it.typ !== "slovna") return;
   const txt = norm($("q-answer").value);
@@ -2049,7 +2107,8 @@ $("btn-show-model").addEventListener("click", () => {
   it.q.b.forEach(([bod, kw], i) => {
     const auto = txt.length > 3 && kw.some((k) => txt.includes(norm(k)));
     const li = el("li"); const lab = el("label", auto ? "auto" : "");
-    const cb = el("input"); cb.type = "checkbox"; cb.checked = auto; cb.dataset.i = i;
+    const cb = el("input"); cb.type = "checkbox"; cb.checked = Array.isArray(stavCb) ? !!stavCb[i] : auto; cb.dataset.i = i;
+    cb.addEventListener("change", ulozRozohraneOneskorene);
     lab.appendChild(cb); lab.appendChild(el("span", "", bod));
     li.appendChild(lab); ul.appendChild(li);
   });
@@ -2057,37 +2116,55 @@ $("btn-show-model").addEventListener("click", () => {
   $("q-model").classList.remove("hidden");
   $("btn-show-model").classList.add("hidden");
   $("btn-next").classList.remove("hidden");
-});
+  ulozRozohrane();
+}
+$("btn-show-model").addEventListener("click", () => ukazVzor(null));
+$("q-answer").addEventListener("input", ulozRozohraneOneskorene);
 function uzavriSlovnu() {
   const K = KOLO, it = K.inst[K.i];
   const cbs = [...$("q-checklist").querySelectorAll("input")];
   const ok = cbs.filter((c) => c.checked).length / cbs.length;
+  const casMs = casOtazkyK(K);
   K.body += ok;
-  K.odp.push({ id: it.q.id, tema: it.q.tema, ok, slovna: true, text: it.text, chyba: cbs.filter((c) => !c.checked).map((c) => it.q.b[c.dataset.i][0]), z: it.q.z });
+  K.odp.push({ id: it.q.id, tema: it.q.tema, ok, slovna: true, text: it.text, chyba: cbs.filter((c) => !c.checked).map((c) => it.q.b[c.dataset.i][0]), z: it.q.z, casMs });
   zapisChybu(it.q.id, ok >= 0.6);
+  SLED.odpoved({ kolo: K.id, rezim: rezimKola(K), otazkaId: it.q.id, otazka: it.text, tema: it.q.tema, typ: "slovna", uroven: it.q.ur, poradie: K.i + 1,
+    odpoved: $("q-answer").value.slice(0, 1000), spravna: "", spravne: ok >= 0.6, body: Math.round(ok * 1000) / 1000, max: 1, casMs, vyprsalo: false,
+    casovacS: null, skryteMs: skryteTeraz(K), meta: { zaskrtnute: cbs.map((c) => (c.checked ? 1 : 0)), automaticky: cbs.map((c) => (c.parentElement.classList.contains("auto") ? 1 : 0)) } });
 }
 function dalsia() {
-  const K = KOLO; if (!K) return;
+  const K = KOLO; if (!K || K.koniec) return;
   const it = K.inst[K.i];
   if (it.typ === "slovna") {
-    if ($("q-model").classList.contains("hidden")) { $("btn-show-model").click(); return; }
+    if ($("q-model").classList.contains("hidden")) { ukazVzor(null); return; }
     uzavriSlovnu();
   } else if (!K.zodp) return;
   K.i++;
-  if (K.i >= K.inst.length) koniecKola(); else zobrazOtazku();
+  if (K.i >= K.inst.length) koniecKola(); else { zobrazOtazku(); ulozRozohrane(); }
 }
 $("btn-next").addEventListener("click", dalsia);
 $("btn-quit").addEventListener("click", () => { if (KOLO) koniecKola(); });
+// odchod z testu šípkou ←: kolo sa neuloží (odpovede ostanú len v sledovaní ako opustené kolo)
+function opustiKolo() {
+  const K = KOLO;
+  if (K && !K.koniec && K.odp.length && !SELFTEST && !DEMO && !confirm("Odísť z testu? Kolo sa neuloží.")) return;
+  doMenu();
+}
 
 function koniecKola() {
   const K = KOLO; zastavVsetko();
-  if (!K || !K.odp.length) { doMenu(); return; }
+  if (!K || K.koniec) { doMenu(); return; }
+  const cas = casKola(K);
+  if (!K.odp.length) { SLED.udalost("kolo_opustene", infoKola(K)); K.koniec = true; zrusRozohrane(); doMenu(); return; }
+  K.koniec = true;
+  zrusRozohrane();
   const n = K.odp.length, body = K.odp.reduce((a, o) => a + o.ok, 0);
   const temy = {};
   for (const o of K.odp) { temy[o.tema] = temy[o.tema] || [0, 0]; temy[o.tema][0] += o.ok; temy[o.tema][1] += 1; }
-  const rec = ulozVysledok({ rezim: K.rezim, nazov: K.nazov, detail: K.detail, body: Math.round(body * 100) / 100, max: n, casMs: Date.now() - K.start, temy, seria: K.blesk ? K.najSeria : undefined });
+  const rec = ulozVysledok({ id: K.id, rezim: K.rezim, nazov: K.nazov, detail: K.detail, body: Math.round(body * 100) / 100, max: n, casMs: cas, temy, seria: K.blesk ? K.najSeria : undefined });
+  SLED.udalost("kolo_koniec", { kolo: K.id, rezim: rezimKola(K), body: rec.body, max: n, pocet: K.inst.length, casMs: cas, predcasne: n < K.inst.length });
   const pred = predoslyPokus(rec);
-  $("r-title").textContent = K.nazov + (K.detail && K.rezim !== "tema" ? ", " + K.detail : "") + (K.i < K.inst.length ? ", ukončené predčasne" : "");
+  $("r-title").textContent = K.nazov + (K.detail && K.rezim !== "tema" ? ", " + K.detail : "") + (n < K.inst.length ? ", vyhodnotené predčasne" : "");
   $("r-score").textContent = `${fmt(body)} / ${n} (${fmt(rec.pct)} %)`;
   $("r-time").textContent = "Čas: " + formatCas(rec.casMs);
   $("r-extra").innerHTML = (K.blesk ? `Najdlhšia séria: <b class="streak">${K.najSeria}</b>. ` : "") + (pred ? `Oproti minulému pokusu v tomto režime (${fmt(pred.pct)} %): ${deltaHtml(rec.pct - pred.pct)}. ` : "Prvý pokus v tomto režime. ") + "Uložené do „Moje výsledky“.";
@@ -2193,24 +2270,41 @@ function renderTabTiles() {
   }
 }
 let ULOHA = null;
-function startUloha(g) {
+const casUlohy = (U) => U.ubehnute + (Date.now() - U.behStart);
+function hodnotyPoli(box) { const o = {}; box.querySelectorAll("[data-f]").forEach((x) => { o[x.dataset.f] = x.value; }); return o; }
+function nastavPolia(box, h) { if (h) box.querySelectorAll("[data-f]").forEach((x) => { if (typeof h[x.dataset.f] === "string") x.value = h[x.dataset.f]; }); }
+function zlePolia(box) { return [...box.querySelectorAll("[data-f].bad")].map((x) => x.dataset.f); }
+function opustUlohu() {
+  if (ULOHA && !ULOHA.overene) SLED.udalost("uloha_opustena", { uloha: ULOHA.id, typ: ULOHA.g.typ, casMs: casUlohy(ULOHA), vyplnene: Object.values(hodnotyPoli($("t-body"))).filter((v) => v !== "").length });
+  if (ULOHA) ULOHA.overene = true;
+  zrusRozohrane();
+}
+function startUloha(g, obnova) {
+  if (!obnova) opustUlohu();
   zastavVsetko();
-  const t = g.gen();
-  ULOHA = { g, t, start: Date.now(), overene: false };
+  const t = obnova ? obnova.t : g.gen();
+  const teraz = Date.now();
+  ULOHA = { id: obnova ? obnova.id : noveId(), g, t, start: obnova ? obnova.start : teraz, ubehnute: obnova ? obnova.ubehnute || 0 : 0, behStart: teraz, overene: false, postup: obnova ? !!obnova.postup : false };
   $("t-title").innerHTML = (g.star ? '<span class="star-i">★</span> ' : "") + "<b>" + esc(g.nazov) + "</b>";
   const tg = $("t-tags"); tg.innerHTML = "";
   if (g.star) tg.appendChild(el("span", "tag star", "★ bolo na písomke"));
   tg.appendChild(el("span", "tag", g.tema));
   tg.appendChild(el("span", "tag calc", "bez časovača: počítaj na papieri"));
   vykresliUlohu(t, $("t-body"));
+  if (obnova) nastavPolia($("t-body"), obnova.hodnoty);
   $("t-score").classList.add("hidden");
   $("t-postup").classList.add("hidden");
   $("t-postup").innerHTML = "<b>Postup riešenia</b>" + t.postup + `<div class="src">Zdroj: ${esc(t.zdroj)}</div>`;
-  $("t-clock").textContent = "0:00";
-  interval(() => { if (ULOHA) $("t-clock").textContent = formatCas(Date.now() - ULOHA.start); }, 500);
+  $("t-clock").textContent = formatCas(casUlohy(ULOHA));
+  let tik = 0;
+  interval(() => { if (ULOHA && !ULOHA.overene) { $("t-clock").textContent = formatCas(casUlohy(ULOHA)); if (++tik % 4 === 0) ulozRozohrane(); } }, 500);
   ukaz("task");
+  SLED.udalost(obnova ? "uloha_obnovena" : "uloha_start", { uloha: ULOHA.id, typ: g.typ, nazov: g.nazov });
+  ulozRozohrane();
   const first = $("t-body").querySelector(".inp, .inp-sel"); if (first) first.focus();
 }
+$("t-body").addEventListener("input", ulozRozohraneOneskorene);
+$("t-body").addEventListener("change", ulozRozohraneOneskorene);
 $("t-check").addEventListener("click", () => {
   const U = ULOHA; if (!U) return;
   const r = vyhodnotUlohu(U.t, $("t-body"));
@@ -2222,26 +2316,48 @@ $("t-check").addEventListener("click", () => {
   $("t-postup").classList.remove("hidden");
   if (!U.overene) {
     U.overene = true;
-    ulozVysledok({ rezim: "tabulky", nazov: "Tabuľky a príklady", detail: U.g.nazov, body, max: 10, casMs: Date.now() - U.start, temy: { [U.g.tema]: [podiel, 1] } });
+    const cas = casUlohy(U);
+    zrusRozohrane();
+    ulozVysledok({ id: U.id, rezim: "tabulky", nazov: "Tabuľky a príklady", detail: U.g.nazov, body, max: 10, casMs: cas, temy: { [U.g.tema]: [podiel, 1] } });
     zapisChybu("C-" + U.g.typ, podiel >= 0.8);
+    SLED.odpoved({ kolo: U.id, rezim: "tabulky", otazkaId: "C-" + U.g.typ, otazka: U.g.nazov, tema: U.g.tema, typ: "priklad", poradie: 1,
+      odpoved: JSON.stringify(hodnotyPoli($("t-body"))).slice(0, 1000), spravna: "", spravne: podiel >= 0.8, body, max: 10, casMs: cas, vyprsalo: false,
+      casovacS: null, skryteMs: 0, meta: { ok: r.ok, n: r.n, zle: zlePolia($("t-body")), pozrelPostup: U.postup } });
   }
 });
-$("t-show").addEventListener("click", () => $("t-postup").classList.toggle("hidden"));
+$("t-show").addEventListener("click", () => {
+  $("t-postup").classList.toggle("hidden");
+  if (ULOHA && !ULOHA.overene && !ULOHA.postup) { ULOHA.postup = true; SLED.udalost("uloha_postup", { uloha: ULOHA.id, typ: ULOHA.g.typ, casMs: casUlohy(ULOHA) }); ulozRozohrane(); }
+});
 $("t-new").addEventListener("click", () => { if (ULOHA) startUloha(ULOHA.g); });
-$("t-back").addEventListener("click", () => { zastavVsetko(); renderTabTiles(); ukaz("tabmenu"); });
+$("t-back").addEventListener("click", () => { opustUlohu(); zastavVsetko(); renderTabTiles(); ukaz("tabmenu"); });
 
 // ---------- simulácia písomky ----------
 let SIM = null;
-function startSim() {
+const simUbehnute = (S) => S.ubehnute + (Date.now() - S.behStart);
+function startSim(obnova) {
+  if (!obnova || !obnova.t1) obnova = null;
   zastavVsetko();
-  const g1 = pick(GENY.filter((g) => g.typ === "suvaha" || g.typ === "kapitalizacia"));
-  const g2 = vazenyVyber([[GENY.find((g) => g.typ === "druzstvo"), 35], [GENY.find((g) => g.typ === "akciova"), 25], [GENY.find((g) => g.typ === "citlivost"), 20], [GENY.find((g) => g.typ === "sro"), 8], [GENY.find((g) => g.typ === "ks"), 6], [GENY.find((g) => g.typ === "vos"), 6]]);
-  const abcPool = OTAZKY.filter((q) => q.kat === "teoria");
-  let abc = vyberVazene(abcPool, 12);
-  const temyVid = new Set(), vyb = [];
-  for (const q of abc) if (vyb.length < 4 && !temyVid.has(q.tema)) { vyb.push(q); temyVid.add(q.tema); }
-  for (const q of abc) if (vyb.length < 4 && !vyb.includes(q)) vyb.push(q);
-  SIM = { g1, g2, t1: g1.gen(), t2: g2.gen(), abc: vyb.map(instancia), sl: vyberVazene(SLOV, 2).map(instancia), start: Date.now(), limit: NAST.sim * 60000, odovzdane: false, rec: null };
+  let g1, g2, t1, t2, abc, sl;
+  if (obnova) {
+    g1 = GENY.find((g) => g.typ === obnova.g1); g2 = GENY.find((g) => g.typ === obnova.g2);
+    t1 = obnova.t1; t2 = obnova.t2;
+    abc = obnova.abc.map((x) => ({ q: PODLA_ID.get(x.id), typ: "abc", text: x.t, opts: x.o, spravna: x.s, v: x.v, z: x.z }));
+    sl = obnova.sl.map((id) => PODLA_ID.get(id)).map((q) => ({ q, typ: "slovna", text: q && q.q }));
+    if (!g1 || !g2 || abc.some((x) => !x.q) || sl.some((x) => !x.q)) throw new Error("simulácia sa zmenila");
+  } else {
+    g1 = pick(GENY.filter((g) => g.typ === "suvaha" || g.typ === "kapitalizacia"));
+    g2 = vazenyVyber([[GENY.find((g) => g.typ === "druzstvo"), 35], [GENY.find((g) => g.typ === "akciova"), 25], [GENY.find((g) => g.typ === "citlivost"), 20], [GENY.find((g) => g.typ === "sro"), 8], [GENY.find((g) => g.typ === "ks"), 6], [GENY.find((g) => g.typ === "vos"), 6]]);
+    const abcPool = OTAZKY.filter((q) => q.kat === "teoria");
+    const vyber12 = vyberVazene(abcPool, 12);
+    const temyVid = new Set(), vyb = [];
+    for (const q of vyber12) if (vyb.length < 4 && !temyVid.has(q.tema)) { vyb.push(q); temyVid.add(q.tema); }
+    for (const q of vyber12) if (vyb.length < 4 && !vyb.includes(q)) vyb.push(q);
+    t1 = g1.gen(); t2 = g2.gen(); abc = vyb.map(instancia); sl = vyberVazene(SLOV, 2).map(instancia);
+  }
+  const teraz = Date.now();
+  SIM = { id: obnova ? obnova.id : noveId(), g1, g2, t1, t2, abc, sl, start: obnova ? obnova.start : teraz, ubehnute: obnova ? obnova.ubehnute || 0 : 0, behStart: teraz,
+          limit: obnova ? obnova.limit : NAST.sim * 60000, odovzdane: false, rec: null };
   const b = $("sim-body"); b.innerHTML = "";
   const p1 = el("div", "panel sim-part");
   p1.innerHTML = `<h3>1. príklad (10 b): ${esc(g1.nazov)}</h3><div id="sim-t1" class="zadanie"></div><div id="sim-p1" class="postup hidden"></div>`;
@@ -2253,6 +2369,7 @@ function startSim() {
     d.appendChild(el("div", "qq", `${i + 1}. ${it.text}`));
     it.opts.forEach((o, j) => {
       const lab = el("label"); const r = el("input"); r.type = "radio"; r.name = "sa" + i; r.value = j;
+      if (obnova && obnova.volby && obnova.volby[i] === j) r.checked = true;
       lab.appendChild(r); lab.appendChild(el("span", "", `${"abc"[j]}) ${o}`)); d.appendChild(lab);
     });
     d.appendChild(el("div", "hint hidden"));
@@ -2263,25 +2380,33 @@ function startSim() {
     const d = el("div"); d.style.marginBottom = "14px";
     d.appendChild(el("div", "qq", `${i + 1}. ${it.text}`)).style.fontWeight = "600";
     const ta = el("textarea"); ta.id = "ss" + i; ta.placeholder = "Tvoja odpoveď…"; d.appendChild(ta);
+    if (obnova && obnova.texty && typeof obnova.texty[i] === "string") ta.value = obnova.texty[i];
     const cl = el("ul", "checklist hidden"); cl.id = "sc" + i; d.appendChild(cl);
     p4.appendChild(d);
   });
   b.append(p1, p2, p3, p4);
   vykresliUlohu(SIM.t1, $("sim-t1"));
   vykresliUlohu(SIM.t2, $("sim-t2"));
+  if (obnova) { nastavPolia($("sim-t1"), obnova.h1); nastavPolia($("sim-t2"), obnova.h2); }
   $("sim-info").textContent = `minimum na zápočet 15,3 b z 30 (51 %)`;
   $("sim-footer").classList.remove("hidden");
   $("sim-result").classList.add("hidden");
+  let tik = 0;
   const tick = () => {
     if (!SIM || SIM.odovzdane) return;
-    const left = SIM.limit - (Date.now() - SIM.start);
+    const left = SIM.limit - simUbehnute(SIM);
     $("sim-clock").textContent = formatCas(left);
     $("sim-clock").classList.toggle("low", left < 5 * 60000);
     if (left <= 0) odovzdajSim(true);
+    else if (++tik % 2 === 0) ulozRozohrane();
   };
   tick(); interval(tick, 1000);
   ukaz("sim");
+  SLED.udalost(obnova ? "sim_obnovena" : "sim_start", { sim: SIM.id, p1: g1.typ, p2: g2.typ, limitMin: Math.round(SIM.limit / 60000) });
+  ulozRozohrane();
 }
+$("sim-body").addEventListener("input", ulozRozohraneOneskorene);
+$("sim-body").addEventListener("change", ulozRozohraneOneskorene);
 function simBody() {
   const S = SIM, r = S.res;
   const pS = S.sl.map((it, i) => { const cbs = [...$("sc" + i).querySelectorAll("input")]; return (cbs.filter((c) => c.checked).length / cbs.length) * 3; });
@@ -2298,7 +2423,9 @@ function prepocitajSim() {
   add(S.g1.tema, S.res.p1 / 10); add(S.g2.tema, S.res.p2 / 10);
   S.abc.forEach((it, i) => add(it.q.tema, S.res.abcOk[i] ? 1 : 0));
   S.sl.forEach((it, i) => add(it.q.tema, pS[i] / 3));
-  S.rec = ulozVysledok({ id: S.rec ? S.rec.id : undefined, ts: S.rec ? S.rec.ts : undefined, rezim: "sim", nazov: "Simulácia písomky", detail: "", body: spolu, max: 30, casMs: S.casMs, temy, splnil: ok });
+  const prvy = !S.rec;
+  S.rec = ulozVysledok({ id: S.id, ts: S.rec ? S.rec.ts : undefined, rezim: "sim", nazov: "Simulácia písomky", detail: "", body: spolu, max: 30, casMs: S.casMs, temy, splnil: ok });
+  if (!prvy) SLED.udalost("sim_prepocet", { sim: S.id, body: spolu, slovne: pS.map((x) => Math.round(x * 100) / 100) });
   const pred = predoslyPokus(S.rec);
   const box = $("sim-result");
   box.innerHTML = `<div class="hint">Simulácia písomky × čas ${formatCas(S.casMs)}${S.auto ? ", čas vypršal, odovzdané automaticky" : ""}</div>
@@ -2308,22 +2435,26 @@ ${pred ? `<div class="hint">Minulá simulácia: ${fmt(pred.body)} b → ${deltaH
 <table style="margin-top:10px"><tr><th>Časť</th><th class="num">Body</th><th class="num">Max</th></tr>${casti.map((c) => `<tr><td>${c[0]}</td><td class="num">${fmt(Math.round(c[1] * 100) / 100)}</td><td class="num">${c[2]}</td></tr>`).join("")}</table>
 <p class="hint">Slovné otázky: zaškrtni body, ktoré tvoja odpoveď obsahuje: výsledok sa prepočíta a uloží automaticky.</p>
 <div class="row actions"><button class="primary" id="sim-again">Nová simulácia</button><button id="sim-hist">Moje výsledky</button><button id="sim-menu">Menu</button></div>`;
-  $("sim-again").onclick = startSim;
+  $("sim-again").onclick = () => startSim();
   $("sim-hist").onclick = () => { renderHist(); ukaz("hist"); };
   $("sim-menu").onclick = doMenu;
   box.classList.remove("hidden");
 }
 function odovzdajSim(auto) {
   const S = SIM; if (!S || S.odovzdane) return;
-  S.odovzdane = true; S.auto = !!auto; S.casMs = Math.min(Date.now() - S.start, S.limit);
+  S.odovzdane = true; S.auto = !!auto; S.casMs = Math.min(simUbehnute(S), S.limit);
   zastavVsetko();
+  zrusRozohrane();
+  const h1 = hodnotyPoli($("sim-t1")), h2 = hodnotyPoli($("sim-t2"));
   const r1 = vyhodnotUlohu(S.t1, $("sim-t1")), r2_ = vyhodnotUlohu(S.t2, $("sim-t2"));
   $("sim-p1").innerHTML = "<b>Postup</b>" + S.t1.postup; $("sim-p1").classList.remove("hidden");
   $("sim-p2").innerHTML = "<b>Postup</b>" + S.t2.postup; $("sim-p2").classList.remove("hidden");
   zapisChybu("C-" + S.g1.typ, r1.ok / r1.n >= 0.8); zapisChybu("C-" + S.g2.typ, r2_.ok / r2_.n >= 0.8);
+  const volby = [];
   const abcOk = S.abc.map((it, i) => {
     const sel = document.querySelector(`input[name="sa${i}"]:checked`);
     const j = sel ? Number(sel.value) : -1, ok = j === it.spravna;
+    volby.push(j);
     const labs = [...document.querySelectorAll(`input[name="sa${i}"]`)].map((x) => x.parentElement);
     labs.forEach((l, k) => { l.querySelector("input").disabled = true; if (k === it.spravna) l.classList.add("ok"); else if (k === j) l.classList.add("bad"); });
     const h = labs[0].parentElement.querySelector(".hint"); h.textContent = (ok ? "✓ " : "✗ ") + (it.v || ""); h.classList.remove("hidden");
@@ -2344,13 +2475,26 @@ function odovzdajSim(auto) {
   S.res = { p1: (r1.ok / r1.n) * 10, p2: (r2_.ok / r2_.n) * 10, pA: abcOk.filter(Boolean).length, abcOk };
   $("sim-footer").classList.add("hidden");
   prepocitajSim();
-  S.sl.forEach((it, i) => zapisChybu(it.q.id, simBody().pS[i] / 3 >= 0.6));
+  const pS = simBody().pS;
+  S.sl.forEach((it, i) => zapisChybu(it.q.id, pS[i] / 3 >= 0.6));
+  // sledovanie: každá časť simulácie ako samostatná odpoveď
+  const spolocne = { kolo: S.id, rezim: "sim", casMs: null, vyprsalo: !!auto, casovacS: null, skryteMs: 0 };
+  [[S.g1, S.t1, r1, h1, "sim-t1"], [S.g2, S.t2, r2_, h2, "sim-t2"]].forEach(([g, t, r, h, boxId], k) => SLED.odpoved(Object.assign({}, spolocne, {
+    otazkaId: "C-" + g.typ, otazka: g.nazov, tema: g.tema, typ: "priklad", poradie: k + 1, odpoved: JSON.stringify(h).slice(0, 1000), spravna: "",
+    spravne: r.ok / r.n >= 0.8, body: Math.round((r.ok / r.n) * 1000) / 100, max: 10, meta: { ok: r.ok, n: r.n, zle: zlePolia($(boxId)) } })));
+  S.abc.forEach((it, i) => SLED.odpoved(Object.assign({}, spolocne, {
+    otazkaId: it.q.id, otazka: it.text, tema: it.q.tema, typ: it.q.kat, uroven: it.q.ur, poradie: 3 + i, odpoved: volby[i] >= 0 ? it.opts[volby[i]] : "",
+    spravna: it.opts[it.spravna], spravne: abcOk[i], body: abcOk[i] ? 1 : 0, max: 1, meta: { volba: volby[i] } })));
+  S.sl.forEach((it, i) => SLED.odpoved(Object.assign({}, spolocne, {
+    otazkaId: it.q.id, otazka: it.text, tema: it.q.tema, typ: "slovna", uroven: it.q.ur, poradie: 7 + i, odpoved: $("ss" + i).value.slice(0, 1000),
+    spravna: "", spravne: pS[i] / 3 >= 0.6, body: Math.round(pS[i] * 1000) / 1000, max: 3, meta: { zaskrtnute: [...$("sc" + i).querySelectorAll("input")].map((c) => (c.checked ? 1 : 0)) } })));
+  SLED.udalost("sim_odovzdana", { sim: S.id, body: S.rec ? S.rec.body : null, casMs: S.casMs, auto: !!auto });
   $("sim-clock").textContent = "odovzdané";
   $("sim-result").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("sim-submit").addEventListener("click", () => { if (SELFTEST || confirm("Odovzdať písomku? Potom už nemôžeš meniť odpovede.")) odovzdajSim(false); });
 $("sim-quit").addEventListener("click", () => {
-  if (SIM && !SIM.odovzdane && !confirm("Zrušiť simuláciu? Výsledok sa neuloží.")) return;
+  if (SIM && !SIM.odovzdane && !SELFTEST && !confirm("Zrušiť simuláciu? Výsledok sa neuloží.")) return;
   doMenu();
 });
 
@@ -2457,7 +2601,7 @@ function renderHist() {
     [fmt(naj.pct) + " %", "najlepší: " + (REZIM_N[naj.rezim] || naj.rezim)],
     [fmt(all[all.length - 1].pct) + " %", "posledný pokus"],
     [sims.length ? `${sims.filter((r) => r.body >= 15.3).length} / ${sims.length}` : "", "simulácie so zápočtom"],
-    [pred5.length ? (avg(posl5) - avg(pred5) >= 0 ? "+" : "-") + fmt(Math.abs(Math.round((avg(posl5) - avg(pred5)) * 10) / 10)) + " %" : "", "trend (5 posledných vs. 5 predtým)"],
+    [pred5.length ? (avg(posl5) - avg(pred5) >= 0 ? "+" : "−") + fmt(Math.abs(Math.round((avg(posl5) - avg(pred5)) * 10) / 10)) + " %" : "", "trend (5 posledných vs. 5 predtým)"],
   ];
   $("h-kpis").innerHTML = kpi.map(([v, l]) => `<div class="kpi"><div class="v">${esc(v)}</div><div class="l">${esc(l)}</div></div>`).join("");
   const f = $("h-filter"), cur = f.value;
@@ -2690,6 +2834,126 @@ $("ub-logout").addEventListener("click", () => {
   ulozJa(null); KOLO = null; ULOHA = null; SIM = null; ukazLogin();
 });
 
+// ---------- sledovanie: každá odpoveď a udalosť ide do spoločnej databázy (tabuľky odpovede, udalosti) ----------
+function noveId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 9); }
+const SLED = (() => {
+  const KLUC = "kviz.sled", MAX = 4000, PAMAT_SLED = [];
+  const relacia = noveId();
+  let bezi = false, casovac = null, vypnute = false;
+  const citaj = () => {
+    if (PAMATOVY) return PAMAT_SLED.slice();
+    try { const f = JSON.parse(localStorage.getItem(KLUC) || "[]"); return Array.isArray(f) ? f : []; } catch (e) { return []; }
+  };
+  const zapis = (f) => {
+    if (PAMATOVY) { PAMAT_SLED.length = 0; PAMAT_SLED.push(...f); return; }
+    try { localStorage.setItem(KLUC, JSON.stringify(f.length > MAX ? f.slice(-MAX) : f)); }
+    catch (e) { try { localStorage.setItem(KLUC, JSON.stringify(f.slice(-1000))); } catch (e2) {} }
+  };
+  function pridaj(druh, o) {
+    if (!JA) return null;
+    const x = Object.assign({ id: noveId(), ts: Date.now(), predmet: "podnik" }, o, { druh, p: JA.p });
+    const f = citaj(); f.push(x); zapis(f);
+    if (DB_ON) { clearTimeout(casovac); casovac = setTimeout(odosli, 1500); }
+    return x.id;
+  }
+  const bez = (x) => { const y = Object.assign({}, x); delete y.druh; delete y.p; return y; };
+  async function odosli(keepalive) {
+    if (!DB_ON || !JA || bezi || vypnute) return;
+    bezi = true;
+    try {
+      for (let g = 0; g < 40; g++) {
+        const davka = citaj().filter((x) => x.p === JA.p).slice(0, keepalive ? 80 : 300);
+        if (!davka.length) break;
+        const h = { apikey: DB_KEY || "lokalny-test", "Content-Type": "application/json" };
+        if (DB_KEY && !DB_KEY.startsWith("sb_")) h.Authorization = "Bearer " + DB_KEY;
+        const res = await fetch(DB_BASE + "/rest/v1/rpc/uloz_sled", { method: "POST", cache: "no-store", keepalive: !!keepalive, headers: h,
+          body: JSON.stringify({ p_prezyvka: JA.p, p_pin: JA.pin, p: { odpovede: davka.filter((x) => x.druh === "o").map(bez), udalosti: davka.filter((x) => x.druh === "u").map(bez) } }) });
+        if ([401, 403, 404].includes(res.status)) { vypnute = true; return; }   // databáza ešte nemá tabuľky: ostane vo fronte
+        if (res.status >= 500 || res.status === 0) throw new Error("HTTP " + res.status);
+        const j = res.ok ? await res.json() : null;
+        if (j && !j.ok && ["ZLY_PIN", "ZAMKNUTE", "NEEXISTUJE"].includes(j.chyba)) return;
+        const ids = new Set(davka.map((x) => x.id));
+        zapis(citaj().filter((x) => !ids.has(x.id)));
+      }
+    } catch (e) { clearTimeout(casovac); casovac = setTimeout(odosli, 30000); }
+    finally { bezi = false; }
+  }
+  window.addEventListener("pagehide", () => odosli(true));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") odosli(true); });
+  window.addEventListener("online", () => odosli());
+  return { relacia, odosli, vsetko: citaj,
+    odpoved: (o) => pridaj("o", o),
+    udalost: (typ, data) => pridaj("u", { typ, relacia, data: data || {} }) };
+})();
+function zariadenie() {
+  return { ua: navigator.userAgent.slice(0, 200), jazyk: navigator.language, obrazovka: screen.width + "x" + screen.height,
+           okno: innerWidth + "x" + innerHeight, dotyk: "ontouchstart" in window, odkial: document.referrer.slice(0, 120) };
+}
+
+// ---------- rozohraný test / príklad / simulácia prežije obnovenie stránky ----------
+const ROZ = "rozohrane";
+let ulozTimer = null;
+function ulozRozohraneOneskorene() { clearTimeout(ulozTimer); ulozTimer = setTimeout(ulozRozohrane, 400); }
+function ulozRozohrane() {
+  if (!JA) return;
+  const K = KOLO, U = ULOHA, S = SIM;
+  let r = null;
+  if (K && !K.koniec && !$("quiz").classList.contains("hidden")) {
+    const it = K.inst[K.i];
+    r = { druh: "kolo", id: K.id, rezim: K.rezim, nazov: K.nazov, detail: K.detail, sek: K.sek || null, blesk: !!K.blesk,
+      polozky: (K.polozky || []).map((q) => q.id),
+      inst: K.inst.map((x) => (x.typ === "abc" ? { id: x.q.id, t: x.text, o: x.opts, s: x.spravna, v: x.v, z: x.z } : { id: x.q.id, slovna: 1 })),
+      i: K.i, body: K.body, odp: K.odp, start: K.start, seria: K.seria, najSeria: K.najSeria, zodp: K.zodp, volba: K.volba,
+      ubehnute: casKola(K), otazkaUbehnute: casOtazkyK(K), zostava: zostavaKola(K), skryte: skryteTeraz(K),
+      slovna: it && it.typ === "slovna" ? { text: $("q-answer").value, model: !$("q-model").classList.contains("hidden"),
+                                             cbs: [...$("q-checklist").querySelectorAll("input")].map((c) => c.checked) } : null };
+  } else if (U && !U.overene && !$("task").classList.contains("hidden")) {
+    r = { druh: "uloha", id: U.id, typ: U.g.typ, t: U.t, start: U.start, ubehnute: casUlohy(U), postup: U.postup, hodnoty: hodnotyPoli($("t-body")) };
+  } else if (S && !S.odovzdane && !$("sim").classList.contains("hidden")) {
+    r = { druh: "sim", id: S.id, g1: S.g1.typ, g2: S.g2.typ, t1: S.t1, t2: S.t2,
+      abc: S.abc.map((x) => ({ id: x.q.id, t: x.text, o: x.opts, s: x.spravna, v: x.v, z: x.z })), sl: S.sl.map((x) => x.q.id),
+      start: S.start, ubehnute: simUbehnute(S), limit: S.limit, h1: hodnotyPoli($("sim-t1")), h2: hodnotyPoli($("sim-t2")),
+      volby: S.abc.map((_, i) => { const s = document.querySelector(`input[name="sa${i}"]:checked`); return s ? Number(s.value) : -1; }),
+      texty: S.sl.map((_, i) => $("ss" + i).value) };
+  }
+  if (r) LS.set(ROZ, Object.assign({ v: 1, p: JA.p, ulozene: Date.now() }, r));
+}
+function zrusRozohrane() { LS.del(ROZ); }
+function obnovRozohrane() {
+  const r = LS.get(ROZ, null);
+  if (!r || r.v !== 1 || !JA || r.p !== JA.p) return false;
+  try {
+    if (r.druh === "kolo" && obnovKolo(r)) return true;
+    if (r.druh === "uloha") { const g = GENY.find((x) => x.typ === r.typ); if (g && r.t && r.t.polia) { startUloha(g, r); return true; } }
+    if (r.druh === "sim") { startSim(r); return true; }
+  } catch (e) { zastavVsetko(); KOLO = null; ULOHA = null; SIM = null; }
+  zrusRozohrane();
+  return false;
+}
+function zahodRozohrane() {
+  if (KOLO && !KOLO.koniec) { SLED.udalost("kolo_opustene", infoKola(KOLO)); KOLO.koniec = true; }
+  if (ULOHA && !ULOHA.overene) opustUlohu();
+  if (SIM && !SIM.odovzdane) { SLED.udalost("sim_zrusena", { sim: SIM.id, casMs: simUbehnute(SIM) }); SIM.odovzdane = true; }
+  zrusRozohrane();
+}
+document.addEventListener("visibilitychange", () => {
+  const K = KOLO;
+  if (document.visibilityState === "hidden") { if (K && !K.koniec && !K.zodp) K.skrytyOd = Date.now(); ulozRozohrane(); }
+  else if (K && K.skrytyOd) { if (!K.zodp) K.skryte = (K.skryte || 0) + (Date.now() - K.skrytyOd); K.skrytyOd = null; }
+});
+window.addEventListener("pagehide", ulozRozohrane);
+
+// ---------- šípka ←: v teste, príklade či simulácii späť do menu Podniku, v menu na výber predmetu ----------
+$("spat").addEventListener("click", (e) => {
+  const v = SEKCIE.find((id) => !$(id).classList.contains("hidden"));
+  if (!v || v === "menu" || v === "login") return;
+  e.preventDefault();
+  if (v === "quiz") return opustiKolo();
+  if (v === "sim" && SIM && !SIM.odovzdane && !SELFTEST && !DEMO && !confirm("Zrušiť simuláciu? Výsledok sa neuloží.")) return;
+  if (v === "task" && ULOHA && !ULOHA.overene && !SELFTEST && !DEMO && Object.values(hodnotyPoli($("t-body"))).some((x) => x !== "") && !confirm("Odísť z príkladu? Vyplnené hodnoty sa neuložia.")) return;
+  doMenu();
+});
+
 // ---------- fronta na odoslanie (funguje aj offline) ----------
 function pridajDoFronty(r) {
   if (!DB_ON || !r) return;
@@ -2807,8 +3071,19 @@ function renderTrieda() {
 renderMenu();
 renderUserbar();
 if (!JA) ukazLogin();
-else { ukaz("menu"); if (DB_ON && !DBTEST) stiahniMoje().then(spracujFrontu); }
+else {
+  ukaz("menu");
+  if (DB_ON && !DBTEST) stiahniMoje().then(spracujFrontu);
+  if (!SELFTEST && !DEMO && !DBTEST) {
+    const obnovene = obnovRozohrane();
+    SLED.udalost("otvorenie", Object.assign({ stranka: "podnik", obnovene }, zariadenie()));
+  }
+}
 window.addEventListener("online", () => spracujFrontu());
+window.addEventListener("pagehide", () => {
+  const v = SEKCIE.find((id) => !$(id).classList.contains("hidden"));
+  SLED.udalost("odchod", { casMs: Math.round(performance.now()), sekcia: v || "" });
+});
 
 
 // ---------- demo náhľady (#demo-…): len na kontrolu vzhľadu, dáta iba v pamäti ----------
@@ -2918,6 +3193,7 @@ if (SELFTEST) {
     SIM.sl.forEach((_, i) => $("sc" + i).querySelectorAll("input").forEach((c) => (c.checked = true)));
     prepocitajSim();
     ok(SIM.rec && Math.abs(SIM.rec.body - 30) < 1e-6, `simulácia: všetko správne = 30 b (má ${SIM.rec && SIM.rec.body})`);
+    const SIM_ID_PLNA = SIM.id;
     // databáza a história
     renderDb(); ok($("db-list").children.length > 100, "databáza odpovedí sa vykreslila");
     for (const tb of ["vzorce", "slovne", "postupy", "priklady"]) { dbTab = tb; renderDb(); }
@@ -2925,7 +3201,57 @@ if (SELFTEST) {
     histVyber = vysledky().slice(0, 2).map((r) => r.id); renderHist(); $("h-compare").click();
     ok(!$("h-cmp").classList.contains("hidden"), "porovnanie 2 pokusov");
     renderChyby(); ok(true, "moje chyby sa vykreslili");
-    ok(parseNum("1 234,56") === 1234.56 && parseNum("-9 000") === -9000 && parseNum("12.5 %") === 12.5 && isNaN(parseNum("abc")), "parsovanie čísel");
+    ok(parseNum("1 234,56") === 1234.56 && parseNum("−9 000") === -9000 && parseNum("12.5 %") === 12.5 && isNaN(parseNum("abc")), "parsovanie čísel");
+    // body „získané / zodpovedané“ a sledovanie každej odpovede
+    startTeoria();
+    odpovedz(KOLO.inst[0].spravna);
+    ok($("q-score").textContent === "1 / 1", "body sa ukazujú ako získané / zodpovedané (" + $("q-score").textContent + ")");
+    const sl1 = SLED.vsetko().filter((x) => x.druh === "o" && x.kolo === KOLO.id);
+    ok(sl1.length === 1 && sl1[0].spravne === true && sl1[0].otazkaId === KOLO.inst[0].q.id && typeof sl1[0].casMs === "number" && sl1[0].predmet === "podnik", "odpoveď ide do sledovania (otázka, odpoveď, čas)");
+    dalsia();
+    odpovedz((KOLO.inst[1].spravna + 1) % 3);
+    // rozohrané kolo sa obnoví (rovnaká cesta ako po obnovení stránky)
+    ulozRozohrane();
+    const id1 = KOLO.id, text1 = KOLO.inst[1].text, opts1 = JSON.stringify(KOLO.inst[1].opts);
+    zastavVsetko(); KOLO = null;
+    ok(obnovRozohrane() && KOLO && KOLO.id === id1 && KOLO.i === 1 && KOLO.body === 1 && KOLO.odp.length === 2 && KOLO.zodp, "rozohrané kolo sa obnoví na tej istej otázke");
+    ok(KOLO.inst[1].text === text1 && JSON.stringify(KOLO.inst[1].opts) === opts1 && !$("q-feedback").classList.contains("hidden") && $("q-score").textContent === "1 / 2", "obnovená otázka má rovnaké možnosti, vyhodnotenie aj body");
+    dalsia();
+    ok(KOLO.i === 2 && !KOLO.zodp, "po obnovení sa dá pokračovať ďalšou otázkou");
+    const pocetVys = vysledky().length;
+    $("spat").click();
+    ok(!$("menu").classList.contains("hidden") && vysledky().length === pocetVys && LS.get("rozohrane", null) === null, "šípka ← v teste: menu Podniku, kolo sa neuloží");
+    ok(SLED.vsetko().some((x) => x.druh === "u" && x.typ === "kolo_opustene" && x.data.kolo === id1), "opustené kolo je v sledovaní");
+    // slovná otázka: rozpísaná odpoveď prežije obnovenie
+    startSlovne();
+    $("q-answer").value = "rozpísaná odpoveď"; ulozRozohrane();
+    zastavVsetko(); KOLO = null;
+    ok(obnovRozohrane() && $("q-answer").value === "rozpísaná odpoveď", "rozpísaná slovná odpoveď sa obnoví");
+    doMenu();
+    // príklad: vyplnené políčka prežijú obnovenie
+    startUloha(GENY[2]);
+    [...$("t-body").querySelectorAll("[data-f]")].slice(0, 3).forEach((x, i) => { if (x.tagName === "SELECT") x.value = x.options[1].value; else x.value = String(100 + i); });
+    ulozRozohrane();
+    const ulId = ULOHA.id, html1 = ULOHA.t.html, hod1 = JSON.stringify(hodnotyPoli($("t-body")));
+    zastavVsetko(); ULOHA = null;
+    ok(obnovRozohrane() && ULOHA && ULOHA.id === ulId && ULOHA.t.html === html1 && JSON.stringify(hodnotyPoli($("t-body"))) === hod1, "rozpracovaný príklad sa obnoví aj s vyplnenými hodnotami");
+    $("t-body").querySelectorAll("[data-f]").forEach((x) => { const p = ULOHA.t.polia[x.dataset.f]; x.value = p.sel ? p.v : fmt(p.v); });
+    $("t-check").click();
+    ok(vysledky().some((r) => r.id === ulId && r.body === 10) && SLED.vsetko().some((x) => x.druh === "o" && x.kolo === ulId && x.max === 10 && x.body === 10), "obnovený príklad sa vyhodnotí, uloží a zapíše do sledovania");
+    // simulácia: rozpísané odpovede prežijú obnovenie
+    startSim();
+    const prve = () => [...$("sim-t1").querySelectorAll("[data-f]")][0];
+    const jeSelect = prve().tagName === "SELECT";
+    if (jeSelect) prve().value = prve().options[1].value; else prve().value = "4242";
+    const hodnotaPrve = prve().value;
+    document.querySelectorAll('input[name="sa0"]')[2].checked = true; $("ss0").value = "moja odpoveď";
+    ulozRozohrane();
+    const simId = SIM.id;
+    zastavVsetko(); SIM = null;
+    ok(obnovRozohrane() && SIM && SIM.id === simId && document.querySelectorAll('input[name="sa0"]')[2].checked && $("ss0").value === "moja odpoveď" && prve().value === hodnotaPrve, "rozpísaná simulácia sa obnoví (políčka, ABC, slovné)");
+    $("spat").click();
+    ok(!$("menu").classList.contains("hidden") && SLED.vsetko().some((x) => x.druh === "u" && x.typ === "sim_zrusena" && x.data.sim === simId) && LS.get("rozohrane", null) === null, "šípka ← zo simulácie: menu, simulácia zrušená");
+    ok(SLED.vsetko().filter((x) => x.druh === "o" && x.kolo === SIM_ID_PLNA).length === 8, "odovzdaná simulácia: 8 častí v sledovaní");
     log.push(`INFO otázok: ${TEORIA.length} teória, ${VZORCE.length} vzorce, ${SLOVNE.length} slovné, ${MINI.length} mini-výpočty, ${GENY.length} typov príkladov`);
     log.push(`INFO ★ teória: ${OTAZKY.filter((q) => q.star && q.kat === "teoria").length}, témy: ${TEMY.length}`);
   } catch (e) { log.push("FAIL výnimka: " + e.message + " " + (e.stack || "").split("\n")[1]); }
