@@ -445,8 +445,8 @@
 // DB_KEY = publishable / anon key (verejný kľúč, smie byť v HTML).
 // Secret / service_role kľúč sem NIKDY nedávaj.
 // =====================================================================
-const DB_URL = "";
-const DB_KEY = "";
+const DB_URL = "https://hkrrwovfjvrydnoyumcl.supabase.co";
+const DB_KEY = "sb_publishable_cb5TZQwtyRdkIwsHV-v1xg_cESu_TWA";
 // =====================================================================
 // DÁTA: teória (ABC), vzorce (ABC), slovné otázky
 // Formát ABC: [téma, ★ (1 = opakovalo sa na písomkách), úroveň 1–3, otázka, [možnosti], index správnej, vysvetlenie, zdroj]
@@ -1761,7 +1761,8 @@ Vyber variant s najvyššou očakávanou hodnotou</span>` },
 const $ = (id) => document.getElementById(id);
 const SELFTEST = location.hash === "#selftest";
 const DEMO = location.hash.startsWith("#demo-") ? location.hash.slice(6) : "";
-const DBTEST = location.hash.startsWith("#dbtest=") ? decodeURIComponent(location.hash.slice(8)) : "";
+const DBTEST = location.hash.startsWith("#dbtest=") ? decodeURIComponent(location.hash.slice(8).split("&pin=")[0]) : "";
+const DBTEST_PIN = (location.hash.split("&pin=")[1] || "").slice(0, 4);
 const DB_BASE = (DBTEST || DB_URL || "").replace(/\/+$/, "");
 const DB_ON = !!DB_BASE && (!!DBTEST || (!!DB_KEY && !SELFTEST && !DEMO));
 const PAMATOVY = SELFTEST || !!DEMO || !!DBTEST;
@@ -2615,6 +2616,8 @@ const CHYBY_DB = {
   FORMAT_PIN: "PIN musí mať presne 4 číslice.",
   NEEXISTUJE: "Nickname neexistuje.",
   LIMIT: "Dosiahnutý limit 5 000 výsledkov.",
+  NEPLATNY_PIN: "Neplatný alebo už použitý PIN.",
+  IP_LIMIT: "Z tejto siete je dnes vyčerpaný limit registrácií. Skús zajtra.",
 };
 const NICK_RE = /^[A-Za-z0-9_.-]{3,20}$/;
 
@@ -2836,7 +2839,9 @@ if (DBTEST) (async () => {
     const nick = "t" + Date.now().toString(36).slice(-6);
     $("lg-nick").value = "x y"; $("lg-pin").value = "1234"; await prihlas();
     ok(!$("lg-err").classList.contains("hidden") && !JA, "zlý formát prezývky zastaví prihlásenie");
-    $("lg-nick").value = nick; $("lg-pin").value = "2468"; await prihlas();
+    $("lg-nick").value = nick; $("lg-pin").value = "0000"; await prihlas();
+    ok(!JA && /Neplatný/.test($("lg-err").textContent), "registrácia bez platného PINu odmietnutá");
+    $("lg-nick").value = nick; $("lg-pin").value = DBTEST_PIN; await prihlas();
     ok(JA && JA.p === nick && !$("menu").classList.contains("hidden"), "registrácia novej prezývky → menu");
     startTeoria(); let g = 0;
     while (KOLO && !KOLO.koniec && g++ < 100) { const it = KOLO.inst[KOLO.i]; odpovedz(it.spravna); dalsia(); }
@@ -2849,9 +2854,9 @@ if (DBTEST) (async () => {
     const simS = srv.find((x) => x.rezim === "sim");
     ok(simS && Math.abs(Number(simS.body) - SIM.rec.body) < 0.01, "aktualizovaná simulácia na serveri sedí s lokálnou");
     ulozJa(null); PAMAT.vysledky = "[]";
-    $("lg-nick").value = nick.toUpperCase(); $("lg-pin").value = "1111"; await prihlas();
+    $("lg-nick").value = nick.toUpperCase(); $("lg-pin").value = DBTEST_PIN === "1111" ? "2222" : "1111"; await prihlas();
     ok(!JA && /PIN nesedí/.test($("lg-err").textContent), "zlý PIN odmietnutý");
-    $("lg-nick").value = nick.toUpperCase(); $("lg-pin").value = "2468"; await prihlas();
+    $("lg-nick").value = nick.toUpperCase(); $("lg-pin").value = DBTEST_PIN; await prihlas();
     ok(JA && JA.p === nick, "prihlásenie inak napísanou prezývkou vráti pôvodnú");
     ok(vysledky().length === 3, `po prihlásení na „novom zariadení“ sa stiahli 3 pokusy (má ${vysledky().length})`);
     await otvorTriedu();
