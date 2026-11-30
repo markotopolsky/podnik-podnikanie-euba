@@ -1,4 +1,6 @@
-# Do gitu ide len stránka – všetko ostatné (PDF, fotky, prednášky, SQL) ostáva lokálne
+# Do gitu idú len stránky – všetko ostatné (PDF, fotky, prednášky, SQL) ostáva lokálne
 *
 !index.html
+!podnik.html
+!makro.html
 !.gitignore
