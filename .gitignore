@@ -1,0 +1,4 @@
+# Do gitu ide len stránka – všetko ostatné (PDF, fotky, prednášky, SQL) ostáva lokálne
+*
+!index.html
+!.gitignore
