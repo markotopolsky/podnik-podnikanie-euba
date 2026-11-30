@@ -186,14 +186,12 @@
 
   <!-- PRIHLÁSENIE -->
   <section id="login" class="hidden">
-    <div class="panel" style="max-width:480px;margin:16px auto">
-      <h2 style="margin-top:0">Kto si?</h2>
-      <p class="hint">Výsledky sa ukladajú pod prezývkou do spoločnej databázy – vidí ich celá trieda. Prezývka je verejná, nepoužívaj celé meno.</p>
-      <label class="col">Prezývka <input type="text" id="lg-nick" maxlength="20" autocomplete="username" spellcheck="false" placeholder="napr. marek_k"></label>
-      <label class="col">PIN (4 číslice) <input type="password" id="lg-pin" inputmode="numeric" maxlength="4" autocomplete="current-password"></label>
-      <p class="hint">Nová prezývka = registrácia. Existujúca prezývka = prihlásenie jej PINom (aj na inom zariadení). Prehliadač si prezývku aj PIN zapamätá v cookie, ďalej sa už nebude pýtať.</p>
-      <div class="row"><button class="primary" id="lg-go">Pokračovať</button><span class="hint" id="lg-db"></span></div>
+    <div class="panel" style="max-width:380px;margin:16px auto">
+      <label class="col">Nickname <input type="text" id="lg-nick" maxlength="20" autocomplete="username" spellcheck="false"></label>
+      <label class="col">PIN <input type="password" id="lg-pin" inputmode="numeric" maxlength="4" autocomplete="current-password"></label>
+      <button class="primary" id="lg-go" style="width:100%;margin-top:6px">Login</button>
       <p class="fail hidden" id="lg-err" role="alert"></p>
+      <span id="lg-db" class="hidden"></span>
     </div>
   </section>
 
@@ -1854,7 +1852,7 @@ function deltaHtml(d) { if (d == null) return ""; if (Math.abs(d) < 0.05) return
 const CASOVACE = new Set();
 function interval(fn, ms) { const id = setInterval(fn, ms); CASOVACE.add(id); return id; }
 function zastavVsetko() { for (const id of CASOVACE) { clearInterval(id); clearTimeout(id); } CASOVACE.clear(); }
-function ukaz(sekcia) { for (const id of SEKCIE) $(id).classList.toggle("hidden", id !== sekcia); window.scrollTo(0, 0); }
+function ukaz(sekcia) { for (const id of SEKCIE) $(id).classList.toggle("hidden", id !== sekcia); document.querySelector("header p.sub").classList.toggle("hidden", sekcia === "login"); window.scrollTo(0, 0); }
 function doMenu() { zastavVsetko(); KOLO = null; ULOHA = null; SIM = null; if (!JA) { ukazLogin(); return; } renderMenu(); ukaz("menu"); }
 document.querySelectorAll("[data-back]").forEach((b) => b.addEventListener("click", doMenu));
 
@@ -2611,11 +2609,11 @@ function zRiadku(x) {
   return { id: x.id, ts: Date.parse(x.ts), rezim: x.rezim, nazov: x.nazov || "", detail: x.detail || "", body: Number(x.body), max: Number(x.max), pct: Number(x.pct), casMs: Number(x.cas_ms) || 0, temy: x.temy || {}, seria: x.seria == null ? undefined : x.seria, prezyvka: x.prezyvka };
 }
 const CHYBY_DB = {
-  ZLY_PIN: "Táto prezývka už existuje a PIN nesedí. Ak je tvoja, zadaj správny PIN; inak si vyber inú prezývku.",
-  ZAMKNUTE: "Príliš veľa zlých PINov – prezývka je na 15 minút zamknutá.",
-  FORMAT_PREZYVKA: "Prezývka: 3 – 20 znakov, len písmená bez diakritiky, číslice a znaky _ . -",
+  ZLY_PIN: "Tento nickname už existuje a PIN nesedí.",
+  ZAMKNUTE: "Príliš veľa zlých PINov – nickname je na 15 minút zamknutý.",
+  FORMAT_PREZYVKA: "Nickname: 3 – 20 znakov (a–z, 0–9, _ . -).",
   FORMAT_PIN: "PIN musí mať presne 4 číslice.",
-  NEEXISTUJE: "Prezývka neexistuje.",
+  NEEXISTUJE: "Nickname neexistuje.",
   LIMIT: "Dosiahnutý limit 5 000 výsledkov.",
 };
 const NICK_RE = /^[A-Za-z0-9_.-]{3,20}$/;
@@ -2670,7 +2668,7 @@ async function prihlas() {
       const r = await dbRpc("registracia", { p_prezyvka: p, p_pin: pin });
       if (!r || !r.ok) return chyba(CHYBY_DB[r && r.chyba] || "Neznáma chyba databázy.");
       nick = r.prezyvka;
-    } catch (e) { return chyba("Spojenie s databázou zlyhalo (" + e.message + "). Skontroluj internet a skús znova."); }
+    } catch (e) { return chyba("Spojenie s databázou zlyhalo (" + e.message + ")."); }
     finally { $("lg-go").disabled = false; }
   }
   // staré lokálne výsledky bez prezývky (spred prihlásenia) priradíme tejto prezývke
@@ -2686,7 +2684,7 @@ async function prihlas() {
 $("lg-go").addEventListener("click", prihlas);
 ["lg-nick", "lg-pin"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); if (id === "lg-nick") $("lg-pin").focus(); else prihlas(); } }));
 $("ub-logout").addEventListener("click", () => {
-  if (!confirm("Odhlásiť sa? Tento prehliadač zabudne prezývku a PIN.")) return;
+  if (!confirm("Odhlásiť sa? Tento prehliadač zabudne nickname a PIN.")) return;
   ulozJa(null); KOLO = null; ULOHA = null; SIM = null; ukazLogin();
 });
 
@@ -2779,7 +2777,7 @@ function renderTrieda() {
     if (!riadky.length) { box.appendChild(el("div", "panel", "V tejto kategórii zatiaľ nikto nemá pokus.")); return; }
     const medaila = ["🥇", "🥈", "🥉"];
     const w = el("div", "panel tbl-wrap"); w.style.padding = "0";
-    w.innerHTML = `<table><tr><th class="num">#</th><th>Prezývka</th><th class="num">Najlepší</th><th class="num">%</th><th class="num">Čas</th><th class="num">Priemer %</th><th class="num">Pokusov</th><th>Posledný</th></tr>${riadky.map((x, i) => `<tr class="${x.p === ja ? "me" : ""}"><td class="num">${medaila[i] || i + 1}</td><td>${meno(x.p)}</td><td class="num">${fmt(x.naj.body)} / ${fmt(x.naj.max)}${rz === "sim" ? (x.naj.body >= 15.3 ? ' <span class="pass">✓</span>' : ' <span class="fail">✗</span>') : ""}</td><td class="num">${fmt(x.naj.pct)}</td><td class="num">${formatCas(x.naj.casMs)}</td><td class="num">${fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.n}</td><td>${datum(x.posl)}</td></tr>`).join("")}</table>`;
+    w.innerHTML = `<table><tr><th class="num">#</th><th>Nickname</th><th class="num">Najlepší</th><th class="num">%</th><th class="num">Čas</th><th class="num">Priemer %</th><th class="num">Pokusov</th><th>Posledný</th></tr>${riadky.map((x, i) => `<tr class="${x.p === ja ? "me" : ""}"><td class="num">${medaila[i] || i + 1}</td><td>${meno(x.p)}</td><td class="num">${fmt(x.naj.body)} / ${fmt(x.naj.max)}${rz === "sim" ? (x.naj.body >= 15.3 ? ' <span class="pass">✓</span>' : ' <span class="fail">✗</span>') : ""}</td><td class="num">${fmt(x.naj.pct)}</td><td class="num">${formatCas(x.naj.casMs)}</td><td class="num">${fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.n}</td><td>${datum(x.posl)}</td></tr>`).join("")}</table>`;
     box.appendChild(w);
     box.appendChild(el("p", "hint", "Poradie podľa najlepšieho pokusu (pri rovnosti rozhoduje kratší čas). Klikni na prezývku pre detail."));
   } else if (TRIEDA.tab === "hraci") {
@@ -2790,7 +2788,7 @@ function renderTrieda() {
       return { p, n: a.length, avg: a.length ? a.reduce((s, x) => s + x.pct, 0) / a.length : null, sim: sims.length ? Math.max(...sims.map((x) => x.body)) : null, posl: a.length ? Math.max(...a.map((x) => x.ts)) : null };
     }).sort((a, b) => (b.posl || 0) - (a.posl || 0));
     const w = el("div", "panel tbl-wrap"); w.style.padding = "0";
-    w.innerHTML = `<table><tr><th>Prezývka</th><th class="num">Pokusov</th><th class="num">Priemer %</th><th class="num">Najlepšia simulácia</th><th>Posledná aktivita</th></tr>${riadky.map((x) => `<tr class="${x.p === ja ? "me" : ""}"><td>${meno(x.p)}</td><td class="num">${x.n}</td><td class="num">${x.avg == null ? "–" : fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.sim == null ? "–" : fmt(x.sim) + " / 30"}</td><td>${x.posl ? datum(x.posl) : "–"}</td></tr>`).join("")}</table>`;
+    w.innerHTML = `<table><tr><th>Nickname</th><th class="num">Pokusov</th><th class="num">Priemer %</th><th class="num">Najlepšia simulácia</th><th>Posledná aktivita</th></tr>${riadky.map((x) => `<tr class="${x.p === ja ? "me" : ""}"><td>${meno(x.p)}</td><td class="num">${x.n}</td><td class="num">${x.avg == null ? "–" : fmt(Math.round(x.avg * 10) / 10)}</td><td class="num">${x.sim == null ? "–" : fmt(x.sim) + " / 30"}</td><td>${x.posl ? datum(x.posl) : "–"}</td></tr>`).join("")}</table>`;
     box.appendChild(w);
   } else if (TRIEDA.tab === "detail" && TRIEDA.hrac) {
     const p = TRIEDA.hrac, a = TRIEDA.data.filter((x) => x.prezyvka === p).sort((x, y) => y.ts - x.ts);
